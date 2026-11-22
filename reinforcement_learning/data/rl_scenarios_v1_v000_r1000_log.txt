@@ -1,0 +1,4 @@
+usage: run_rl_benchmark.py [-h] [--runs RUNS] [--days DAYS] [--v V]
+                           [--steps STEPS] [--seeds SEEDS]
+                           [--train-seed TRAIN_SEED] --output OUTPUT
+run_rl_benchmark.py: error: reinforcement_learning/data/rl_scenarios_v1_v000_r1000.csv exists; saved data is never overwritten, pick a new name.

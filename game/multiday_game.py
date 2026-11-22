@@ -145,15 +145,23 @@ def actions_from_fixed_recommendations(
 def run_fixed_rotation_day(
     graph, infected, recommendations, willingness, beta, gamma, L_day, c, v,
     decision_rng, sis_rng, *, infection_draws=None, recovery_draws=None,
-    forecast_profile=None,
+    forecast_profile=None, previous_actions=None,
 ):
     """Run one rotation day and return actual actions, next state, and payoffs."""
     # Use start-of-day prevalence to evaluate the recommendation.
     pi = float(infected.mean())
 
-    # Convert the announced schedule into actual attendance choices.
-    actual_actions = actions_from_fixed_recommendations(graph, recommendations, willingness, pi, beta, L_day, gamma, c, v, decision_rng,
-        forecast_profile=forecast_profile)
+    if previous_actions is None:
+        # v1 / v2 / legacy: convert the announced schedule into actual
+        # attendance choices with the willingness rule.
+        actual_actions = actions_from_fixed_recommendations(graph, recommendations, willingness, pi, beta, L_day, gamma, c, v, decision_rng,
+            forecast_profile=forecast_profile)
+    else:
+        # v3: `willingness` holds 0/1 strategies. Followers take the schedule;
+        # self-deciders best-respond to yesterday's actual actions, so the
+        # rotation belief (forecast_profile) plays no role here.
+        # Fill `...`: the argument that tells self-deciders what happened yesterday.
+        actual_actions = actions_from_strategies(graph, recommendations, willingness, previous_actions, pi, beta, L_day, gamma, c, v)
 
     # Use actual attendance for both infection updates and realized payoffs.
     next_infected, payoffs = run_one_day(graph, infected, actual_actions, beta, gamma, L_day, c, v, sis_rng, infection_draws=infection_draws,
@@ -164,15 +172,21 @@ def run_fixed_rotation_day(
 def run_fixed_rotation_trajectory(
     graph, initial_infected, daily_recommendations, willingness,
     beta, gamma, L_day, c, v, decision_rng, sis_rng, imitation_rng=None, *, infection_draws_by_day=None, recovery_draws_by_day=None,
-    belief="schedule", shuffle_rng=None,
+    belief="schedule", shuffle_rng=None, use_strategies=False,
 ):
     """Return infection, payoff, attendance, and willingness histories."""
+    # use_strategies=True is behavior v3 (see actions_from_strategies).
     infected = initial_infected.copy()
     willingness = willingness.copy()
     infection_history = [infected.copy()]
     willingness_history = [willingness.copy()]
     payoff_history = []
     action_history = []
+
+    # Yesterday's actual actions, used only by v3 self-deciders. Day 0 starts
+    # from everyone attending, as the no-recommendation benchmark does, so an
+    # all-S population reproduces that benchmark exactly.
+    previous_actions = "A" * graph.number_of_nodes()
 
     for day, recommendations in enumerate(daily_recommendations):
         # Use today's willingness to choose today's actions.
@@ -190,11 +204,14 @@ def run_fixed_rotation_trajectory(
 
         actual_actions, infected, payoffs = run_fixed_rotation_day(graph, infected, recommendations, willingness, beta, gamma, 
         L_day, c, v, decision_rng, sis_rng, infection_draws=infection_draws, recovery_draws=recovery_draws,
-        forecast_profile=forecast_profile)
+        forecast_profile=forecast_profile, previous_actions=previous_actions if use_strategies else None)
 
         infection_history.append(infected.copy())
         payoff_history.append(payoffs)
         action_history.append(actual_actions)
+
+        # Fill `...`: what tomorrow's self-deciders will see as "yesterday".
+        previous_actions = actual_actions
 
         # Update willingness for the next day using today's payoffs.
         if imitation_rng is not None:
@@ -209,6 +226,10 @@ def run_fixed_rotation_trajectory(
         action_history,
         np.stack(willingness_history),
     )
+
+# Starting share of followers under behavior v3 (Wayne: "for example 0.5").
+V3_FOLLOWER_SHARE = 0.5
+
 
 def initial_willingness(n_people, behavior, rng):
     """Return each person's starting willingness to follow a recommendation."""
@@ -231,9 +252,24 @@ def initial_willingness(n_people, behavior, rng):
     if behavior in ("v2", "v2_shuffled"):
         return rng.random(n_people)
 
+    # Version 3 (strategy imitation): the value is 0 or 1 and encodes a
+    # STRATEGY, not a probability.
+    #   1 = follower (F): always does what the recommendation says.
+    #   0 = self-decider (S): ignores the recommendation and uses the
+    #       no-recommendation rule (best response to yesterday's actions).
+    # Why 0/1 inside the willingness array: update_willingness copies a
+    # better-paid neighbor's value, so it copies their strategy with no change,
+    # and CE and rotation automatically start from the same draw.
+    # Each person is F with probability V3_FOLLOWER_SHARE, independently.
+    # It draws rng.random(n_people) exactly as v2 does, so the same seed gives
+    # the v2 values thresholded at the share (used in the sanity check).
+    if behavior == "v3":
+        # Float array (n_people,): 1.0 where a uniform draw falls below the share.
+        return (rng.random(n_people) < V3_FOLLOWER_SHARE).astype(float)
+
     # Any other value is a bug in the caller, so fail loudly.
     raise ValueError(
-        f"Unknown behavior {behavior!r}; expected 'legacy', 'v1', 'v2', or 'v2_shuffled'."
+        f"Unknown behavior {behavior!r}; expected 'legacy', 'v1', 'v2', 'v2_shuffled', or 'v3'."
     )
 
 
@@ -361,15 +397,27 @@ def actions_from_private_recommendations(
 def run_ce_day(
     graph, infected, willingness, beta, gamma, L_day, c, v,
     recommendation_rng, decision_rng, sis_rng, *, infection_draws=None, recovery_draws=None,
+    previous_actions=None,
 ):
     """Run one day with private CE recommendations."""
     pi = float(infected.mean())
 
-    # Solve today's CE and draw a joint recommendation profile.
+    # Solve today's CE and draw a joint recommendation profile. The draw uses
+    # recommendation_rng in every behavior, so v3 sees the same lottery draws
+    # as v1/v2 whenever the state is the same.
     recommendations, probabilities = draw_ce_recommendations(graph, pi, beta, L_day, gamma, c, v, recommendation_rng)
 
-    # Let each person decide using their private recommendation.
-    actual_actions = actions_from_private_recommendations(graph, recommendations, probabilities, willingness, pi, beta, L_day, gamma, c, v, decision_rng)
+    if previous_actions is None:
+        # v1 / v2 / legacy: each person weighs their private signal with the
+        # willingness rule.
+        actual_actions = actions_from_private_recommendations(graph, recommendations, probabilities, willingness, pi, beta, L_day, gamma, c, v, decision_rng)
+    else:
+        # v3: followers take their private CE signal; self-deciders ignore it
+        # and best-respond to yesterday's actual actions. The CE is still
+        # solved as if everyone could obey, because the recommender does not
+        # know who is a self-decider.
+        # Fill `...`: the profile followers obey today (drawn just above).
+        actual_actions = actions_from_strategies(graph, recommendations, willingness, previous_actions, pi, beta, L_day, gamma, c, v)
 
     # Update infections and compute payoffs using actual attendance.
     next_infected, payoffs = run_one_day(graph, infected, actual_actions, beta, gamma, L_day, c, v, sis_rng, infection_draws=infection_draws,
@@ -380,9 +428,10 @@ def run_ce_day(
 def run_ce_trajectory(
     graph, initial_infected, days, willingness, beta, gamma, L_day, c, v,
     recommendation_rng, decision_rng, sis_rng, imitation_rng=None, *, infection_draws_by_day=None, recovery_draws_by_day=None,
-    shuffle_rng=None,
+    shuffle_rng=None, use_strategies=False,
 ):
     """Return infection, payoff, recommendation, action, and willingness histories."""
+    # use_strategies=True is behavior v3 (see actions_from_strategies).
     infected = initial_infected.copy()
     willingness = willingness.copy()
     infection_history = [infected.copy()]
@@ -390,6 +439,10 @@ def run_ce_trajectory(
     payoff_history = []
     recommendation_history = []
     action_history = []
+
+    # Yesterday's actual actions for v3 self-deciders; day 0 starts from
+    # everyone attending, matching rotation and the no-recommendation benchmark.
+    previous_actions = "A" * graph.number_of_nodes()
 
     for day in range(days):
         # Select the SIS draws for this day.
@@ -402,12 +455,18 @@ def run_ce_trajectory(
         
         # Solve today's CE using the state carried forward from yesterday.
         recommendations, actions, infected, payoffs = run_ce_day(graph, infected, willingness, beta, gamma, 
-        L_day, c, v, recommendation_rng, decision_rng, sis_rng, infection_draws=infection_draws, recovery_draws=recovery_draws)
+        L_day, c, v, recommendation_rng, decision_rng, sis_rng, infection_draws=infection_draws, recovery_draws=recovery_draws,
+        # Fill `...`: pass yesterday's actions only under v3; None keeps the
+        # old willingness path for every other behavior.
+        previous_actions=previous_actions if use_strategies else None)
 
         infection_history.append(infected.copy())
         payoff_history.append(payoffs)
         recommendation_history.append(recommendations)
         action_history.append(actions)
+
+        # Today's actual actions become tomorrow's "yesterday".
+        previous_actions = actions
 
         # Update willingness for the next day using today's realized payoffs.
         if imitation_rng is not None:
@@ -456,6 +515,38 @@ def actions_without_recommendations(
             actions.append("H")
         else:
             actions.append(previous_action)
+
+    return "".join(actions)
+
+
+def actions_from_strategies(
+    graph, recommendations, strategies, previous_actions, pi, beta, L_day, gamma, c, v,
+):
+    """Choose actual actions under behavior v3: followers obey, self-deciders ignore."""
+    # strategies[i] is 1.0 for a follower (F) and 0.0 for a self-decider (S),
+    # as drawn by initial_willingness(..., "v3") and copied by update_willingness.
+    #
+    # Why S must ignore the recommendation entirely: under daily CE the private
+    # signal carries information (who else is likely to attend), and the CE is
+    # built so that, given that information, obeying never loses. A person who
+    # still READ the signal would therefore always obey, and imitation could
+    # never pull anyone away from CE. S instead behaves exactly like a person
+    # in the no-recommendation benchmark: forecast attending neighbors from
+    # yesterday's actual actions and attend if that pays at today's prevalence.
+    #
+    # The recommender (CE or rotation) does not know who is S.
+
+    # What every person would do if they decided alone (the no-recommendation
+    # rule, everyone revising, update_prob = 1). Only the S entries are used.
+    self_actions = actions_without_recommendations(
+        graph, previous_actions, pi, beta, L_day, gamma, c, v)
+
+    actions = []
+    for person, recommendation in enumerate(recommendations):
+        # Fill both `...`: a follower takes `recommendation`; a self-decider takes
+        # their entry of `self_actions`. strategies[person] is 1.0 for a follower.
+        action = recommendation if strategies[person] == 1.0 else self_actions[person]
+        actions.append(action)
 
     return "".join(actions)
 
@@ -524,10 +615,15 @@ def summarize_trajectory(graph, states, payoffs, actions, recommendations=None, 
     # None when the policy has no willingness. Row d of willingness_history is the
     # willingness used on day d, and the last row is after the final update.
     willingness_d0 = willingness_d7 = final_mean_willingness = None
+    # The whole daily path (days 0..14), one mean per row of willingness_history,
+    # joined with ";" so it fits in one CSV cell. Under v3 a row's mean is the
+    # share of followers, so this is the follower-share curve of Figure 2.
+    willingness_path = None
     if willingness_history is not None:
         willingness_d0 = float(willingness_history[0].mean())
         willingness_d7 = float(willingness_history[7].mean())
         final_mean_willingness = float(willingness_history[-1].mean())
+        willingness_path = ";".join(f"{row.mean():.6f}" for row in willingness_history)
 
     return {
         "infected_person_days": int(infected_person_days),
@@ -538,8 +634,9 @@ def summarize_trajectory(graph, states, payoffs, actions, recommendations=None, 
         "willingness_d0": willingness_d0,
         "willingness_d7": willingness_d7,
         "final_mean_willingness": final_mean_willingness,
+        "willingness_path": willingness_path,
     }
-    
+
     
 def compare_policies_once(
     graph, groups, initial_infected, days, seed,
@@ -566,6 +663,12 @@ def compare_policies_once(
 
     # Only v2_shuffled permutes payoffs before imitation.
     use_shuffle = behavior == "v2_shuffled"
+
+    # v3 reads the willingness array as 0/1 strategies (follower / self-decider)
+    # and keeps imitation on, so people copy a better-paid neighbor's strategy.
+    # Fill `...`: a bool that is True only for the v3 behavior (same pattern
+    # as use_shuffle just above).
+    use_strategies = behavior == "v3"
     
     # Generate one infection draw and one recovery draw per day and person.
     sis_draw_rng = rng(sis_seed)
@@ -589,6 +692,9 @@ def compare_policies_once(
         decision_rng=rng(decision_seed), sis_rng=rng(sis_seed),
         imitation_rng=rng(imitation_seed) if use_imitation else None,
         belief=rotation_belief, shuffle_rng=rng(shuffle_seed) if use_shuffle else None,
+        # Fill `...`: hand the v3 flag to the rotation trajectory (the keyword
+        # name is in run_fixed_rotation_trajectory's signature).
+        use_strategies=use_strategies,
         **shared_draws
     )
     results["fixed_rotation"] = summarize_trajectory(
@@ -599,7 +705,8 @@ def compare_policies_once(
         recommendation_rng=rng(recommendation_seed),
         decision_rng=rng(decision_seed), sis_rng=rng(sis_seed),
         imitation_rng=rng(imitation_seed) if use_imitation else None,
-        shuffle_rng=rng(shuffle_seed) if use_shuffle else None, **shared_draws
+        shuffle_rng=rng(shuffle_seed) if use_shuffle else None,
+        use_strategies=use_strategies, **shared_draws
     )
     results["daily_ce"] = summarize_trajectory(
         graph, states, payoffs, actions, ce_recommendations, willingness_history)

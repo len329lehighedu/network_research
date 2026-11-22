@@ -1,0 +1,43 @@
+Training rl_mu0 (v=0.28)
+  mu=0.0 k=0: training score 11.7600
+  mu=0.0 k=1: training score 4.2488
+  mu=0.0 k=2: training score -0.4290
+  mu=0.0 k=3: training score -0.4057
+  mu=0.0 k=4: training score -0.4080
+  mu=0.0 k=5: training score -0.4077
+  mu=0.0 k=6: training score -0.4070
+  mu=0.0 k=7: training score -0.4028
+  mu=0.0 k=8: training score -0.4342
+  mu=0.0 k=9: training score 4.6287
+  mu=0.0 k=10: training score 11.7600
+Training rl_mu001 (v=0.28)
+  mu=0.01 k=0: training score 11.7600
+  mu=0.01 k=1: training score 4.2488
+  mu=0.01 k=2: training score -0.4320
+  mu=0.01 k=3: training score -0.4067
+  mu=0.01 k=4: training score -0.4081
+  mu=0.01 k=5: training score -0.4077
+  mu=0.01 k=6: training score -0.4080
+  mu=0.01 k=7: training score -0.4796
+  mu=0.01 k=8: training score -0.4321
+  mu=0.01 k=9: training score 4.6287
+  mu=0.01 k=10: training score 11.7600
+Training done in 248s
+
+Initial infection: node 4, v=0.28, behavior=v1
+daily_ce: infected person-days=7.69, group payoff=66.22, follow rate=1.000
+rl_mu0: infected person-days=7.71, group payoff=66.45, follow rate=0.995
+rl_mu001: infected person-days=7.74, group payoff=65.92, follow rate=1.000
+rl_mu0 - daily_ce: 0.23 [-0.36, 0.78]
+rl_mu001 - daily_ce: -0.30 [-1.00, 0.34]
+rl_mu001 - rl_mu0: -0.53 [-1.20, 0.09]
+
+Initial infection: node 0, v=0.28, behavior=v1
+daily_ce: infected person-days=7.15, group payoff=73.14, follow rate=1.000
+rl_mu0: infected person-days=7.19, group payoff=73.07, follow rate=0.995
+rl_mu001: infected person-days=7.19, group payoff=72.97, follow rate=1.000
+rl_mu0 - daily_ce: -0.07 [-0.76, 0.69]
+rl_mu001 - daily_ce: -0.17 [-0.94, 0.54]
+rl_mu001 - rl_mu0: -0.10 [-1.03, 0.84]
+
+Saved 6000 rows to reinforcement_learning/data/rl_scenarios_v1_v028_r1000.csv and RL tables to reinforcement_learning/data/rl_scenarios_v1_v028_r1000.npz

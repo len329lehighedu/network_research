@@ -1,0 +1,366 @@
+[v000_w00] trained 20 cells in 1443s
+[v000_w07] trained 20 cells in 1444s
+[v000_w06] trained 20 cells in 1448s
+[v000_w01] trained 20 cells in 1449s
+[v000_w04] trained 20 cells in 1450s
+[v000_w03] trained 20 cells in 1450s
+[v000_w05] trained 20 cells in 1452s
+[v000_w09] trained 20 cells in 1455s
+[v000_w02] trained 20 cells in 1461s
+[v000_w08] trained 20 cells in 1464s
+[v000_w00] done in 1464s | mean payoff no_recommendation -810.48, rotation_whole -632.20, rotation_random -723.89, rotation_even -741.97, rl -470.29 | RL follow 0.571
+[v000_w07] done in 1465s | mean payoff no_recommendation -1033.31, rotation_whole -662.00, rotation_random -896.83, rotation_even -891.34, rl -486.38 | RL follow 0.553
+[v000_w06] done in 1469s | mean payoff no_recommendation -861.30, rotation_whole -624.00, rotation_random -737.39, rotation_even -775.12, rl -492.15 | RL follow 0.518
+[v000_w01] done in 1470s | mean payoff no_recommendation -939.17, rotation_whole -647.39, rotation_random -844.48, rotation_even -860.71, rl -511.34 | RL follow 0.475
+[v000_w04] done in 1472s | mean payoff no_recommendation -892.10, rotation_whole -584.48, rotation_random -790.73, rotation_even -772.75, rl -472.79 | RL follow 0.540
+[v000_w03] done in 1472s | mean payoff no_recommendation -882.35, rotation_whole -553.32, rotation_random -729.85, rotation_even -719.72, rl -477.59 | RL follow 0.521
+[v000_w05] done in 1474s | mean payoff no_recommendation -862.37, rotation_whole -623.57, rotation_random -757.01, rotation_even -779.46, rl -476.22 | RL follow 0.567
+[v000_w09] done in 1476s | mean payoff no_recommendation -801.34, rotation_whole -600.36, rotation_random -716.73, rotation_even -721.37, rl -482.89 | RL follow 0.551
+[v000_w02] done in 1484s | mean payoff no_recommendation -882.37, rotation_whole -625.98, rotation_random -868.27, rotation_even -833.97, rl -462.49 | RL follow 0.572
+[v000_w08] done in 1486s | mean payoff no_recommendation -853.88, rotation_whole -578.73, rotation_random -726.33, rotation_even -753.35, rl -458.95 | RL follow 0.531
+[v000_w11] trained 20 cells in 1412s
+[v000_w12] trained 20 cells in 1409s
+[v000_w10] trained 20 cells in 1415s
+[v000_w14] trained 20 cells in 1409s
+[v000_w13] trained 20 cells in 1411s
+[v000_w16] trained 20 cells in 1410s
+[v000_w15] trained 20 cells in 1418s
+[v000_w17] trained 20 cells in 1414s
+[v000_w11] done in 1433s | mean payoff no_recommendation -903.80, rotation_whole -600.99, rotation_random -801.79, rotation_even -806.04, rl -472.41 | RL follow 0.545
+[v000_w12] done in 1431s | mean payoff no_recommendation -1016.64, rotation_whole -662.89, rotation_random -864.63, rotation_even -878.23, rl -499.10 | RL follow 0.543
+[v000_w10] done in 1436s | mean payoff no_recommendation -911.95, rotation_whole -624.92, rotation_random -740.72, rotation_even -762.76, rl -489.47 | RL follow 0.533
+[v000_w19] trained 20 cells in 1415s
+[v000_w13] done in 1433s | mean payoff no_recommendation -971.70, rotation_whole -669.64, rotation_random -913.53, rotation_even -919.01, rl -490.30 | RL follow 0.498
+[v000_w14] done in 1431s | mean payoff no_recommendation -876.56, rotation_whole -610.88, rotation_random -764.86, rotation_even -780.36, rl -473.56 | RL follow 0.527
+[v000_w16] done in 1432s | mean payoff no_recommendation -921.73, rotation_whole -649.90, rotation_random -902.11, rotation_even -898.72, rl -498.00 | RL follow 0.518
+[v000_w18] trained 20 cells in 1427s
+[v000_w15] done in 1439s | mean payoff no_recommendation -899.68, rotation_whole -659.15, rotation_random -826.15, rotation_even -819.91, rl -478.89 | RL follow 0.555
+[v000_w17] done in 1435s | mean payoff no_recommendation -907.60, rotation_whole -613.46, rotation_random -741.50, rotation_even -752.64, rl -490.51 | RL follow 0.507
+[v000_w19] done in 1436s | mean payoff no_recommendation -841.29, rotation_whole -647.49, rotation_random -797.54, rotation_even -797.83, rl -518.90 | RL follow 0.506
+[v000_w18] done in 1448s | mean payoff no_recommendation -950.80, rotation_whole -605.42, rotation_random -826.14, rotation_even -795.72, rl -491.21 | RL follow 0.520
+[v014_w00] trained 20 cells in 1434s
+[v014_w04] trained 20 cells in 1432s
+[v014_w01] trained 20 cells in 1436s
+[v014_w06] trained 20 cells in 1427s
+[v014_w03] trained 20 cells in 1437s
+[v014_w05] trained 20 cells in 1435s
+[v014_w00] done in 1459s | mean payoff no_recommendation 963.10, rotation_whole 915.64, rotation_random 906.05, rotation_even 906.02, rl 921.66 | RL follow 0.800
+[v014_w07] trained 20 cells in 1448s
+[v014_w02] trained 20 cells in 1459s
+[v014_w04] done in 1457s | mean payoff no_recommendation 642.12, rotation_whole 632.96, rotation_random 624.86, rotation_even 624.95, rl 639.23 | RL follow 0.790
+[v014_w01] done in 1461s | mean payoff no_recommendation 673.12, rotation_whole 704.54, rotation_random 708.41, rotation_even 708.41, rl 713.95 | RL follow 0.777
+[v014_w06] done in 1451s | mean payoff no_recommendation 846.98, rotation_whole 835.22, rotation_random 835.22, rotation_even 835.22, rl 854.85 | RL follow 0.813
+[v014_w03] done in 1462s | mean payoff no_recommendation 829.84, rotation_whole 812.97, rotation_random 807.09, rotation_even 807.09, rl 783.69 | RL follow 0.819
+[v014_w08] trained 20 cells in 1442s
+[v014_w05] done in 1460s | mean payoff no_recommendation 932.31, rotation_whole 922.64, rotation_random 923.60, rotation_even 923.60, rl 932.34 | RL follow 0.765
+[v014_w09] trained 20 cells in 1443s
+[v014_w07] done in 1475s | mean payoff no_recommendation 534.58, rotation_whole 531.11, rotation_random 527.80, rotation_even 529.71, rl 514.59 | RL follow 0.754
+[v014_w02] done in 1486s | mean payoff no_recommendation 951.00, rotation_whole 910.07, rotation_random 910.58, rotation_even 910.79, rl 893.32 | RL follow 0.759
+[v014_w08] done in 1469s | mean payoff no_recommendation 976.43, rotation_whole 952.37, rotation_random 952.37, rotation_even 952.37, rl 970.45 | RL follow 0.792
+[v014_w09] done in 1469s | mean payoff no_recommendation 1097.54, rotation_whole 1124.28, rotation_random 1124.28, rotation_even 1124.28, rl 1112.95 | RL follow 0.747
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 677, in train_scenarios_primal_dual
+    reward = -extra_cost_with_contact_value(graph, signals, **params)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/game/network_game.py", line 455, in extra_cost_with_contact_value
+    total_payoff += expected_payoff_with_contact_value(graph, profile, player, pi, beta, L_day, gamma, c, v)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 676, in train_scenarios_primal_dual
+    signals = draw_profile_from_levels(groups, levels, people_rng)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/game/network_game.py", line 402, in expected_payoff_with_contact_value
+    gain = attendance_gain(k, pi, beta, L_day, gamma, c, v)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 61, in draw_profile_from_levels
+    chosen = rng.choice(members, size=level, replace = False)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 697, in train_scenarios_primal_dual
+    gains, told = mixture_deviation_gains(graph, groups, weights, components, **params)
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/game/contact_value_payoff.py", line 8, in attendance_gain
+    def attendance_gain(k, pi, beta, L_day, gamma, c, v):
+    
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 577, in mixture_deviation_gains
+    told[person, column] = sum(weights[z] * signal_probability(groups, person, signal, components[z]) for z in range(len(components)))
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 577, in <genexpr>
+    told[person, column] = sum(weights[z] * signal_probability(groups, person, signal, components[z]) for z in range(len(components)))
+                                            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "numpy/random/_generator.pyx", line 975, in numpy.random._generator.Generator.choice
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 520, in signal_probability
+    def signal_probability(groups, person, signal, level_probs):
+    
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 673, in train_scenarios_primal_dual
+    components = [[softmax_policy(x) for x in comp] for comp in component_logits]
+                   ~~~~~~~~~~~~~~^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/numeric.py", line 386, in full
+    multiarray.copyto(a, fill_value, casting='unsafe')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/bandit_toy.py", line 28, in softmax_policy
+    shifted = theta - theta.max()
+                      ~~~~~~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 673, in train_scenarios_primal_dual
+    components = [[softmax_policy(x) for x in comp] for comp in component_logits]
+                   ~~~~~~~~~~~~~~^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/bandit_toy.py", line 34, in softmax_policy
+    return weights / np.sum(weights)
+                     ~~~~~~^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 679, in train_scenarios_primal_dual
+    switch_gains = np.array([deviation_gain(signals[i], count_attending_neighbors(graph, signals, i), **params)
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 2463, in sum
+    return _wrapreduction(
+        a, np.add, 'sum', axis, dtype, out,
+        keepdims=keepdims, initial=initial, where=where
+    )
+  File "/Users/ngoleminh/Documents/network_research/game/network_game.py", line 44, in count_attending_neighbors
+    for neighbor in graph.neighbors(player):
+                    ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 697, in train_scenarios_primal_dual
+    gains, told = mixture_deviation_gains(graph, groups, weights, components, **params)
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/networkx/classes/graph.py", line 1382, in neighbors
+    return iter(self._adj[n])
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 83, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 578, in mixture_deviation_gains
+    distribution = mixture_neighbor_count_distribution(graph, groups, person, signal, weights, components)
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 557, in mixture_neighbor_count_distribution
+    total += posterior[z] * neighbor_count_distribution(graph, groups, person, signal, component)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 228, in neighbor_count_distribution
+    members = np.flatnonzero(groups == j)
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/numeric.py", line 671, in _flatnonzero_dispatcher
+    def _flatnonzero_dispatcher(a):
+    
+KeyboardInterrupt
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 710, in train_scenarios_primal_dual
+    drawn = draw_profile_from_levels(groups, lv, eval_rng)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 61, in draw_profile_from_levels
+    chosen = rng.choice(members, size=level, replace = False)
+  File "numpy/random/_generator.pyx", line 907, in numpy.random._generator.Generator.choice
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 3320, in _prod_dispatcher
+    def _prod_dispatcher(a, axis=None, dtype=None, out=None, keepdims=None,
+    
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 697, in train_scenarios_primal_dual
+    gains, told = mixture_deviation_gains(graph, groups, weights, components, **params)
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 578, in mixture_deviation_gains
+    distribution = mixture_neighbor_count_distribution(graph, groups, person, signal, weights, components)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 557, in mixture_neighbor_count_distribution
+    total += posterior[z] * neighbor_count_distribution(graph, groups, person, signal, component)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 228, in neighbor_count_distribution
+    members = np.flatnonzero(groups == j)
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/numeric.py", line 714, in flatnonzero
+    return np.nonzero(np.ravel(a))[0]
+           ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 2115, in nonzero
+    return _wrapfunc(a, 'nonzero')
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+KeyboardInterrupt
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 97, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/run_rl_community_benchmark.py", line 63, in main
+    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   args.steps, args.seeds, train_seed)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 858, in train_rl_table
+    result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                         mu=mu, dual_every=dual_every)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 697, in train_scenarios_primal_dual
+    gains, told = mixture_deviation_gains(graph, groups, weights, components, **params)
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 578, in mixture_deviation_gains
+    distribution = mixture_neighbor_count_distribution(graph, groups, person, signal, weights, components)
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 557, in mixture_neighbor_count_distribution
+    total += posterior[z] * neighbor_count_distribution(graph, groups, person, signal, component)
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/reinforcement_learning/rl_recommender.py", line 228, in neighbor_count_distribution
+    members = np.flatnonzero(groups == j)
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/numeric.py", line 714, in flatnonzero
+    return np.nonzero(np.ravel(a))[0]
+           ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 2115, in nonzero
+    return _wrapfunc(a, 'nonzero')
+  File "/Users/ngoleminh/Documents/network_research/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+KeyboardInterrupt
+[v014_w10] trained 20 cells in 1265s
+[v014_w13] trained 20 cells in 1268s
+[v014_w12] trained 20 cells in 1274s
+[v014_w11] trained 20 cells in 1284s
+[v014_w10] done in 1287s | mean payoff no_recommendation 781.56, rotation_whole 791.73, rotation_random 792.89, rotation_even 792.74, rl 789.98 | RL follow 0.801
+[v014_w13] done in 1290s | mean payoff no_recommendation 560.23, rotation_whole 492.69, rotation_random 492.69, rotation_even 492.69, rl 584.13 | RL follow 0.809
+[v014_w12] done in 1296s | mean payoff no_recommendation 663.04, rotation_whole 721.21, rotation_random 707.19, rotation_even 707.34, rl 673.09 | RL follow 0.785
+[v014_w11] done in 1308s | mean payoff no_recommendation 727.62, rotation_whole 752.30, rotation_random 752.30, rotation_even 752.30, rl 781.08 | RL follow 0.796
+[v014_w14] trained 20 cells in 1270s
+[v014_w15] trained 20 cells in 1275s
+[v014_w16] trained 20 cells in 1279s
+[v014_w14] done in 1292s | mean payoff no_recommendation 736.38, rotation_whole 759.24, rotation_random 759.44, rotation_even 761.31, rl 738.41 | RL follow 0.781
+[v014_w17] trained 20 cells in 1274s
+[v014_w15] done in 1297s | mean payoff no_recommendation 701.94, rotation_whole 698.61, rotation_random 704.34, rotation_even 701.51, rl 750.85 | RL follow 0.809
+[v014_w16] done in 1300s | mean payoff no_recommendation 584.10, rotation_whole 621.00, rotation_random 621.00, rotation_even 621.00, rl 584.84 | RL follow 0.806
+[v014_w17] done in 1295s | mean payoff no_recommendation 789.55, rotation_whole 841.63, rotation_random 829.90, rotation_even 829.53, rl 818.88 | RL follow 0.781
+[v014_w18] trained 20 cells in 1278s
+[v014_w19] trained 20 cells in 1277s
+[v014_w18] done in 1300s | mean payoff no_recommendation 731.20, rotation_whole 650.37, rotation_random 646.14, rotation_even 646.14, rl 686.65 | RL follow 0.763
+[v028_w00] trained 20 cells in 1286s
+[v028_w01] trained 20 cells in 1283s
+[v014_w19] done in 1299s | mean payoff no_recommendation 887.11, rotation_whole 856.43, rotation_random 856.43, rotation_even 856.43, rl 895.69 | RL follow 0.785
+[v028_w00] done in 1311s | mean payoff no_recommendation 3849.23, rotation_whole 3849.23, rotation_random 3849.23, rotation_even 3849.23, rl 3850.48 | RL follow 0.624
+[v028_w01] done in 1310s | mean payoff no_recommendation 3555.51, rotation_whole 3557.19, rotation_random 3557.19, rotation_even 3557.19, rl 3550.85 | RL follow 0.642
+[v028_w03] trained 20 cells in 1295s
+[v028_w02] trained 20 cells in 1308s
+[v028_w04] trained 20 cells in 1287s
+[v028_w03] done in 1321s | mean payoff no_recommendation 3645.51, rotation_whole 3644.02, rotation_random 3644.02, rotation_even 3644.02, rl 3635.78 | RL follow 0.663
+[v028_w05] trained 20 cells in 1295s
+[v028_w02] done in 1335s | mean payoff no_recommendation 4052.26, rotation_whole 4052.26, rotation_random 4052.26, rotation_even 4052.26, rl 4055.87 | RL follow 0.615
+[v028_w04] done in 1313s | mean payoff no_recommendation 3367.00, rotation_whole 3354.60, rotation_random 3354.60, rotation_even 3354.60, rl 3370.14 | RL follow 0.695
+[v028_w05] done in 1320s | mean payoff no_recommendation 3792.70, rotation_whole 3798.15, rotation_random 3798.15, rotation_even 3798.15, rl 3794.01 | RL follow 0.650
+[v028_w06] trained 20 cells in 1289s
+[v028_w08] trained 20 cells in 1296s
+[v028_w06] done in 1313s | mean payoff no_recommendation 3701.61, rotation_whole 3715.52, rotation_random 3715.52, rotation_even 3715.52, rl 3705.63 | RL follow 0.640
+[v028_w09] trained 20 cells in 1288s
+[v028_w07] trained 20 cells in 1306s
+[v028_w08] done in 1322s | mean payoff no_recommendation 3939.41, rotation_whole 3934.12, rotation_random 3934.12, rotation_even 3934.12, rl 3941.27 | RL follow 0.647
+[v028_w09] done in 1313s | mean payoff no_recommendation 4075.02, rotation_whole 4060.47, rotation_random 4060.47, rotation_even 4060.47, rl 4061.34 | RL follow 0.623
+[v028_w07] done in 1335s | mean payoff no_recommendation 3088.98, rotation_whole 3080.01, rotation_random 3080.01, rotation_even 3080.01, rl 3123.01 | RL follow 0.695
+[v028_w10] trained 20 cells in 1287s
+[v028_w10] done in 1312s | mean payoff no_recommendation 3588.14, rotation_whole 3588.14, rotation_random 3588.14, rotation_even 3588.14, rl 3595.77 | RL follow 0.603
+[v028_w11] trained 20 cells in 1293s
+[v028_w12] trained 20 cells in 1293s
+[v028_w13] trained 20 cells in 1295s
+[v028_w11] done in 1320s | mean payoff no_recommendation 3668.57, rotation_whole 3670.83, rotation_random 3670.83, rotation_even 3670.83, rl 3670.63 | RL follow 0.694
+[v028_w12] done in 1320s | mean payoff no_recommendation 3473.76, rotation_whole 3473.56, rotation_random 3473.56, rotation_even 3473.56, rl 3476.85 | RL follow 0.669
+[v028_w13] done in 1323s | mean payoff no_recommendation 3293.22, rotation_whole 3287.82, rotation_random 3287.82, rotation_even 3287.82, rl 3298.42 | RL follow 0.700
+[v028_w14] trained 20 cells in 1293s
+[v028_w14] done in 1318s | mean payoff no_recommendation 3639.17, rotation_whole 3646.45, rotation_random 3646.45, rotation_even 3646.45, rl 3642.49 | RL follow 0.614
+[v028_w15] trained 20 cells in 1292s
+[v028_w16] trained 20 cells in 1290s
+[v028_w17] trained 20 cells in 1292s
+[v028_w15] done in 1318s | mean payoff no_recommendation 3629.33, rotation_whole 3629.33, rotation_random 3629.33, rotation_even 3629.33, rl 3633.97 | RL follow 0.643
+[v028_w16] done in 1316s | mean payoff no_recommendation 3355.01, rotation_whole 3355.01, rotation_random 3355.01, rotation_even 3355.01, rl 3355.46 | RL follow 0.652
+[v028_w17] done in 1318s | mean payoff no_recommendation 3711.70, rotation_whole 3709.42, rotation_random 3709.42, rotation_even 3709.42, rl 3714.24 | RL follow 0.635
+[v028_w18] trained 20 cells in 1249s
+[v028_w19] trained 20 cells in 1241s
+[v028_w18] done in 1276s | mean payoff no_recommendation 3572.39, rotation_whole 3572.39, rotation_random 3572.39, rotation_even 3572.39, rl 3579.67 | RL follow 0.644
+[v028_w19] done in 1265s | mean payoff no_recommendation 3834.90, rotation_whole 3834.90, rotation_random 3834.90, rotation_even 3834.90, rl 3839.03 | RL follow 0.662

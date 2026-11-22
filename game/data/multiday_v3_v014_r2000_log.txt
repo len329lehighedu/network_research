@@ -1,0 +1,18 @@
+
+Initial infection: node 4, v=0.14
+no_recommendation: infected person-days=5.90, group payoff=3.79
+fixed_rotation: infected person-days=5.24, group payoff=-0.87
+daily_ce: infected person-days=4.65, group payoff=10.61
+daily_ce - fixed_rotation: 11.48 [9.66, 13.29]
+daily_ce - no_recommendation: 6.82 [4.98, 8.87]
+fixed_rotation - no_recommendation: -4.66 [-7.11, -2.17]
+
+Initial infection: node 0, v=0.14
+no_recommendation: infected person-days=5.72, group payoff=5.68
+fixed_rotation: infected person-days=5.49, group payoff=-3.76
+daily_ce: infected person-days=4.64, group payoff=10.81
+daily_ce - fixed_rotation: 14.58 [12.69, 16.48]
+daily_ce - no_recommendation: 5.14 [3.62, 6.90]
+fixed_rotation - no_recommendation: -9.44 [-11.87, -6.92]
+
+Saved 12000 rows to game/data/multiday_v3_v014_r2000.csv

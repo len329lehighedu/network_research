@@ -1,0 +1,25 @@
+Training rl_repaired (v=0.135)
+  repaired k=0: training score 5.6700
+  repaired k=1: training score -0.4800
+  repaired k=2: training score -0.4000
+  repaired k=3: training score -0.4000
+  repaired k=4: training score -0.4000
+  repaired k=5: training score -0.4000
+  repaired k=6: training score -0.4000
+  repaired k=7: training score -0.4000
+  repaired k=8: training score -0.4000
+  repaired k=9: training score -0.4800
+  repaired k=10: training score 5.6700
+Training done in 78s
+
+Initial infection: node 4, v=0.135, behavior=v1
+daily_ce: infected person-days=3.87, group payoff=12.00, follow rate=1.000
+rl_repaired: infected person-days=4.09, group payoff=11.91, follow rate=1.000
+rl_repaired - daily_ce: -0.08 [-1.35, 1.08]
+
+Initial infection: node 0, v=0.135, behavior=v1
+daily_ce: infected person-days=3.75, group payoff=13.61, follow rate=1.000
+rl_repaired: infected person-days=4.13, group payoff=11.40, follow rate=1.000
+rl_repaired - daily_ce: -2.21 [-3.70, -0.93]
+
+Saved 4000 rows to reinforcement_learning/data/rl_repaired_v1_v0135_r1000.csv and RL tables to reinforcement_learning/data/rl_repaired_v1_v0135_r1000.npz

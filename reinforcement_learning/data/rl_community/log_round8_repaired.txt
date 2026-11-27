@@ -1,0 +1,160 @@
+[repaired_b1_v00000_w03] trained 20 cells in 929s
+[repaired_b1_v00000_w00] trained 20 cells in 931s
+[repaired_b1_v00000_w03] done in 931s | mean payoff no_recommendation -882.35, rotation_whole -553.32, rotation_random -729.85, rotation_even -719.72, rl -456.88 | RL follow 0.889
+[repaired_b1_v00000_w00] done in 933s | mean payoff no_recommendation -810.48, rotation_whole -632.20, rotation_random -723.89, rotation_even -741.97, rl -472.35 | RL follow 0.886
+[repaired_b1_v00000_w01] trained 20 cells in 942s
+[repaired_b1_v00000_w01] done in 944s | mean payoff no_recommendation -939.17, rotation_whole -647.39, rotation_random -844.48, rotation_even -860.71, rl -509.99 | RL follow 0.885
+[repaired_b1_v00000_w02] trained 20 cells in 950s
+[repaired_b1_v00000_w02] done in 952s | mean payoff no_recommendation -882.37, rotation_whole -625.98, rotation_random -868.27, rotation_even -833.97, rl -457.97 | RL follow 0.874
+[repaired_b1_v00000_w05] trained 20 cells in 924s
+[repaired_b1_v00000_w06] trained 20 cells in 914s
+[repaired_b1_v00000_w05] done in 926s | mean payoff no_recommendation -862.37, rotation_whole -623.57, rotation_random -757.01, rotation_even -779.46, rl -473.69 | RL follow 0.903
+[repaired_b1_v00000_w06] done in 916s | mean payoff no_recommendation -861.30, rotation_whole -624.00, rotation_random -737.39, rotation_even -775.12, rl -490.79 | RL follow 0.884
+[repaired_b1_v00000_w04] trained 20 cells in 934s
+[repaired_b1_v00000_w04] done in 936s | mean payoff no_recommendation -892.10, rotation_whole -584.48, rotation_random -790.73, rotation_even -772.75, rl -469.04 | RL follow 0.891
+[repaired_b1_v00000_w07] trained 20 cells in 931s
+[repaired_b1_v00000_w07] done in 933s | mean payoff no_recommendation -1033.31, rotation_whole -662.00, rotation_random -896.83, rotation_even -891.34, rl -483.87 | RL follow 0.879
+[repaired_b1_v00000_w09] trained 20 cells in 929s
+[repaired_b1_v00000_w09] done in 931s | mean payoff no_recommendation -801.34, rotation_whole -600.36, rotation_random -716.73, rotation_even -721.37, rl -489.81 | RL follow 0.886
+[repaired_b1_v00000_w10] trained 20 cells in 924s
+[repaired_b1_v00000_w08] trained 20 cells in 933s
+[repaired_b1_v00000_w10] done in 926s | mean payoff no_recommendation -911.95, rotation_whole -624.92, rotation_random -740.72, rotation_even -762.76, rl -489.09 | RL follow 0.890
+[repaired_b1_v00000_w08] done in 935s | mean payoff no_recommendation -853.88, rotation_whole -578.73, rotation_random -726.33, rotation_even -753.35, rl -454.29 | RL follow 0.881
+[repaired_b1_v00000_w11] trained 20 cells in 938s
+[repaired_b1_v00000_w11] done in 939s | mean payoff no_recommendation -903.80, rotation_whole -600.99, rotation_random -801.79, rotation_even -806.04, rl -467.65 | RL follow 0.885
+[repaired_b1_v00000_w12] trained 20 cells in 935s
+[repaired_b1_v00000_w12] done in 937s | mean payoff no_recommendation -1016.64, rotation_whole -662.89, rotation_random -864.63, rotation_even -878.23, rl -482.37 | RL follow 0.890
+[repaired_b1_v00000_w14] trained 20 cells in 943s
+[repaired_b1_v00000_w13] trained 20 cells in 944s
+[repaired_b1_v00000_w14] done in 945s | mean payoff no_recommendation -876.56, rotation_whole -610.88, rotation_random -764.86, rotation_even -780.36, rl -477.07 | RL follow 0.879
+[repaired_b1_v00000_w13] done in 946s | mean payoff no_recommendation -971.70, rotation_whole -669.64, rotation_random -913.53, rotation_even -919.01, rl -492.30 | RL follow 0.871
+[repaired_b1_v00000_w15] trained 20 cells in 935s
+[repaired_b1_v00000_w15] done in 937s | mean payoff no_recommendation -899.68, rotation_whole -659.15, rotation_random -826.15, rotation_even -819.91, rl -468.85 | RL follow 0.887
+[repaired_b1_v00000_w16] trained 20 cells in 939s
+[repaired_b1_v00000_w16] done in 941s | mean payoff no_recommendation -921.73, rotation_whole -649.90, rotation_random -902.11, rotation_even -898.72, rl -518.16 | RL follow 0.874
+[repaired_b1_v00000_w17] trained 20 cells in 940s
+[repaired_b1_v00000_w17] done in 942s | mean payoff no_recommendation -907.60, rotation_whole -613.46, rotation_random -741.50, rotation_even -752.64, rl -484.74 | RL follow 0.896
+[repaired_b1_v00000_w18] trained 20 cells in 951s
+[repaired_b1_v00000_w18] done in 953s | mean payoff no_recommendation -950.80, rotation_whole -605.42, rotation_random -826.14, rotation_even -795.72, rl -488.97 | RL follow 0.885
+[repaired_b1_v00000_w19] trained 20 cells in 939s
+[repaired_b1_v00000_w19] done in 941s | mean payoff no_recommendation -841.29, rotation_whole -647.49, rotation_random -797.54, rotation_even -797.83, rl -499.88 | RL follow 0.889
+[repaired_b1_v02375_w00] trained 20 cells in 935s
+[repaired_b1_v02375_w00] done in 937s | mean payoff no_recommendation -514.73, rotation_whole -441.44, rotation_random -476.66, rotation_even -479.53, rl -302.79 | RL follow 0.869
+[repaired_b1_v02375_w01] trained 20 cells in 933s
+[repaired_b1_v02375_w01] done in 935s | mean payoff no_recommendation -657.41, rotation_whole -499.42, rotation_random -630.53, rotation_even -603.75, rl -374.15 | RL follow 0.849
+[repaired_b1_v02375_w03] trained 20 cells in 936s
+[repaired_b1_v02375_w03] done in 938s | mean payoff no_recommendation -608.19, rotation_whole -348.35, rotation_random -456.94, rotation_even -457.05, rl -293.79 | RL follow 0.869
+[repaired_b1_v02375_w02] trained 20 cells in 957s
+[repaired_b1_v02375_w02] done in 959s | mean payoff no_recommendation -582.18, rotation_whole -427.66, rotation_random -588.91, rotation_even -582.41, rl -335.46 | RL follow 0.832
+[repaired_b1_v02375_w04] trained 20 cells in 940s
+[repaired_b1_v02375_w04] done in 942s | mean payoff no_recommendation -629.10, rotation_whole -386.27, rotation_random -535.03, rotation_even -539.64, rl -347.22 | RL follow 0.866
+[repaired_b1_v02375_w05] trained 20 cells in 945s
+[repaired_b1_v02375_w05] done in 947s | mean payoff no_recommendation -575.28, rotation_whole -427.20, rotation_random -505.85, rotation_even -509.15, rl -318.99 | RL follow 0.880
+[repaired_b1_v02375_w06] trained 20 cells in 934s
+[repaired_b1_v02375_w06] done in 936s | mean payoff no_recommendation -577.40, rotation_whole -468.38, rotation_random -511.30, rotation_even -531.24, rl -356.43 | RL follow 0.865
+[repaired_b1_v02375_w07] trained 20 cells in 946s
+[repaired_b1_v02375_w07] done in 948s | mean payoff no_recommendation -752.63, rotation_whole -477.60, rotation_random -655.60, rotation_even -629.41, rl -342.26 | RL follow 0.853
+[repaired_b1_v02375_w08] trained 20 cells in 942s
+[repaired_b1_v02375_w08] done in 944s | mean payoff no_recommendation -563.79, rotation_whole -416.59, rotation_random -480.83, rotation_even -492.19, rl -282.07 | RL follow 0.862
+[repaired_b1_v02375_w09] trained 20 cells in 941s
+[repaired_b1_v02375_w09] done in 943s | mean payoff no_recommendation -524.71, rotation_whole -409.11, rotation_random -485.05, rotation_even -476.82, rl -335.56 | RL follow 0.854
+[repaired_b1_v02375_w10] trained 20 cells in 942s
+[repaired_b1_v02375_w10] done in 944s | mean payoff no_recommendation -640.43, rotation_whole -406.32, rotation_random -495.99, rotation_even -501.98, rl -342.14 | RL follow 0.868
+[repaired_b1_v02375_w11] trained 20 cells in 946s
+[repaired_b1_v02375_w11] done in 948s | mean payoff no_recommendation -608.59, rotation_whole -446.94, rotation_random -555.10, rotation_even -555.53, rl -353.00 | RL follow 0.847
+[repaired_b1_v02375_w12] trained 20 cells in 941s
+[repaired_b1_v02375_w12] done in 943s | mean payoff no_recommendation -735.87, rotation_whole -472.91, rotation_random -585.10, rotation_even -619.91, rl -370.82 | RL follow 0.858
+[repaired_b1_v02375_w13] trained 20 cells in 932s
+[repaired_b1_v02375_w13] done in 934s | mean payoff no_recommendation -693.53, rotation_whole -493.26, rotation_random -678.57, rotation_even -681.09, rl -370.37 | RL follow 0.849
+[repaired_b1_v02375_w14] trained 20 cells in 943s
+[repaired_b1_v02375_w14] done in 945s | mean payoff no_recommendation -583.63, rotation_whole -420.66, rotation_random -524.86, rotation_even -518.08, rl -375.26 | RL follow 0.841
+[repaired_b1_v02375_w15] trained 20 cells in 941s
+[repaired_b1_v02375_w15] done in 944s | mean payoff no_recommendation -603.00, rotation_whole -470.60, rotation_random -566.41, rotation_even -561.38, rl -344.73 | RL follow 0.857
+[repaired_b1_v02375_w17] trained 20 cells in 938s
+[repaired_b1_v02375_w16] trained 20 cells in 942s
+[repaired_b1_v02375_w17] done in 940s | mean payoff no_recommendation -626.95, rotation_whole -398.77, rotation_random -493.70, rotation_even -495.04, rl -306.76 | RL follow 0.872
+[repaired_b1_v02375_w16] done in 944s | mean payoff no_recommendation -647.68, rotation_whole -451.48, rotation_random -662.94, rotation_even -658.65, rl -396.15 | RL follow 0.829
+[repaired_b1_v02375_w18] trained 20 cells in 952s
+[repaired_b1_v02375_w18] done in 954s | mean payoff no_recommendation -668.61, rotation_whole -439.75, rotation_random -556.86, rotation_even -540.37, rl -365.05 | RL follow 0.835
+[repaired_b1_v02375_w19] trained 20 cells in 937s
+[repaired_b1_v02375_w19] done in 939s | mean payoff no_recommendation -561.09, rotation_whole -447.81, rotation_random -537.62, rotation_even -539.12, rl -387.99 | RL follow 0.843
+[repaired_b1_v04750_w00] trained 20 cells in 952s
+[repaired_b1_v04750_w00] done in 954s | mean payoff no_recommendation -199.62, rotation_whole -170.58, rotation_random -147.66, rotation_even -175.45, rl -100.12 | RL follow 0.869
+[repaired_b1_v04750_w01] trained 20 cells in 969s
+[repaired_b1_v04750_w01] done in 971s | mean payoff no_recommendation -369.81, rotation_whole -306.58, rotation_random -353.49, rotation_even -329.55, rl -206.69 | RL follow 0.834
+[repaired_b1_v04750_w03] trained 20 cells in 959s
+[repaired_b1_v04750_w03] done in 961s | mean payoff no_recommendation -278.60, rotation_whole -132.91, rotation_random -204.56, rotation_even -174.86, rl -112.82 | RL follow 0.854
+[repaired_b1_v04750_w02] trained 20 cells in 981s
+[repaired_b1_v04750_w02] done in 984s | mean payoff no_recommendation -310.15, rotation_whole -223.07, rotation_random -253.41, rotation_even -274.80, rl -121.81 | RL follow 0.826
+[repaired_b1_v04750_w04] trained 20 cells in 961s
+[repaired_b1_v04750_w04] done in 963s | mean payoff no_recommendation -353.22, rotation_whole -171.33, rotation_random -242.60, rotation_even -235.77, rl -228.91 | RL follow 0.819
+[repaired_b1_v04750_w05] trained 20 cells in 966s
+[repaired_b1_v04750_w05] done in 969s | mean payoff no_recommendation -321.51, rotation_whole -221.05, rotation_random -194.89, rotation_even -206.93, rl -99.06 | RL follow 0.874
+[repaired_b1_v04750_w06] trained 20 cells in 951s
+[repaired_b1_v04750_w06] done in 954s | mean payoff no_recommendation -273.36, rotation_whole -278.28, rotation_random -231.96, rotation_even -225.58, rl -148.17 | RL follow 0.856
+[repaired_b1_v04750_w07] trained 20 cells in 967s
+[repaired_b1_v04750_w07] done in 969s | mean payoff no_recommendation -445.63, rotation_whole -290.56, rotation_random -349.22, rotation_even -367.46, rl -230.45 | RL follow 0.820
+[repaired_b1_v04750_w08] trained 20 cells in 966s
+[repaired_b1_v04750_w08] done in 969s | mean payoff no_recommendation -268.43, rotation_whole -181.36, rotation_random -192.81, rotation_even -212.22, rl -112.45 | RL follow 0.847
+[repaired_b1_v04750_w09] trained 20 cells in 960s
+[repaired_b1_v04750_w09] done in 962s | mean payoff no_recommendation -156.15, rotation_whole -150.57, rotation_random -139.92, rotation_even -170.75, rl -78.25 | RL follow 0.878
+[repaired_b1_v04750_w10] trained 20 cells in 960s
+[repaired_b1_v04750_w10] done in 962s | mean payoff no_recommendation -336.59, rotation_whole -271.52, rotation_random -226.02, rotation_even -203.08, rl -152.24 | RL follow 0.847
+[repaired_b1_v04750_w11] trained 20 cells in 970s
+[repaired_b1_v04750_w11] done in 972s | mean payoff no_recommendation -328.45, rotation_whole -271.73, rotation_random -238.05, rotation_even -240.97, rl -185.08 | RL follow 0.830
+[repaired_b1_v04750_w12] trained 20 cells in 962s
+[repaired_b1_v04750_w12] done in 964s | mean payoff no_recommendation -490.30, rotation_whole -306.29, rotation_random -290.69, rotation_even -312.04, rl -227.85 | RL follow 0.828
+[repaired_b1_v04750_w13] trained 20 cells in 962s
+[repaired_b1_v04750_w13] done in 964s | mean payoff no_recommendation -385.46, rotation_whole -361.79, rotation_random -339.85, rotation_even -345.79, rl -217.44 | RL follow 0.823
+[repaired_b1_v04750_w14] trained 20 cells in 974s
+[repaired_b1_v04750_w14] done in 976s | mean payoff no_recommendation -284.01, rotation_whole -237.28, rotation_random -236.09, rotation_even -242.42, rl -109.54 | RL follow 0.856
+[repaired_b1_v04750_w15] trained 20 cells in 959s
+[repaired_b1_v04750_w15] done in 961s | mean payoff no_recommendation -341.21, rotation_whole -368.67, rotation_random -284.72, rotation_even -268.51, rl -161.44 | RL follow 0.842
+[repaired_b1_v04750_w16] trained 20 cells in 960s
+[repaired_b1_v04750_w16] done in 962s | mean payoff no_recommendation -373.99, rotation_whole -283.22, rotation_random -384.74, rotation_even -410.38, rl -194.89 | RL follow 0.826
+[repaired_b1_v04750_w17] trained 20 cells in 966s
+[repaired_b1_v04750_w17] done in 969s | mean payoff no_recommendation -349.25, rotation_whole -198.38, rotation_random -219.64, rotation_even -181.72, rl -196.59 | RL follow 0.835
+[repaired_b1_v04750_w18] trained 20 cells in 967s
+[repaired_b1_v04750_w18] done in 969s | mean payoff no_recommendation -334.02, rotation_whole -183.88, rotation_random -243.93, rotation_even -224.07, rl -126.89 | RL follow 0.844
+[repaired_b1_v04750_w19] trained 20 cells in 956s
+[repaired_b1_v04750_w19] done in 958s | mean payoff no_recommendation -231.12, rotation_whole -287.46, rotation_random -192.72, rotation_even -215.27, rl -139.36 | RL follow 0.845
+[repaired_b1_v07125_w00] trained 20 cells in 944s
+[repaired_b1_v07125_w00] done in 947s | mean payoff no_recommendation 87.37, rotation_whole 99.56, rotation_random 104.58, rotation_even 90.15, rl 124.77 | RL follow 0.872
+[repaired_b1_v07125_w01] trained 20 cells in 944s
+[repaired_b1_v07125_w01] done in 947s | mean payoff no_recommendation -73.63, rotation_whole -83.42, rotation_random -111.99, rotation_even -101.57, rl -2.94 | RL follow 0.848
+[repaired_b1_v07125_w03] trained 20 cells in 945s
+[repaired_b1_v07125_w03] done in 948s | mean payoff no_recommendation 24.41, rotation_whole 55.51, rotation_random -6.20, rotation_even 24.63, rl 36.13 | RL follow 0.851
+[repaired_b1_v07125_w02] trained 20 cells in 964s
+[repaired_b1_v07125_w02] done in 967s | mean payoff no_recommendation 14.40, rotation_whole 5.08, rotation_random 67.41, rotation_even 97.32, rl 20.40 | RL follow 0.826
+[repaired_b1_v07125_w04] trained 20 cells in 948s
+[repaired_b1_v07125_w04] done in 950s | mean payoff no_recommendation -37.95, rotation_whole -78.91, rotation_random -81.30, rotation_even -85.12, rl 43.08 | RL follow 0.863
+[repaired_b1_v07125_w05] trained 20 cells in 956s
+[repaired_b1_v07125_w05] done in 959s | mean payoff no_recommendation 26.28, rotation_whole 28.94, rotation_random 103.99, rotation_even 97.11, rl 70.81 | RL follow 0.866
+[repaired_b1_v07125_w06] trained 20 cells in 946s
+[repaired_b1_v07125_w06] done in 949s | mean payoff no_recommendation -2.90, rotation_whole -4.34, rotation_random 59.39, rotation_even 28.67, rl 54.70 | RL follow 0.868
+[repaired_b1_v07125_w07] trained 20 cells in 953s
+[repaired_b1_v07125_w07] done in 955s | mean payoff no_recommendation -144.94, rotation_whole -121.88, rotation_random -102.79, rotation_even -139.35, rl -42.54 | RL follow 0.832
+[repaired_b1_v07125_w08] trained 20 cells in 962s
+[repaired_b1_v07125_w08] done in 965s | mean payoff no_recommendation 43.00, rotation_whole 100.34, rotation_random 102.11, rotation_even 124.63, rl 139.78 | RL follow 0.866
+[repaired_b1_v07125_w09] trained 20 cells in 948s
+[repaired_b1_v07125_w09] done in 950s | mean payoff no_recommendation 166.51, rotation_whole 121.44, rotation_random 151.51, rotation_even 162.05, rl 176.49 | RL follow 0.885
+[repaired_b1_v07125_w10] trained 20 cells in 946s
+[repaired_b1_v07125_w10] done in 949s | mean payoff no_recommendation -33.56, rotation_whole -29.61, rotation_random 26.55, rotation_even 45.42, rl 44.73 | RL follow 0.879
+[repaired_b1_v07125_w11] trained 20 cells in 958s
+[repaired_b1_v07125_w11] done in 960s | mean payoff no_recommendation -23.84, rotation_whole -11.40, rotation_random 22.38, rotation_even 14.84, rl 7.69 | RL follow 0.844
+[repaired_b1_v07125_w12] trained 20 cells in 944s
+[repaired_b1_v07125_w12] done in 946s | mean payoff no_recommendation -161.94, rotation_whole -150.92, rotation_random -94.08, rotation_even -68.82, rl -43.25 | RL follow 0.839
+[repaired_b1_v07125_w13] trained 20 cells in 941s
+[repaired_b1_v07125_w13] done in 943s | mean payoff no_recommendation -181.08, rotation_whole -125.91, rotation_random -145.90, rotation_even -100.76, rl -59.52 | RL follow 0.837
+[repaired_b1_v07125_w14] trained 20 cells in 948s
+[repaired_b1_v07125_w14] done in 950s | mean payoff no_recommendation -18.64, rotation_whole 1.81, rotation_random 4.62, rotation_even 26.34, rl 40.83 | RL follow 0.853
+[repaired_b1_v07125_w15] trained 20 cells in 945s
+[repaired_b1_v07125_w15] done in 947s | mean payoff no_recommendation -55.12, rotation_whole -74.21, rotation_random 34.02, rotation_even 29.90, rl 3.10 | RL follow 0.839
+[repaired_b1_v07125_w16] trained 20 cells in 935s
+[repaired_b1_v07125_w16] done in 937s | mean payoff no_recommendation -78.91, rotation_whole -113.50, rotation_random -44.04, rotation_even -53.62, rl -4.12 | RL follow 0.847
+[repaired_b1_v07125_w17] trained 20 cells in 944s
+[repaired_b1_v07125_w17] done in 946s | mean payoff no_recommendation 9.55, rotation_whole 16.55, rotation_random -2.01, rotation_even 19.78, rl 77.34 | RL follow 0.866
+[repaired_b1_v07125_w18] trained 20 cells in 945s
+[repaired_b1_v07125_w18] done in 947s | mean payoff no_recommendation -41.12, rotation_whole -31.29, rotation_random 3.17, rotation_even 27.23, rl 33.99 | RL follow 0.836
+[repaired_b1_v07125_w19] trained 20 cells in 940s
+[repaired_b1_v07125_w19] done in 943s | mean payoff no_recommendation 90.34, rotation_whole -67.11, rotation_random 112.76, rotation_even 75.28, rl 84.62 | RL follow 0.862

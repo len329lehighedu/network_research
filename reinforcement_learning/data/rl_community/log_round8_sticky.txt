@@ -1,0 +1,320 @@
+[sticky_b1_v00000_w03_from_v1_repaired_b1_v00000_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w03.npz
+[sticky_b1_v00000_w01_from_v1_repaired_b1_v00000_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w01.npz
+[sticky_b1_v00000_w02_from_v1_repaired_b1_v00000_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w02.npz
+[sticky_b1_v00000_w00_from_v1_repaired_b1_v00000_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w00.npz
+[sticky_b1_v00000_w01_from_v1_repaired_b1_v00000_w01] done in 2s | mean payoff no_recommendation -939.17, rotation_whole -647.39, rotation_random -844.48, rotation_even -860.71, rl -535.88 | RL follow 0.848
+[sticky_b1_v00000_w03_from_v1_repaired_b1_v00000_w03] done in 2s | mean payoff no_recommendation -882.35, rotation_whole -553.32, rotation_random -729.85, rotation_even -719.72, rl -486.48 | RL follow 0.842
+[sticky_b1_v00000_w00_from_v1_repaired_b1_v00000_w00] done in 2s | mean payoff no_recommendation -810.48, rotation_whole -632.20, rotation_random -723.89, rotation_even -741.97, rl -477.17 | RL follow 0.841
+[sticky_b1_v00000_w02_from_v1_repaired_b1_v00000_w02] done in 2s | mean payoff no_recommendation -882.37, rotation_whole -625.98, rotation_random -868.27, rotation_even -833.97, rl -473.30 | RL follow 0.823
+[sticky_b1_v00000_w06_from_v1_repaired_b1_v00000_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w06.npz
+[sticky_b1_v00000_w04_from_v1_repaired_b1_v00000_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w04.npz
+[sticky_b1_v00000_w05_from_v1_repaired_b1_v00000_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w05.npz
+[sticky_b1_v00000_w07_from_v1_repaired_b1_v00000_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w07.npz
+[sticky_b1_v00000_w04_from_v1_repaired_b1_v00000_w04] done in 2s | mean payoff no_recommendation -892.10, rotation_whole -584.48, rotation_random -790.73, rotation_even -772.75, rl -483.57 | RL follow 0.858
+[sticky_b1_v00000_w06_from_v1_repaired_b1_v00000_w06] done in 2s | mean payoff no_recommendation -861.30, rotation_whole -624.00, rotation_random -737.39, rotation_even -775.12, rl -493.29 | RL follow 0.849
+[sticky_b1_v00000_w05_from_v1_repaired_b1_v00000_w05] done in 2s | mean payoff no_recommendation -862.37, rotation_whole -623.57, rotation_random -757.01, rotation_even -779.46, rl -477.40 | RL follow 0.884
+[sticky_b1_v00000_w07_from_v1_repaired_b1_v00000_w07] done in 2s | mean payoff no_recommendation -1033.31, rotation_whole -662.00, rotation_random -896.83, rotation_even -891.34, rl -511.12 | RL follow 0.833
+[sticky_b1_v00000_w08_from_v1_repaired_b1_v00000_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w08.npz
+[sticky_b1_v00000_w10_from_v1_repaired_b1_v00000_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w10.npz
+[sticky_b1_v00000_w09_from_v1_repaired_b1_v00000_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w09.npz
+[sticky_b1_v00000_w11_from_v1_repaired_b1_v00000_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w11.npz
+[sticky_b1_v00000_w10_from_v1_repaired_b1_v00000_w10] done in 2s | mean payoff no_recommendation -911.95, rotation_whole -624.92, rotation_random -740.72, rotation_even -762.76, rl -504.97 | RL follow 0.850
+[sticky_b1_v00000_w08_from_v1_repaired_b1_v00000_w08] done in 2s | mean payoff no_recommendation -853.88, rotation_whole -578.73, rotation_random -726.33, rotation_even -753.35, rl -479.43 | RL follow 0.841
+[sticky_b1_v00000_w09_from_v1_repaired_b1_v00000_w09] done in 2s | mean payoff no_recommendation -801.34, rotation_whole -600.36, rotation_random -716.73, rotation_even -721.37, rl -489.68 | RL follow 0.844
+[sticky_b1_v00000_w11_from_v1_repaired_b1_v00000_w11] done in 2s | mean payoff no_recommendation -903.80, rotation_whole -600.99, rotation_random -801.79, rotation_even -806.04, rl -479.02 | RL follow 0.849
+[sticky_b1_v00000_w12_from_v1_repaired_b1_v00000_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w12.npz
+[sticky_b1_v00000_w14_from_v1_repaired_b1_v00000_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w14.npz
+[sticky_b1_v00000_w13_from_v1_repaired_b1_v00000_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w13.npz
+[sticky_b1_v00000_w15_from_v1_repaired_b1_v00000_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w15.npz
+[sticky_b1_v00000_w13_from_v1_repaired_b1_v00000_w13] done in 2s | mean payoff no_recommendation -971.70, rotation_whole -669.64, rotation_random -913.53, rotation_even -919.01, rl -511.19 | RL follow 0.828
+[sticky_b1_v00000_w15_from_v1_repaired_b1_v00000_w15] done in 2s | mean payoff no_recommendation -899.68, rotation_whole -659.15, rotation_random -826.15, rotation_even -819.91, rl -495.08 | RL follow 0.845
+[sticky_b1_v00000_w12_from_v1_repaired_b1_v00000_w12] done in 2s | mean payoff no_recommendation -1016.64, rotation_whole -662.89, rotation_random -864.63, rotation_even -878.23, rl -494.21 | RL follow 0.852
+[sticky_b1_v00000_w14_from_v1_repaired_b1_v00000_w14] done in 2s | mean payoff no_recommendation -876.56, rotation_whole -610.88, rotation_random -764.86, rotation_even -780.36, rl -501.09 | RL follow 0.834
+[sticky_b1_v00000_w16_from_v1_repaired_b1_v00000_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w16.npz
+[sticky_b1_v00000_w17_from_v1_repaired_b1_v00000_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w17.npz
+[sticky_b1_v00000_w18_from_v1_repaired_b1_v00000_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w18.npz
+[sticky_b1_v00000_w19_from_v1_repaired_b1_v00000_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w19.npz
+[sticky_b1_v00000_w16_from_v1_repaired_b1_v00000_w16] done in 2s | mean payoff no_recommendation -921.73, rotation_whole -649.90, rotation_random -902.11, rotation_even -898.72, rl -531.23 | RL follow 0.820
+[sticky_b1_v00000_w19_from_v1_repaired_b1_v00000_w19] done in 2s | mean payoff no_recommendation -841.29, rotation_whole -647.49, rotation_random -797.54, rotation_even -797.83, rl -527.81 | RL follow 0.837
+[sticky_b1_v00000_w17_from_v1_repaired_b1_v00000_w17] done in 2s | mean payoff no_recommendation -907.60, rotation_whole -613.46, rotation_random -741.50, rotation_even -752.64, rl -497.53 | RL follow 0.834
+[sticky_b1_v00000_w18_from_v1_repaired_b1_v00000_w18] done in 2s | mean payoff no_recommendation -950.80, rotation_whole -605.42, rotation_random -826.14, rotation_even -795.72, rl -490.46 | RL follow 0.834
+[sticky_b1_v02375_w00_from_v1_repaired_b1_v02375_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w00.npz
+[sticky_b1_v02375_w01_from_v1_repaired_b1_v02375_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w01.npz
+[sticky_b1_v02375_w02_from_v1_repaired_b1_v02375_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w02.npz
+[sticky_b1_v02375_w03_from_v1_repaired_b1_v02375_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w03.npz
+[sticky_b1_v02375_w01_from_v1_repaired_b1_v02375_w01] done in 2s | mean payoff no_recommendation -657.41, rotation_whole -499.42, rotation_random -630.53, rotation_even -603.75, rl -398.92 | RL follow 0.813
+[sticky_b1_v02375_w00_from_v1_repaired_b1_v02375_w00] done in 2s | mean payoff no_recommendation -514.73, rotation_whole -441.44, rotation_random -476.66, rotation_even -479.53, rl -313.12 | RL follow 0.840
+[sticky_b1_v02375_w02_from_v1_repaired_b1_v02375_w02] done in 2s | mean payoff no_recommendation -582.18, rotation_whole -427.66, rotation_random -588.91, rotation_even -582.41, rl -345.10 | RL follow 0.794
+[sticky_b1_v02375_w03_from_v1_repaired_b1_v02375_w03] done in 2s | mean payoff no_recommendation -608.19, rotation_whole -348.35, rotation_random -456.94, rotation_even -457.05, rl -320.04 | RL follow 0.846
+[sticky_b1_v02375_w04_from_v1_repaired_b1_v02375_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w04.npz
+[sticky_b1_v02375_w06_from_v1_repaired_b1_v02375_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w06.npz
+[sticky_b1_v02375_w05_from_v1_repaired_b1_v02375_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w05.npz
+[sticky_b1_v02375_w07_from_v1_repaired_b1_v02375_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w07.npz
+[sticky_b1_v02375_w04_from_v1_repaired_b1_v02375_w04] done in 2s | mean payoff no_recommendation -629.10, rotation_whole -386.27, rotation_random -535.03, rotation_even -539.64, rl -378.39 | RL follow 0.827
+[sticky_b1_v02375_w06_from_v1_repaired_b1_v02375_w06] done in 2s | mean payoff no_recommendation -577.40, rotation_whole -468.38, rotation_random -511.30, rotation_even -531.24, rl -357.54 | RL follow 0.847
+[sticky_b1_v02375_w05_from_v1_repaired_b1_v02375_w05] done in 2s | mean payoff no_recommendation -575.28, rotation_whole -427.20, rotation_random -505.85, rotation_even -509.15, rl -321.48 | RL follow 0.860
+[sticky_b1_v02375_w07_from_v1_repaired_b1_v02375_w07] done in 2s | mean payoff no_recommendation -752.63, rotation_whole -477.60, rotation_random -655.60, rotation_even -629.41, rl -355.82 | RL follow 0.820
+[sticky_b1_v02375_w08_from_v1_repaired_b1_v02375_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w08.npz
+[sticky_b1_v02375_w09_from_v1_repaired_b1_v02375_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w09.npz
+[sticky_b1_v02375_w10_from_v1_repaired_b1_v02375_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w10.npz
+[sticky_b1_v02375_w11_from_v1_repaired_b1_v02375_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w11.npz
+[sticky_b1_v02375_w08_from_v1_repaired_b1_v02375_w08] done in 2s | mean payoff no_recommendation -563.79, rotation_whole -416.59, rotation_random -480.83, rotation_even -492.19, rl -312.01 | RL follow 0.823
+[sticky_b1_v02375_w09_from_v1_repaired_b1_v02375_w09] done in 2s | mean payoff no_recommendation -524.71, rotation_whole -409.11, rotation_random -485.05, rotation_even -476.82, rl -331.70 | RL follow 0.834
+[sticky_b1_v02375_w10_from_v1_repaired_b1_v02375_w10] done in 2s | mean payoff no_recommendation -640.43, rotation_whole -406.32, rotation_random -495.99, rotation_even -501.98, rl -360.18 | RL follow 0.842
+[sticky_b1_v02375_w11_from_v1_repaired_b1_v02375_w11] done in 2s | mean payoff no_recommendation -608.59, rotation_whole -446.94, rotation_random -555.10, rotation_even -555.53, rl -340.34 | RL follow 0.832
+[sticky_b1_v02375_w12_from_v1_repaired_b1_v02375_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w12.npz
+[sticky_b1_v02375_w13_from_v1_repaired_b1_v02375_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w13.npz
+[sticky_b1_v02375_w14_from_v1_repaired_b1_v02375_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w14.npz
+[sticky_b1_v02375_w15_from_v1_repaired_b1_v02375_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w15.npz
+[sticky_b1_v02375_w12_from_v1_repaired_b1_v02375_w12] done in 2s | mean payoff no_recommendation -735.87, rotation_whole -472.91, rotation_random -585.10, rotation_even -619.91, rl -369.51 | RL follow 0.834
+[sticky_b1_v02375_w13_from_v1_repaired_b1_v02375_w13] done in 2s | mean payoff no_recommendation -693.53, rotation_whole -493.26, rotation_random -678.57, rotation_even -681.09, rl -374.32 | RL follow 0.817
+[sticky_b1_v02375_w14_from_v1_repaired_b1_v02375_w14] done in 2s | mean payoff no_recommendation -583.63, rotation_whole -420.66, rotation_random -524.86, rotation_even -518.08, rl -372.76 | RL follow 0.806
+[sticky_b1_v02375_w15_from_v1_repaired_b1_v02375_w15] done in 2s | mean payoff no_recommendation -603.00, rotation_whole -470.60, rotation_random -566.41, rotation_even -561.38, rl -332.22 | RL follow 0.842
+[sticky_b1_v02375_w16_from_v1_repaired_b1_v02375_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w16.npz
+[sticky_b1_v02375_w17_from_v1_repaired_b1_v02375_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w17.npz
+[sticky_b1_v02375_w18_from_v1_repaired_b1_v02375_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w18.npz
+[sticky_b1_v02375_w19_from_v1_repaired_b1_v02375_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w19.npz
+[sticky_b1_v02375_w16_from_v1_repaired_b1_v02375_w16] done in 2s | mean payoff no_recommendation -647.68, rotation_whole -451.48, rotation_random -662.94, rotation_even -658.65, rl -381.66 | RL follow 0.818
+[sticky_b1_v02375_w17_from_v1_repaired_b1_v02375_w17] done in 2s | mean payoff no_recommendation -626.95, rotation_whole -398.77, rotation_random -493.70, rotation_even -495.04, rl -342.70 | RL follow 0.834
+[sticky_b1_v02375_w19_from_v1_repaired_b1_v02375_w19] done in 2s | mean payoff no_recommendation -561.09, rotation_whole -447.81, rotation_random -537.62, rotation_even -539.12, rl -379.40 | RL follow 0.824
+[sticky_b1_v02375_w18_from_v1_repaired_b1_v02375_w18] done in 2s | mean payoff no_recommendation -668.61, rotation_whole -439.75, rotation_random -556.86, rotation_even -540.37, rl -358.86 | RL follow 0.826
+[sticky_b1_v04750_w00_from_v1_repaired_b1_v04750_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w00.npz
+[sticky_b1_v04750_w01_from_v1_repaired_b1_v04750_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w01.npz
+[sticky_b1_v04750_w02_from_v1_repaired_b1_v04750_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w02.npz
+[sticky_b1_v04750_w03_from_v1_repaired_b1_v04750_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w03.npz
+[sticky_b1_v04750_w01_from_v1_repaired_b1_v04750_w01] done in 2s | mean payoff no_recommendation -369.81, rotation_whole -306.58, rotation_random -353.49, rotation_even -329.55, rl -250.00 | RL follow 0.818
+[sticky_b1_v04750_w00_from_v1_repaired_b1_v04750_w00] done in 2s | mean payoff no_recommendation -199.62, rotation_whole -170.58, rotation_random -147.66, rotation_even -175.45, rl -81.29 | RL follow 0.872
+[sticky_b1_v04750_w02_from_v1_repaired_b1_v04750_w02] done in 2s | mean payoff no_recommendation -310.15, rotation_whole -223.07, rotation_random -253.41, rotation_even -274.80, rl -130.89 | RL follow 0.816
+[sticky_b1_v04750_w03_from_v1_repaired_b1_v04750_w03] done in 2s | mean payoff no_recommendation -278.60, rotation_whole -132.91, rotation_random -204.56, rotation_even -174.86, rl -103.59 | RL follow 0.848
+[sticky_b1_v04750_w04_from_v1_repaired_b1_v04750_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w04.npz
+[sticky_b1_v04750_w05_from_v1_repaired_b1_v04750_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w05.npz
+[sticky_b1_v04750_w06_from_v1_repaired_b1_v04750_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w06.npz
+[sticky_b1_v04750_w07_from_v1_repaired_b1_v04750_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w07.npz
+[sticky_b1_v04750_w04_from_v1_repaired_b1_v04750_w04] done in 2s | mean payoff no_recommendation -353.22, rotation_whole -171.33, rotation_random -242.60, rotation_even -235.77, rl -201.84 | RL follow 0.824
+[sticky_b1_v04750_w05_from_v1_repaired_b1_v04750_w05] done in 2s | mean payoff no_recommendation -321.51, rotation_whole -221.05, rotation_random -194.89, rotation_even -206.93, rl -99.18 | RL follow 0.869
+[sticky_b1_v04750_w06_from_v1_repaired_b1_v04750_w06] done in 2s | mean payoff no_recommendation -273.36, rotation_whole -278.28, rotation_random -231.96, rotation_even -225.58, rl -157.74 | RL follow 0.845
+[sticky_b1_v04750_w07_from_v1_repaired_b1_v04750_w07] done in 2s | mean payoff no_recommendation -445.63, rotation_whole -290.56, rotation_random -349.22, rotation_even -367.46, rl -215.91 | RL follow 0.825
+[sticky_b1_v04750_w08_from_v1_repaired_b1_v04750_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w08.npz
+[sticky_b1_v04750_w09_from_v1_repaired_b1_v04750_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w09.npz
+[sticky_b1_v04750_w10_from_v1_repaired_b1_v04750_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w10.npz
+[sticky_b1_v04750_w11_from_v1_repaired_b1_v04750_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w11.npz
+[sticky_b1_v04750_w08_from_v1_repaired_b1_v04750_w08] done in 2s | mean payoff no_recommendation -268.43, rotation_whole -181.36, rotation_random -192.81, rotation_even -212.22, rl -130.19 | RL follow 0.831
+[sticky_b1_v04750_w09_from_v1_repaired_b1_v04750_w09] done in 2s | mean payoff no_recommendation -156.15, rotation_whole -150.57, rotation_random -139.92, rotation_even -170.75, rl -76.15 | RL follow 0.871
+[sticky_b1_v04750_w11_from_v1_repaired_b1_v04750_w11] done in 2s | mean payoff no_recommendation -328.45, rotation_whole -271.73, rotation_random -238.05, rotation_even -240.97, rl -189.57 | RL follow 0.820
+[sticky_b1_v04750_w10_from_v1_repaired_b1_v04750_w10] done in 2s | mean payoff no_recommendation -336.59, rotation_whole -271.52, rotation_random -226.02, rotation_even -203.08, rl -139.64 | RL follow 0.847
+[sticky_b1_v04750_w12_from_v1_repaired_b1_v04750_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w12.npz
+[sticky_b1_v04750_w13_from_v1_repaired_b1_v04750_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w13.npz
+[sticky_b1_v04750_w14_from_v1_repaired_b1_v04750_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w14.npz
+[sticky_b1_v04750_w15_from_v1_repaired_b1_v04750_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w15.npz
+[sticky_b1_v04750_w12_from_v1_repaired_b1_v04750_w12] done in 2s | mean payoff no_recommendation -490.30, rotation_whole -306.29, rotation_random -290.69, rotation_even -312.04, rl -248.00 | RL follow 0.809
+[sticky_b1_v04750_w13_from_v1_repaired_b1_v04750_w13] done in 2s | mean payoff no_recommendation -385.46, rotation_whole -361.79, rotation_random -339.85, rotation_even -345.79, rl -216.70 | RL follow 0.816
+[sticky_b1_v04750_w15_from_v1_repaired_b1_v04750_w15] done in 2s | mean payoff no_recommendation -341.21, rotation_whole -368.67, rotation_random -284.72, rotation_even -268.51, rl -169.13 | RL follow 0.828
+[sticky_b1_v04750_w14_from_v1_repaired_b1_v04750_w14] done in 2s | mean payoff no_recommendation -284.01, rotation_whole -237.28, rotation_random -236.09, rotation_even -242.42, rl -121.26 | RL follow 0.848
+[sticky_b1_v04750_w16_from_v1_repaired_b1_v04750_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w16.npz
+[sticky_b1_v04750_w17_from_v1_repaired_b1_v04750_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w17.npz
+[sticky_b1_v04750_w18_from_v1_repaired_b1_v04750_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w18.npz
+[sticky_b1_v04750_w19_from_v1_repaired_b1_v04750_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w19.npz
+[sticky_b1_v04750_w16_from_v1_repaired_b1_v04750_w16] done in 2s | mean payoff no_recommendation -373.99, rotation_whole -283.22, rotation_random -384.74, rotation_even -410.38, rl -218.05 | RL follow 0.816
+[sticky_b1_v04750_w17_from_v1_repaired_b1_v04750_w17] done in 2s | mean payoff no_recommendation -349.25, rotation_whole -198.38, rotation_random -219.64, rotation_even -181.72, rl -196.88 | RL follow 0.828
+[sticky_b1_v04750_w18_from_v1_repaired_b1_v04750_w18] done in 2s | mean payoff no_recommendation -334.02, rotation_whole -183.88, rotation_random -243.93, rotation_even -224.07, rl -110.14 | RL follow 0.842
+[sticky_b1_v04750_w19_from_v1_repaired_b1_v04750_w19] done in 2s | mean payoff no_recommendation -231.12, rotation_whole -287.46, rotation_random -192.72, rotation_even -215.27, rl -134.52 | RL follow 0.838
+[sticky_b1_v07125_w00_from_v1_repaired_b1_v07125_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w00.npz
+[sticky_b1_v07125_w01_from_v1_repaired_b1_v07125_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w01.npz
+[sticky_b1_v07125_w02_from_v1_repaired_b1_v07125_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w02.npz
+[sticky_b1_v07125_w03_from_v1_repaired_b1_v07125_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w03.npz
+[sticky_b1_v07125_w00_from_v1_repaired_b1_v07125_w00] done in 2s | mean payoff no_recommendation 87.37, rotation_whole 99.56, rotation_random 104.58, rotation_even 90.15, rl 114.15 | RL follow 0.867
+[sticky_b1_v07125_w01_from_v1_repaired_b1_v07125_w01] done in 2s | mean payoff no_recommendation -73.63, rotation_whole -83.42, rotation_random -111.99, rotation_even -101.57, rl -24.01 | RL follow 0.836
+[sticky_b1_v07125_w03_from_v1_repaired_b1_v07125_w03] done in 2s | mean payoff no_recommendation 24.41, rotation_whole 55.51, rotation_random -6.20, rotation_even 24.63, rl 32.03 | RL follow 0.850
+[sticky_b1_v07125_w02_from_v1_repaired_b1_v07125_w02] done in 2s | mean payoff no_recommendation 14.40, rotation_whole 5.08, rotation_random 67.41, rotation_even 97.32, rl 55.20 | RL follow 0.832
+[sticky_b1_v07125_w04_from_v1_repaired_b1_v07125_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w04.npz
+[sticky_b1_v07125_w05_from_v1_repaired_b1_v07125_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w05.npz
+[sticky_b1_v07125_w06_from_v1_repaired_b1_v07125_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w06.npz
+[sticky_b1_v07125_w07_from_v1_repaired_b1_v07125_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w07.npz
+[sticky_b1_v07125_w04_from_v1_repaired_b1_v07125_w04] done in 2s | mean payoff no_recommendation -37.95, rotation_whole -78.91, rotation_random -81.30, rotation_even -85.12, rl 40.25 | RL follow 0.858
+[sticky_b1_v07125_w05_from_v1_repaired_b1_v07125_w05] done in 2s | mean payoff no_recommendation 26.28, rotation_whole 28.94, rotation_random 103.99, rotation_even 97.11, rl 57.95 | RL follow 0.862
+[sticky_b1_v07125_w07_from_v1_repaired_b1_v07125_w07] done in 2s | mean payoff no_recommendation -144.94, rotation_whole -121.88, rotation_random -102.79, rotation_even -139.35, rl -64.65 | RL follow 0.823
+[sticky_b1_v07125_w06_from_v1_repaired_b1_v07125_w06] done in 2s | mean payoff no_recommendation -2.90, rotation_whole -4.34, rotation_random 59.39, rotation_even 28.67, rl 53.42 | RL follow 0.865
+[sticky_b1_v07125_w08_from_v1_repaired_b1_v07125_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w08.npz
+[sticky_b1_v07125_w09_from_v1_repaired_b1_v07125_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w09.npz
+[sticky_b1_v07125_w10_from_v1_repaired_b1_v07125_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w10.npz
+[sticky_b1_v07125_w11_from_v1_repaired_b1_v07125_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w11.npz
+[sticky_b1_v07125_w08_from_v1_repaired_b1_v07125_w08] done in 2s | mean payoff no_recommendation 43.00, rotation_whole 100.34, rotation_random 102.11, rotation_even 124.63, rl 181.91 | RL follow 0.872
+[sticky_b1_v07125_w09_from_v1_repaired_b1_v07125_w09] done in 2s | mean payoff no_recommendation 166.51, rotation_whole 121.44, rotation_random 151.51, rotation_even 162.05, rl 161.59 | RL follow 0.878
+[sticky_b1_v07125_w11_from_v1_repaired_b1_v07125_w11] done in 2s | mean payoff no_recommendation -23.84, rotation_whole -11.40, rotation_random 22.38, rotation_even 14.84, rl 4.32 | RL follow 0.840
+[sticky_b1_v07125_w10_from_v1_repaired_b1_v07125_w10] done in 2s | mean payoff no_recommendation -33.56, rotation_whole -29.61, rotation_random 26.55, rotation_even 45.42, rl 50.77 | RL follow 0.878
+[sticky_b1_v07125_w12_from_v1_repaired_b1_v07125_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w12.npz
+[sticky_b1_v07125_w13_from_v1_repaired_b1_v07125_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w13.npz
+[sticky_b1_v07125_w14_from_v1_repaired_b1_v07125_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w14.npz
+[sticky_b1_v07125_w15_from_v1_repaired_b1_v07125_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w15.npz
+[sticky_b1_v07125_w12_from_v1_repaired_b1_v07125_w12] done in 2s | mean payoff no_recommendation -161.94, rotation_whole -150.92, rotation_random -94.08, rotation_even -68.82, rl -25.55 | RL follow 0.838
+[sticky_b1_v07125_w13_from_v1_repaired_b1_v07125_w13] done in 2s | mean payoff no_recommendation -181.08, rotation_whole -125.91, rotation_random -145.90, rotation_even -100.76, rl -104.21 | RL follow 0.820
+[sticky_b1_v07125_w15_from_v1_repaired_b1_v07125_w15] done in 2s | mean payoff no_recommendation -55.12, rotation_whole -74.21, rotation_random 34.02, rotation_even 29.90, rl 5.78 | RL follow 0.838
+[sticky_b1_v07125_w14_from_v1_repaired_b1_v07125_w14] done in 2s | mean payoff no_recommendation -18.64, rotation_whole 1.81, rotation_random 4.62, rotation_even 26.34, rl 34.85 | RL follow 0.852
+[sticky_b1_v07125_w16_from_v1_repaired_b1_v07125_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w16.npz
+[sticky_b1_v07125_w17_from_v1_repaired_b1_v07125_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w17.npz
+[sticky_b1_v07125_w18_from_v1_repaired_b1_v07125_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w18.npz
+[sticky_b1_v07125_w19_from_v1_repaired_b1_v07125_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w19.npz
+[sticky_b1_v07125_w16_from_v1_repaired_b1_v07125_w16] done in 2s | mean payoff no_recommendation -78.91, rotation_whole -113.50, rotation_random -44.04, rotation_even -53.62, rl -35.27 | RL follow 0.834
+[sticky_b1_v07125_w17_from_v1_repaired_b1_v07125_w17] done in 2s | mean payoff no_recommendation 9.55, rotation_whole 16.55, rotation_random -2.01, rotation_even 19.78, rl 81.51 | RL follow 0.860
+[sticky_b1_v07125_w18_from_v1_repaired_b1_v07125_w18] done in 2s | mean payoff no_recommendation -41.12, rotation_whole -31.29, rotation_random 3.17, rotation_even 27.23, rl 13.37 | RL follow 0.826
+[sticky_b1_v07125_w19_from_v1_repaired_b1_v07125_w19] done in 2s | mean payoff no_recommendation 90.34, rotation_whole -67.11, rotation_random 112.76, rotation_even 75.28, rl 106.76 | RL follow 0.867
+[sticky_b1_v00000_w00_from_v1_repaired_b1_v00000_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w00.npz
+[sticky_b1_v00000_w01_from_v1_repaired_b1_v00000_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w01.npz
+[sticky_b1_v00000_w02_from_v1_repaired_b1_v00000_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w02.npz
+[sticky_b1_v00000_w03_from_v1_repaired_b1_v00000_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w03.npz
+[sticky_b1_v00000_w00_from_v1_repaired_b1_v00000_w00] done in 3s | mean payoff no_recommendation -810.48, rotation_whole -680.41, rotation_random -568.42, rotation_even -538.57, rl -481.62 | RL follow 0.891
+[sticky_b1_v00000_w01_from_v1_repaired_b1_v00000_w01] done in 3s | mean payoff no_recommendation -939.17, rotation_whole -683.49, rotation_random -594.24, rotation_even -607.52, rl -510.25 | RL follow 0.881
+[sticky_b1_v00000_w03_from_v1_repaired_b1_v00000_w03] done in 3s | mean payoff no_recommendation -882.35, rotation_whole -646.90, rotation_random -550.47, rotation_even -522.62, rl -473.31 | RL follow 0.885
+[sticky_b1_v00000_w02_from_v1_repaired_b1_v00000_w02] done in 3s | mean payoff no_recommendation -882.37, rotation_whole -632.17, rotation_random -529.08, rotation_even -531.25, rl -460.72 | RL follow 0.884
+[sticky_b1_v00000_w04_from_v1_repaired_b1_v00000_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w04.npz
+[sticky_b1_v00000_w05_from_v1_repaired_b1_v00000_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w05.npz
+[sticky_b1_v00000_w06_from_v1_repaired_b1_v00000_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w06.npz
+[sticky_b1_v00000_w07_from_v1_repaired_b1_v00000_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w07.npz
+[sticky_b1_v00000_w04_from_v1_repaired_b1_v00000_w04] done in 3s | mean payoff no_recommendation -892.10, rotation_whole -636.03, rotation_random -565.40, rotation_even -556.99, rl -471.32 | RL follow 0.902
+[sticky_b1_v00000_w05_from_v1_repaired_b1_v00000_w05] done in 3s | mean payoff no_recommendation -862.37, rotation_whole -688.35, rotation_random -534.27, rotation_even -530.91, rl -472.72 | RL follow 0.900
+[sticky_b1_v00000_w06_from_v1_repaired_b1_v00000_w06] done in 3s | mean payoff no_recommendation -861.30, rotation_whole -681.74, rotation_random -546.21, rotation_even -557.45, rl -493.82 | RL follow 0.896
+[sticky_b1_v00000_w07_from_v1_repaired_b1_v00000_w07] done in 3s | mean payoff no_recommendation -1033.31, rotation_whole -771.71, rotation_random -625.15, rotation_even -595.39, rl -487.15 | RL follow 0.895
+[sticky_b1_v00000_w08_from_v1_repaired_b1_v00000_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w08.npz
+[sticky_b1_v00000_w09_from_v1_repaired_b1_v00000_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w09.npz
+[sticky_b1_v00000_w10_from_v1_repaired_b1_v00000_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w10.npz
+[sticky_b1_v00000_w11_from_v1_repaired_b1_v00000_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w11.npz
+[sticky_b1_v00000_w08_from_v1_repaired_b1_v00000_w08] done in 3s | mean payoff no_recommendation -853.88, rotation_whole -632.83, rotation_random -493.53, rotation_even -521.81, rl -461.46 | RL follow 0.891
+[sticky_b1_v00000_w09_from_v1_repaired_b1_v00000_w09] done in 3s | mean payoff no_recommendation -801.34, rotation_whole -675.38, rotation_random -561.93, rotation_even -530.78, rl -477.72 | RL follow 0.891
+[sticky_b1_v00000_w10_from_v1_repaired_b1_v00000_w10] done in 3s | mean payoff no_recommendation -911.95, rotation_whole -711.04, rotation_random -580.75, rotation_even -546.60, rl -494.65 | RL follow 0.893
+[sticky_b1_v00000_w11_from_v1_repaired_b1_v00000_w11] done in 3s | mean payoff no_recommendation -903.80, rotation_whole -690.38, rotation_random -565.43, rotation_even -531.94, rl -466.80 | RL follow 0.893
+[sticky_b1_v00000_w12_from_v1_repaired_b1_v00000_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w12.npz
+[sticky_b1_v00000_w13_from_v1_repaired_b1_v00000_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w13.npz
+[sticky_b1_v00000_w14_from_v1_repaired_b1_v00000_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w14.npz
+[sticky_b1_v00000_w15_from_v1_repaired_b1_v00000_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w15.npz
+[sticky_b1_v00000_w12_from_v1_repaired_b1_v00000_w12] done in 3s | mean payoff no_recommendation -1016.64, rotation_whole -758.39, rotation_random -620.30, rotation_even -569.69, rl -502.97 | RL follow 0.890
+[sticky_b1_v00000_w13_from_v1_repaired_b1_v00000_w13] done in 3s | mean payoff no_recommendation -971.70, rotation_whole -758.77, rotation_random -604.16, rotation_even -589.50, rl -504.86 | RL follow 0.888
+[sticky_b1_v00000_w14_from_v1_repaired_b1_v00000_w14] done in 3s | mean payoff no_recommendation -876.56, rotation_whole -701.06, rotation_random -578.45, rotation_even -562.43, rl -487.62 | RL follow 0.881
+[sticky_b1_v00000_w15_from_v1_repaired_b1_v00000_w15] done in 3s | mean payoff no_recommendation -899.68, rotation_whole -738.64, rotation_random -549.70, rotation_even -544.19, rl -479.91 | RL follow 0.882
+[sticky_b1_v00000_w16_from_v1_repaired_b1_v00000_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w16.npz
+[sticky_b1_v00000_w17_from_v1_repaired_b1_v00000_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w17.npz
+[sticky_b1_v00000_w18_from_v1_repaired_b1_v00000_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w18.npz
+[sticky_b1_v00000_w19_from_v1_repaired_b1_v00000_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v00000_w19.npz
+[sticky_b1_v00000_w16_from_v1_repaired_b1_v00000_w16] done in 3s | mean payoff no_recommendation -921.73, rotation_whole -741.49, rotation_random -600.32, rotation_even -575.34, rl -518.99 | RL follow 0.878
+[sticky_b1_v00000_w17_from_v1_repaired_b1_v00000_w17] done in 3s | mean payoff no_recommendation -907.60, rotation_whole -668.75, rotation_random -555.87, rotation_even -565.07, rl -487.56 | RL follow 0.880
+[sticky_b1_v00000_w18_from_v1_repaired_b1_v00000_w18] done in 3s | mean payoff no_recommendation -950.80, rotation_whole -703.83, rotation_random -595.75, rotation_even -568.32, rl -508.00 | RL follow 0.881
+[sticky_b1_v00000_w19_from_v1_repaired_b1_v00000_w19] done in 3s | mean payoff no_recommendation -841.29, rotation_whole -716.98, rotation_random -581.34, rotation_even -567.49, rl -503.91 | RL follow 0.888
+[sticky_b1_v02375_w00_from_v1_repaired_b1_v02375_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w00.npz
+[sticky_b1_v02375_w01_from_v1_repaired_b1_v02375_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w01.npz
+[sticky_b1_v02375_w02_from_v1_repaired_b1_v02375_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w02.npz
+[sticky_b1_v02375_w03_from_v1_repaired_b1_v02375_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w03.npz
+[sticky_b1_v02375_w00_from_v1_repaired_b1_v02375_w00] done in 3s | mean payoff no_recommendation -514.73, rotation_whole -476.08, rotation_random -383.06, rotation_even -369.60, rl -309.10 | RL follow 0.891
+[sticky_b1_v02375_w01_from_v1_repaired_b1_v02375_w01] done in 3s | mean payoff no_recommendation -657.41, rotation_whole -512.45, rotation_random -431.17, rotation_even -456.06, rl -369.79 | RL follow 0.883
+[sticky_b1_v02375_w02_from_v1_repaired_b1_v02375_w02] done in 3s | mean payoff no_recommendation -582.18, rotation_whole -441.97, rotation_random -354.74, rotation_even -380.65, rl -301.10 | RL follow 0.867
+[sticky_b1_v02375_w03_from_v1_repaired_b1_v02375_w03] done in 3s | mean payoff no_recommendation -608.19, rotation_whole -464.29, rotation_random -378.53, rotation_even -343.90, rl -301.26 | RL follow 0.881
+[sticky_b1_v02375_w04_from_v1_repaired_b1_v02375_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w04.npz
+[sticky_b1_v02375_w05_from_v1_repaired_b1_v02375_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w05.npz
+[sticky_b1_v02375_w06_from_v1_repaired_b1_v02375_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w06.npz
+[sticky_b1_v02375_w07_from_v1_repaired_b1_v02375_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w07.npz
+[sticky_b1_v02375_w04_from_v1_repaired_b1_v02375_w04] done in 3s | mean payoff no_recommendation -629.10, rotation_whole -451.34, rotation_random -414.37, rotation_even -431.64, rl -337.62 | RL follow 0.892
+[sticky_b1_v02375_w05_from_v1_repaired_b1_v02375_w05] done in 3s | mean payoff no_recommendation -575.28, rotation_whole -477.13, rotation_random -364.40, rotation_even -370.58, rl -313.16 | RL follow 0.898
+[sticky_b1_v02375_w06_from_v1_repaired_b1_v02375_w06] done in 3s | mean payoff no_recommendation -577.40, rotation_whole -489.98, rotation_random -395.39, rotation_even -405.76, rl -378.10 | RL follow 0.884
+[sticky_b1_v02375_w07_from_v1_repaired_b1_v02375_w07] done in 3s | mean payoff no_recommendation -752.63, rotation_whole -577.64, rotation_random -486.46, rotation_even -449.49, rl -341.44 | RL follow 0.879
+[sticky_b1_v02375_w08_from_v1_repaired_b1_v02375_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w08.npz
+[sticky_b1_v02375_w09_from_v1_repaired_b1_v02375_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w09.npz
+[sticky_b1_v02375_w10_from_v1_repaired_b1_v02375_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w10.npz
+[sticky_b1_v02375_w11_from_v1_repaired_b1_v02375_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w11.npz
+[sticky_b1_v02375_w08_from_v1_repaired_b1_v02375_w08] done in 3s | mean payoff no_recommendation -563.79, rotation_whole -419.34, rotation_random -327.00, rotation_even -344.36, rl -314.40 | RL follow 0.874
+[sticky_b1_v02375_w09_from_v1_repaired_b1_v02375_w09] done in 3s | mean payoff no_recommendation -524.71, rotation_whole -465.18, rotation_random -408.83, rotation_even -374.07, rl -331.64 | RL follow 0.885
+[sticky_b1_v02375_w10_from_v1_repaired_b1_v02375_w10] done in 3s | mean payoff no_recommendation -640.43, rotation_whole -507.14, rotation_random -439.83, rotation_even -381.09, rl -367.93 | RL follow 0.884
+[sticky_b1_v02375_w11_from_v1_repaired_b1_v02375_w11] done in 3s | mean payoff no_recommendation -608.59, rotation_whole -481.93, rotation_random -424.94, rotation_even -364.71, rl -343.42 | RL follow 0.878
+[sticky_b1_v02375_w12_from_v1_repaired_b1_v02375_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w12.npz
+[sticky_b1_v02375_w13_from_v1_repaired_b1_v02375_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w13.npz
+[sticky_b1_v02375_w14_from_v1_repaired_b1_v02375_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w14.npz
+[sticky_b1_v02375_w15_from_v1_repaired_b1_v02375_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w15.npz
+[sticky_b1_v02375_w12_from_v1_repaired_b1_v02375_w12] done in 3s | mean payoff no_recommendation -735.87, rotation_whole -561.06, rotation_random -470.97, rotation_even -435.95, rl -355.90 | RL follow 0.883
+[sticky_b1_v02375_w13_from_v1_repaired_b1_v02375_w13] done in 3s | mean payoff no_recommendation -693.53, rotation_whole -546.86, rotation_random -463.72, rotation_even -454.21, rl -406.86 | RL follow 0.881
+[sticky_b1_v02375_w14_from_v1_repaired_b1_v02375_w14] done in 3s | mean payoff no_recommendation -583.63, rotation_whole -501.25, rotation_random -428.88, rotation_even -405.70, rl -362.68 | RL follow 0.865
+[sticky_b1_v02375_w15_from_v1_repaired_b1_v02375_w15] done in 3s | mean payoff no_recommendation -603.00, rotation_whole -545.81, rotation_random -390.46, rotation_even -401.55, rl -319.05 | RL follow 0.876
+[sticky_b1_v02375_w16_from_v1_repaired_b1_v02375_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w16.npz
+[sticky_b1_v02375_w17_from_v1_repaired_b1_v02375_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w17.npz
+[sticky_b1_v02375_w18_from_v1_repaired_b1_v02375_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w18.npz
+[sticky_b1_v02375_w19_from_v1_repaired_b1_v02375_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v02375_w19.npz
+[sticky_b1_v02375_w16_from_v1_repaired_b1_v02375_w16] done in 3s | mean payoff no_recommendation -647.68, rotation_whole -537.47, rotation_random -459.49, rotation_even -430.62, rl -357.53 | RL follow 0.875
+[sticky_b1_v02375_w17_from_v1_repaired_b1_v02375_w17] done in 3s | mean payoff no_recommendation -626.95, rotation_whole -468.55, rotation_random -405.78, rotation_even -421.78, rl -341.74 | RL follow 0.875
+[sticky_b1_v02375_w18_from_v1_repaired_b1_v02375_w18] done in 3s | mean payoff no_recommendation -668.61, rotation_whole -502.33, rotation_random -453.18, rotation_even -420.72, rl -390.09 | RL follow 0.870
+[sticky_b1_v02375_w19_from_v1_repaired_b1_v02375_w19] done in 3s | mean payoff no_recommendation -561.09, rotation_whole -525.24, rotation_random -437.61, rotation_even -399.55, rl -383.83 | RL follow 0.876
+[sticky_b1_v04750_w00_from_v1_repaired_b1_v04750_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w00.npz
+[sticky_b1_v04750_w01_from_v1_repaired_b1_v04750_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w01.npz
+[sticky_b1_v04750_w02_from_v1_repaired_b1_v04750_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w02.npz
+[sticky_b1_v04750_w03_from_v1_repaired_b1_v04750_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w03.npz
+[sticky_b1_v04750_w00_from_v1_repaired_b1_v04750_w00] done in 3s | mean payoff no_recommendation -199.62, rotation_whole -188.51, rotation_random -173.24, rotation_even -150.83, rl -62.11 | RL follow 0.914
+[sticky_b1_v04750_w01_from_v1_repaired_b1_v04750_w01] done in 3s | mean payoff no_recommendation -369.81, rotation_whole -260.68, rotation_random -206.18, rotation_even -204.72, rl -238.48 | RL follow 0.888
+[sticky_b1_v04750_w03_from_v1_repaired_b1_v04750_w03] done in 3s | mean payoff no_recommendation -278.60, rotation_whole -196.04, rotation_random -157.95, rotation_even -102.91, rl -74.13 | RL follow 0.918
+[sticky_b1_v04750_w02_from_v1_repaired_b1_v04750_w02] done in 3s | mean payoff no_recommendation -310.15, rotation_whole -209.30, rotation_random -56.45, rotation_even -119.17, rl -107.41 | RL follow 0.895
+[sticky_b1_v04750_w04_from_v1_repaired_b1_v04750_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w04.npz
+[sticky_b1_v04750_w05_from_v1_repaired_b1_v04750_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w05.npz
+[sticky_b1_v04750_w06_from_v1_repaired_b1_v04750_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w06.npz
+[sticky_b1_v04750_w07_from_v1_repaired_b1_v04750_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w07.npz
+[sticky_b1_v04750_w04_from_v1_repaired_b1_v04750_w04] done in 3s | mean payoff no_recommendation -353.22, rotation_whole -265.93, rotation_random -225.30, rotation_even -194.64, rl -205.51 | RL follow 0.903
+[sticky_b1_v04750_w05_from_v1_repaired_b1_v04750_w05] done in 3s | mean payoff no_recommendation -321.51, rotation_whole -215.13, rotation_random -150.06, rotation_even -99.79, rl -127.97 | RL follow 0.912
+[sticky_b1_v04750_w06_from_v1_repaired_b1_v04750_w06] done in 3s | mean payoff no_recommendation -273.36, rotation_whole -244.94, rotation_random -120.42, rotation_even -172.76, rl -174.62 | RL follow 0.902
+[sticky_b1_v04750_w07_from_v1_repaired_b1_v04750_w07] done in 3s | mean payoff no_recommendation -445.63, rotation_whole -353.08, rotation_random -254.36, rotation_even -250.16, rl -168.34 | RL follow 0.903
+[sticky_b1_v04750_w08_from_v1_repaired_b1_v04750_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w08.npz
+[sticky_b1_v04750_w09_from_v1_repaired_b1_v04750_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w09.npz
+[sticky_b1_v04750_w10_from_v1_repaired_b1_v04750_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w10.npz
+[sticky_b1_v04750_w11_from_v1_repaired_b1_v04750_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w11.npz
+[sticky_b1_v04750_w08_from_v1_repaired_b1_v04750_w08] done in 3s | mean payoff no_recommendation -268.43, rotation_whole -110.58, rotation_random -18.54, rotation_even -43.04, rl -86.80 | RL follow 0.908
+[sticky_b1_v04750_w09_from_v1_repaired_b1_v04750_w09] done in 3s | mean payoff no_recommendation -156.15, rotation_whole -157.61, rotation_random -171.76, rotation_even -59.49, rl -60.76 | RL follow 0.911
+[sticky_b1_v04750_w10_from_v1_repaired_b1_v04750_w10] done in 3s | mean payoff no_recommendation -336.59, rotation_whole -281.37, rotation_random -190.93, rotation_even -155.53, rl -168.06 | RL follow 0.904
+[sticky_b1_v04750_w11_from_v1_repaired_b1_v04750_w11] done in 3s | mean payoff no_recommendation -328.45, rotation_whole -253.73, rotation_random -154.09, rotation_even -112.18, rl -175.76 | RL follow 0.905
+[sticky_b1_v04750_w12_from_v1_repaired_b1_v04750_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w12.npz
+[sticky_b1_v04750_w13_from_v1_repaired_b1_v04750_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w13.npz
+[sticky_b1_v04750_w14_from_v1_repaired_b1_v04750_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w14.npz
+[sticky_b1_v04750_w15_from_v1_repaired_b1_v04750_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w15.npz
+[sticky_b1_v04750_w12_from_v1_repaired_b1_v04750_w12] done in 3s | mean payoff no_recommendation -490.30, rotation_whole -343.04, rotation_random -277.65, rotation_even -228.65, rl -239.45 | RL follow 0.893
+[sticky_b1_v04750_w13_from_v1_repaired_b1_v04750_w13] done in 3s | mean payoff no_recommendation -385.46, rotation_whole -325.54, rotation_random -237.44, rotation_even -253.15, rl -259.70 | RL follow 0.895
+[sticky_b1_v04750_w14_from_v1_repaired_b1_v04750_w14] done in 3s | mean payoff no_recommendation -284.01, rotation_whole -245.19, rotation_random -208.90, rotation_even -141.82, rl -139.30 | RL follow 0.902
+[sticky_b1_v04750_w15_from_v1_repaired_b1_v04750_w15] done in 3s | mean payoff no_recommendation -341.21, rotation_whole -312.50, rotation_random -155.62, rotation_even -213.17, rl -172.61 | RL follow 0.901
+[sticky_b1_v04750_w16_from_v1_repaired_b1_v04750_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w16.npz
+[sticky_b1_v04750_w17_from_v1_repaired_b1_v04750_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w17.npz
+[sticky_b1_v04750_w18_from_v1_repaired_b1_v04750_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w18.npz
+[sticky_b1_v04750_w19_from_v1_repaired_b1_v04750_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v04750_w19.npz
+[sticky_b1_v04750_w16_from_v1_repaired_b1_v04750_w16] done in 3s | mean payoff no_recommendation -373.99, rotation_whole -281.81, rotation_random -230.68, rotation_even -178.74, rl -217.86 | RL follow 0.895
+[sticky_b1_v04750_w17_from_v1_repaired_b1_v04750_w17] done in 3s | mean payoff no_recommendation -349.25, rotation_whole -208.16, rotation_random -171.12, rotation_even -159.40, rl -222.85 | RL follow 0.893
+[sticky_b1_v04750_w19_from_v1_repaired_b1_v04750_w19] done in 3s | mean payoff no_recommendation -231.12, rotation_whole -259.16, rotation_random -171.38, rotation_even -126.04, rl -124.04 | RL follow 0.899
+[sticky_b1_v04750_w18_from_v1_repaired_b1_v04750_w18] done in 3s | mean payoff no_recommendation -334.02, rotation_whole -252.12, rotation_random -221.38, rotation_even -155.00, rl -160.63 | RL follow 0.904
+[sticky_b1_v07125_w00_from_v1_repaired_b1_v07125_w00] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w00.npz
+[sticky_b1_v07125_w01_from_v1_repaired_b1_v07125_w01] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w01.npz
+[sticky_b1_v07125_w02_from_v1_repaired_b1_v07125_w02] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w02.npz
+[sticky_b1_v07125_w03_from_v1_repaired_b1_v07125_w03] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w03.npz
+[sticky_b1_v07125_w00_from_v1_repaired_b1_v07125_w00] done in 4s | mean payoff no_recommendation 87.37, rotation_whole 135.96, rotation_random 127.20, rotation_even 171.68, rl 116.35 | RL follow 0.941
+[sticky_b1_v07125_w01_from_v1_repaired_b1_v07125_w01] done in 4s | mean payoff no_recommendation -73.63, rotation_whole 65.05, rotation_random 42.95, rotation_even 57.54, rl -21.95 | RL follow 0.922
+[sticky_b1_v07125_w03_from_v1_repaired_b1_v07125_w03] done in 4s | mean payoff no_recommendation 24.41, rotation_whole 79.72, rotation_random 109.58, rotation_even 156.06, rl 10.53 | RL follow 0.941
+[sticky_b1_v07125_w02_from_v1_repaired_b1_v07125_w02] done in 4s | mean payoff no_recommendation 14.40, rotation_whole 169.83, rotation_random 214.01, rotation_even 117.55, rl 57.37 | RL follow 0.928
+[sticky_b1_v07125_w04_from_v1_repaired_b1_v07125_w04] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w04.npz
+[sticky_b1_v07125_w05_from_v1_repaired_b1_v07125_w05] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w05.npz
+[sticky_b1_v07125_w06_from_v1_repaired_b1_v07125_w06] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w06.npz
+[sticky_b1_v07125_w07_from_v1_repaired_b1_v07125_w07] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w07.npz
+[sticky_b1_v07125_w04_from_v1_repaired_b1_v07125_w04] done in 4s | mean payoff no_recommendation -37.95, rotation_whole 8.51, rotation_random 24.67, rotation_even 49.99, rl -9.40 | RL follow 0.934
+[sticky_b1_v07125_w05_from_v1_repaired_b1_v07125_w05] done in 4s | mean payoff no_recommendation 26.28, rotation_whole 127.34, rotation_random 171.32, rotation_even 155.85, rl 106.12 | RL follow 0.941
+[sticky_b1_v07125_w06_from_v1_repaired_b1_v07125_w06] done in 3s | mean payoff no_recommendation -2.90, rotation_whole 76.76, rotation_random 129.52, rotation_even 109.82, rl 15.26 | RL follow 0.933
+[sticky_b1_v07125_w07_from_v1_repaired_b1_v07125_w07] done in 3s | mean payoff no_recommendation -144.94, rotation_whole -104.61, rotation_random -14.44, rotation_even 35.48, rl -2.35 | RL follow 0.925
+[sticky_b1_v07125_w08_from_v1_repaired_b1_v07125_w08] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w08.npz
+[sticky_b1_v07125_w09_from_v1_repaired_b1_v07125_w09] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w09.npz
+[sticky_b1_v07125_w10_from_v1_repaired_b1_v07125_w10] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w10.npz
+[sticky_b1_v07125_w11_from_v1_repaired_b1_v07125_w11] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w11.npz
+[sticky_b1_v07125_w08_from_v1_repaired_b1_v07125_w08] done in 4s | mean payoff no_recommendation 43.00, rotation_whole 234.08, rotation_random 316.72, rotation_even 275.76, rl 133.89 | RL follow 0.943
+[sticky_b1_v07125_w09_from_v1_repaired_b1_v07125_w09] done in 4s | mean payoff no_recommendation 166.51, rotation_whole 123.77, rotation_random 176.09, rotation_even 218.49, rl 188.33 | RL follow 0.945
+[sticky_b1_v07125_w10_from_v1_repaired_b1_v07125_w10] done in 3s | mean payoff no_recommendation -33.56, rotation_whole 36.75, rotation_random 86.55, rotation_even 103.10, rl 34.81 | RL follow 0.934
+[sticky_b1_v07125_w11_from_v1_repaired_b1_v07125_w11] done in 4s | mean payoff no_recommendation -23.84, rotation_whole -20.12, rotation_random 46.79, rotation_even 78.88, rl 35.55 | RL follow 0.936
+[sticky_b1_v07125_w12_from_v1_repaired_b1_v07125_w12] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w12.npz
+[sticky_b1_v07125_w13_from_v1_repaired_b1_v07125_w13] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w13.npz
+[sticky_b1_v07125_w14_from_v1_repaired_b1_v07125_w14] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w14.npz
+[sticky_b1_v07125_w15_from_v1_repaired_b1_v07125_w15] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w15.npz
+[sticky_b1_v07125_w12_from_v1_repaired_b1_v07125_w12] done in 3s | mean payoff no_recommendation -161.94, rotation_whole -32.89, rotation_random -26.11, rotation_even 29.48, rl -43.90 | RL follow 0.928
+[sticky_b1_v07125_w13_from_v1_repaired_b1_v07125_w13] done in 3s | mean payoff no_recommendation -181.08, rotation_whole -69.53, rotation_random -44.32, rotation_even -34.86, rl -55.34 | RL follow 0.925
+[sticky_b1_v07125_w14_from_v1_repaired_b1_v07125_w14] done in 4s | mean payoff no_recommendation -18.64, rotation_whole 79.87, rotation_random 89.00, rotation_even 117.00, rl 22.65 | RL follow 0.932
+[sticky_b1_v07125_w15_from_v1_repaired_b1_v07125_w15] done in 3s | mean payoff no_recommendation -55.12, rotation_whole -6.50, rotation_random 68.73, rotation_even -7.85, rl 43.89 | RL follow 0.934
+[sticky_b1_v07125_w16_from_v1_repaired_b1_v07125_w16] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w16.npz
+[sticky_b1_v07125_w17_from_v1_repaired_b1_v07125_w17] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w17.npz
+[sticky_b1_v07125_w19_from_v1_repaired_b1_v07125_w19] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w19.npz
+[sticky_b1_v07125_w18_from_v1_repaired_b1_v07125_w18] loaded 20 cells from reinforcement_learning/data/rl_community/rl_community_v1_repaired_b1_v07125_w18.npz
+[sticky_b1_v07125_w16_from_v1_repaired_b1_v07125_w16] done in 3s | mean payoff no_recommendation -78.91, rotation_whole -7.27, rotation_random 62.12, rotation_even 68.43, rl -20.90 | RL follow 0.925
+[sticky_b1_v07125_w17_from_v1_repaired_b1_v07125_w17] done in 3s | mean payoff no_recommendation 9.55, rotation_whole 65.29, rotation_random 110.07, rotation_even 125.50, rl 75.51 | RL follow 0.939
+[sticky_b1_v07125_w18_from_v1_repaired_b1_v07125_w18] done in 4s | mean payoff no_recommendation -41.12, rotation_whole 28.49, rotation_random 59.88, rotation_even 92.16, rl 41.54 | RL follow 0.929
+[sticky_b1_v07125_w19_from_v1_repaired_b1_v07125_w19] done in 4s | mean payoff no_recommendation 90.34, rotation_whole 81.23, rotation_random 112.63, rotation_even 155.59, rl 122.24 | RL follow 0.940

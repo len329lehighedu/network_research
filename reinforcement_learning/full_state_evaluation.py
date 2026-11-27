@@ -161,6 +161,81 @@ def evaluate_table_full_state(graph, table, beta, gamma, L_day, c, v):
     return values, infected_days
 
 
+def evaluate_stationary_row_full_state(graph, row, days, beta, gamma, L_day, c, v):
+    """Exact full-state value of a lottery row used on EVERY day (e.g. an RL table).
+
+    Round 8, step 2 (Wayne): RL beats daily CE by 1.50 from node 4 at v = 0.14,
+    more than the 0.20 lookahead gap. The RL lotteries put weight on all 1024
+    profiles, so evaluate_table_full_state (a Python loop over profiles for
+    each of the 1024 sets) would take hours. Two facts make it fast:
+      - the RL row is the same every day (run_rl_benchmark uses [row] * days),
+        so under the row the infected set is a Markov chain with ONE
+        transition matrix T[s, s'] = sum_p q_p P(s' | s, p), q = row[|s|];
+      - for one set s, the next-state distributions of all profiles can be
+        built at once, as a (profiles, 2^N) array.
+    Then the Bellman equation of evaluate_table_full_state becomes matrix
+    algebra:
+        V_t = r + T V_{t+1},   r[s] = sum_p q_p today(s, p),
+    with today(s, p) = -L_day * E[|S'|] + 2 v * active_edges(p) - c * #H(p),
+    exactly as in evaluate_table_full_state (and realized_daily_payoffs).
+
+    row: list of N + 1 probability vectors over all_action_profiles(graph),
+         row[k] is the lottery when k people are infected.
+    Returns (values, infected_days), each (days + 1, 2^N), same meaning as
+    evaluate_table_full_state.
+    """
+    import networkx as nx
+
+    n_people = graph.number_of_nodes()
+    n_states = 2 ** n_people
+    profiles = all_action_profiles(graph)
+    # attend[p, i] is True when person i attends in profile p.
+    attend = np.array([[a == "A" for a in p] for p in profiles])
+    adjacency = nx.to_numpy_array(graph, nodelist=range(n_people))
+    contact_part = np.array([2 * v * active_contacts(graph, p) - c * p.count("H") for p in profiles])
+
+    transition = np.zeros((n_states, n_states))
+    reward = np.zeros(n_states)
+    expected_infected = np.zeros(n_states)
+
+    for s in range(n_states):
+        infected = index_to_infected(s, n_people)
+        q = np.asarray(row[int(infected.sum())], dtype=float)
+
+        # Per-person end-of-day infection probabilities for every profile at
+        # once; the same three cases as full_state_infection_probabilities.
+        # counts[p, i] = number of infected AND attending neighbors of i.
+        counts = (attend & infected) @ adjacency
+        probabilities = np.where(infected, 1 - gamma,
+                                 np.where(attend, 1 - (1 - beta) ** counts, 0.0))
+
+        # Next-state distribution of every profile, built person by person as
+        # in next_state_distribution, but with one row per profile.
+        distribution = np.ones((len(profiles), 1))
+        for person in range(n_people):
+            p = probabilities[:, person:person + 1]
+            distribution = np.concatenate([(1 - p) * distribution, p * distribution], axis=1)
+
+        # Fill `...`: row s of T. The lottery draws profile p with probability
+        # q[p], and given p tomorrow's set is distributed as distribution[p],
+        # so T[s, :] is the q-weighted average of the rows (one product).
+        transition[s] = q @ distribution
+        # E[|S'|] under the lottery: average each profile's sum of
+        # probabilities (E[|S'| given p]) with the weights q.
+        expected_infected[s] = q @ probabilities.sum(axis=1)
+        reward[s] = -L_day * expected_infected[s] + q @ contact_part
+
+    values = np.zeros((days + 1, n_states))
+    infected_days = np.zeros((days + 1, n_states))
+    for t in range(days - 1, -1, -1):
+        # Fill `...`: V_t = r + T V_{t+1} (the docstring's Bellman equation,
+        # with row t + 1 of values as V_{t+1}).
+        values[t] = reward + transition @ values[t+1]
+        infected_days[t] = expected_infected + transition @ infected_days[t + 1]
+
+    return values, infected_days
+
+
 def full_state_policy_gap(graph, beta, gamma, L_day, c, v, start_sets):
     """Exact daily CE and lookahead CE values from each start set, and their gap.
 
@@ -216,6 +291,67 @@ def full_state_policy_gap(graph, beta, gamma, L_day, c, v, start_sets):
             "daily_infected_days": float(daily_infected[0, s]),
             "lookahead_infected_days": float(look_infected[0, s]),
         })
+    return rows
+
+
+def rl_exact_gap(graph, beta, gamma, L_day, c, v, rl_rows, start_sets, days=14):
+    """Exact RL - daily CE gaps, in the count model and on the full state.
+
+    Round 8, step 2 (Wayne): RL beat daily CE by 1.50 from node 4 at v = 0.14,
+    above the 0.20 lookahead gap. Lookahead CE is optimal only inside the
+    count model (state = k, start k = 1 for both start sets), so it bounds
+    every recommender that is obedient under the count belief there, but NOT
+    from one particular start set on the full state. This function puts the
+    three numbers side by side, all exact (no Monte Carlo noise):
+      - in_model_gap:            RL - daily CE in the count model,
+      - lookahead_in_model_gap:  lookahead - daily CE in the count model
+                                 (the bound: in_model_gap should be <= it),
+      - full_state_gap:          RL - daily CE on the full state, per start.
+    The lookahead's full-state gap is already saved in full_state_gap.csv
+    (its table changes by day, so the stationary evaluator does not apply).
+
+    rl_rows: dict name -> row (list of N + 1 lotteries), e.g. the saved
+             rl_mu0 / rl_mu001 arrays from rl_scenarios_v1_v*_r1000.npz.
+    start_sets: list of (name, bool array) pairs, as in full_state_policy_gap.
+    """
+    from reinforcement_learning.lookahead_ce import (
+        belief_backward_induction, daily_ce_lottery_table, exact_count_transition)
+    from reinforcement_learning.screen_lookahead_gap import evaluate_lottery_table
+
+    transition = exact_count_transition(graph, beta, gamma)
+    daily = daily_ce_lottery_table(graph, days, beta, L_day, gamma, c, v)
+    _, lookahead = belief_backward_induction(graph, days, beta, L_day, gamma, c, v, transition=transition)
+
+    # Count-model values, indexed [day, k]; both start sets are k = 1 here.
+    daily_model, _ = evaluate_lottery_table(graph, daily, transition, L_day, c, v)
+    look_model, _ = evaluate_lottery_table(graph, lookahead, transition, L_day, c, v)
+    # Full-state values of daily CE, indexed [day, infected set]. Daily CE
+    # uses the same row every day, so the fast stationary evaluator applies.
+    daily_full, _ = evaluate_stationary_row_full_state(graph, daily[0], days, beta, gamma, L_day, c, v)
+
+    rows = []
+    for name, row in rl_rows.items():
+        row = [np.asarray(lottery, dtype=float) for lottery in row]
+        # RL plays the same row on every day, as in run_rl_benchmark.py.
+        rl_model, _ = evaluate_lottery_table(graph, [row] * days, transition, L_day, c, v)
+        rl_full, _ = evaluate_stationary_row_full_state(graph, row, days, beta, gamma, L_day, c, v)
+        for start_name, start in start_sets:
+            s = infected_to_index(start)
+            rows.append({
+                "policy": name,
+                "start": start_name,
+                "v": v,
+                # Fill `...`: RL minus daily CE in the count model, on day 0
+                # with one infected person (row 0, column k = 1 of the two
+                # count-model arrays above).
+                "in_model_gap": float(rl_model[0,1] - daily_model[0,1]),
+                "lookahead_in_model_gap": float(look_model[0, 1] - daily_model[0, 1]),
+                # Fill `...`: RL minus daily CE on the full state, on day 0
+                # from this start set (column s of the two full-state arrays).
+                "full_state_gap": float(rl_full[0,s] - daily_full[0,s]),
+                "rl_full_payoff": float(rl_full[0, s]),
+                "daily_full_payoff": float(daily_full[0, s]),
+            })
     return rows
 
 

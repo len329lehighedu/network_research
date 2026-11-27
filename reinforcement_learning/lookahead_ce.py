@@ -333,9 +333,17 @@ def belief_backward_induction(graph, days, beta, L_day, gamma, c, v, *, transiti
 def run_lookahead_trajectory(
     graph, initial_infected, lotteries, willingness, beta, gamma, L_day, c, v,
     recommendation_rng, decision_rng, sis_rng, imitation_rng=None, *,
-    infection_draws_by_day=None, recovery_draws_by_day=None,
+    infection_draws_by_day=None, recovery_draws_by_day=None, belief="lottery",
 ):
     """Play a lottery table lotteries[t][k] on the simulator; same outputs as run_ce_trajectory."""
+    # belief (Round 8): "lottery" (default) is the benchmark's rule below.
+    # "b1" is the belief of rl_recommender.run_rl_trajectory: a person forecasts
+    # from what neighbors actually did on their last day with the same signal
+    # (last_same_signal_counts) and responds with respond_b1 (V1, so it needs
+    # willingness 0 and no imitation). A first-time signal falls back to the
+    # benchmark's conditional gain under today's lottery. Used to ask whether
+    # the daily CE itself is still followed when people learn from what
+    # happened (Report 8, step 3).
     # This mirrors run_ce_trajectory in game/multiday_game.py line by line,
     # with one change: instead of solving daily CE from today's prevalence,
     # it looks up a precomputed lottery for (day, number infected). The
@@ -382,10 +390,28 @@ def run_lookahead_trajectory(
         index = recommendation_rng.choice(len(profiles), p=lottery)
         recommendations = "".join(profiles[index])
 
-        # People respond exactly as under daily CE. Argument order follows
-        # game/: (..., pi, beta, L_day, gamma, c, v, rng).
-        actions = actions_from_private_recommendations(
-            graph, recommendations, lottery, willingness, pi, beta, L_day, gamma, c, v, decision_rng)
+        if belief == "lottery":
+            # People respond exactly as under daily CE. Argument order follows
+            # game/: (..., pi, beta, L_day, gamma, c, v, rng).
+            actions = actions_from_private_recommendations(
+                graph, recommendations, lottery, willingness, pi, beta, L_day, gamma, c, v, decision_rng)
+        elif belief == "b1":
+            from multiday_game import conditional_deviation_gain
+            from reinforcement_learning.rl_recommender import last_same_signal_counts, respond_b1
+            if np.any(willingness != 0) or imitation_rng is not None:
+                raise ValueError("belief 'b1' is defined for V1 only (willingness 0, no imitation).")
+            # Same two calls as run_rl_trajectory's b1 branch. The fallback is
+            # needed only for people seeing their signal for the first time,
+            # so only those entries are computed (the others are never read).
+            counts = last_same_signal_counts(graph, recommendations, recommendation_history, action_history)
+            fallback = np.zeros((n_people, 2))
+            for person in np.flatnonzero(counts < 0):
+                signal = recommendations[person]
+                fallback[person, 0 if signal == "A" else 1] = conditional_deviation_gain(
+                    graph, lottery, person, signal, pi, beta, L_day, gamma, c, v)
+            actions = respond_b1(recommendations, counts, fallback, pi, beta, L_day, gamma, c, v)
+        else:
+            raise ValueError(f"Unknown belief {belief!r}; expected 'lottery' or 'b1'.")
 
         # SIS and realized payoffs from the benchmark. Here the order is
         # (..., beta, gamma, L_day, c, v, rng), as in run_one_day's signature.
@@ -427,7 +453,8 @@ def daily_ce_lottery_table(graph, days, beta, L_day, gamma, c, v):
     return [row] * days
 
 
-def compare_tables_once(graph, initial_infected, tables, seed, beta, gamma, L_day, c, v, *, behavior="v1"):
+def compare_tables_once(graph, initial_infected, tables, seed, beta, gamma, L_day, c, v, *, behavior="v1",
+                        belief="lottery"):
     """Run every lottery table in `tables` on the same seed; return one summary per table."""
     # Paired comparison, built like compare_policies_once in game/: every
     # policy faces the same disease draws, the same starting willingness and
@@ -480,7 +507,8 @@ def compare_tables_once(graph, initial_infected, tables, seed, beta, gamma, L_da
 
         states, payoffs, recommendations, actions, willingness_history = run_lookahead_trajectory(
             graph, initial_infected, lotteries, willingness, beta, gamma, L_day, c, v,
-            recommendation_rng, rng(decision_seed), rng(sis_seed), imitation_rng, **shared_draws)
+            recommendation_rng, rng(decision_seed), rng(sis_seed), imitation_rng, **shared_draws,
+            belief=belief)
 
         results[name] = summarize_trajectory(
             graph, states, payoffs, actions, recommendations, willingness_history)
@@ -488,7 +516,7 @@ def compare_tables_once(graph, initial_infected, tables, seed, beta, gamma, L_da
 
 
 def compare_tables_replicates(graph, initial_infected, tables, n_replicates, root_seed,
-                              beta, gamma, L_day, c, v, *, behavior="v1"):
+                              beta, gamma, L_day, c, v, *, behavior="v1", belief="lottery"):
     """Return one row per replicate and table, in the format of run_policy_replicates."""
     # Same seed derivation as run_policy_replicates, so rows can go straight
     # into paired_payoff_difference_ci from game/.
@@ -496,7 +524,7 @@ def compare_tables_replicates(graph, initial_infected, tables, n_replicates, roo
     for replicate, child in enumerate(np.random.SeedSequence(root_seed).spawn(n_replicates)):
         seed = int(child.generate_state(1, dtype=np.uint64)[0])
         results = compare_tables_once(graph, initial_infected, tables, seed,
-                                      beta, gamma, L_day, c, v, behavior=behavior)
+                                      beta, gamma, L_day, c, v, behavior=behavior, belief=belief)
         for policy, summary in results.items():
             rows.append({"replicate": replicate, "policy": policy, **summary})
     return rows

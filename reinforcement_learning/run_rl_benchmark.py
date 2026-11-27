@@ -11,6 +11,11 @@ row on every day, like the daily CE. People respond with the V1 rule
 (free to ignore), through the same simulator and the same streams as the
 daily CE (compare_tables_replicates).
 
+Round 8, --mechanism repaired: one RL table, rl_repaired, trained with
+train_scenarios_repaired (draws repaired into pure Nash equilibria, no mu),
+written as a profile lottery with repaired_profile_lottery, and scored next
+to the daily CE by the same compare_tables_replicates call.
+
 Run from the repository root:
     PYTHONPATH=.:game .venv/bin/python reinforcement_learning/run_rl_benchmark.py \
         --v 0.14 --runs 1000 --output reinforcement_learning/data/rl_scenarios_v1_v014_r1000.csv
@@ -29,7 +34,8 @@ import numpy as np
 
 from multiday_game import make_two_community_graph, paired_payoff_difference_ci, summarize_policy_replicates
 from reinforcement_learning.lookahead_ce import compare_tables_replicates, daily_ce_lottery_table
-from reinforcement_learning.rl_recommender import mixture_to_profile_lottery, train_scenarios_primal_dual
+from reinforcement_learning.rl_recommender import (mixture_to_profile_lottery, repaired_profile_lottery,
+                                                   train_scenarios_primal_dual, train_scenarios_repaired)
 
 
 def train_scenario_row(graph, groups, beta, gamma, L_day, c, v, mu, n_steps, n_seeds, train_seed):
@@ -61,6 +67,33 @@ def train_scenario_row(graph, groups, beta, gamma, L_day, c, v, mu, n_steps, n_s
     return row
 
 
+def train_repaired_row(graph, groups, beta, gamma, L_day, c, v, n_steps, n_seeds, train_seed, n_orders):
+    """As train_scenario_row, for the repaired mechanism: one profile lottery per k = 0..N.
+
+    Each k trains train_scenarios_repaired on n_seeds child seeds of
+    train_seed (best score kept), then writes the kept scenario lottery as the
+    profile lottery it actually sends (repaired_profile_lottery at pi = k / N).
+    The repair orders of that step come from their own seeds,
+    SeedSequence([train_seed, 1]).spawn(N + 1), never the evaluation seed 123.
+    """
+    n_people = graph.number_of_nodes()
+    convert_seeds = np.random.SeedSequence([train_seed, 1]).spawn(n_people + 1)
+    row = []
+    for k, k_seed in enumerate(np.random.SeedSequence(train_seed).spawn(n_people + 1)):
+        best = None
+        for child in k_seed.spawn(n_seeds):
+            seed = int(child.generate_state(1, dtype=np.uint64)[0])
+            result = train_scenarios_repaired(graph, groups, k / n_people, beta, L_day, gamma, c, v, n_steps, seed)
+            if best is None or result[0] > best[0]:
+                best = result
+        _, weights, components = best
+        lottery = repaired_profile_lottery(graph, groups, weights, components, k / n_people, beta, L_day, gamma,
+                                           c, v, np.random.default_rng(convert_seeds[k]), n_orders=n_orders)
+        row.append(lottery / lottery.sum())
+        print(f"  repaired k={k}: training score {best[0]:.4f}", flush=True)
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser(description="Compare daily CE with the scenario RL recommender.")
     parser.add_argument("--runs", type=int, default=1000)
@@ -69,6 +102,9 @@ def main():
     parser.add_argument("--steps", type=int, default=20_000, help="Training steps per seed and k.")
     parser.add_argument("--seeds", type=int, default=3, help="Training seeds per k (best score kept).")
     parser.add_argument("--train-seed", type=int, default=2026)
+    parser.add_argument("--mechanism", choices=("lottery", "repaired"), default="lottery")
+    parser.add_argument("--n-orders", type=int, default=100,
+                        help="Repair orders per drawn profile when writing the repaired lottery.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -82,10 +118,15 @@ def main():
 
     started = time.time()
     rows_by_mu = {}
-    for name, mu in (("rl_mu0", 0.0), ("rl_mu001", 0.01)):
-        print(f"Training {name} (v={v:g})", flush=True)
-        rows_by_mu[name] = train_scenario_row(graph, groups, beta, gamma, L_day, c, v, mu,
-                                              args.steps, args.seeds, args.train_seed)
+    if args.mechanism == "repaired":
+        print(f"Training rl_repaired (v={v:g})", flush=True)
+        rows_by_mu["rl_repaired"] = train_repaired_row(graph, groups, beta, gamma, L_day, c, v,
+                                                       args.steps, args.seeds, args.train_seed, args.n_orders)
+    else:
+        for name, mu in (("rl_mu0", 0.0), ("rl_mu001", 0.01)):
+            print(f"Training {name} (v={v:g})", flush=True)
+            rows_by_mu[name] = train_scenario_row(graph, groups, beta, gamma, L_day, c, v, mu,
+                                                  args.steps, args.seeds, args.train_seed)
     print(f"Training done in {time.time() - started:.0f}s", flush=True)
 
     tables = {"daily_ce": daily_ce_lottery_table(graph, args.days, beta, L_day, gamma, c, v)}
@@ -104,6 +145,7 @@ def main():
                 "initial_case": initial_case, "days": args.days, "root_seed": root_seed,
                 "beta": beta, "gamma": gamma, "L_day": L_day, "c": c, "v": v, "behavior": "v1",
                 "steps": args.steps, "seeds": args.seeds, "train_seed": args.train_seed,
+                "mechanism": args.mechanism,
                 **row,
             })
 

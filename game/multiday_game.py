@@ -805,3 +805,45 @@ def paired_payoff_difference_ci(rows, policy_a, policy_b, rng, draws=2000):
 
     lower, upper = np.quantile(bootstrap_means, (0.025, 0.975))
     return float(differences.mean()), float(lower), float(upper)
+
+
+def paired_column_difference_ci(rows, policy_a, policy_b, column, rng, draws=2000):
+    """Mean of (A - B) in any numeric column, with a 95% paired bootstrap interval.
+
+    Round 8, step 1 (Wayne): "what share of people are still Followers at the
+    end of V3, under daily CE and under fixed rotation". The follower share on
+    day 14 is the column final_mean_willingness (equal to the last entry of
+    willingness_path). paired_payoff_difference_ci only reads group_payoff,
+    and pairs by replicate alone, so it needs one start case at a time. Here
+    the column is a parameter, and runs are paired by (initial_case,
+    replicate): the same start and the same random streams under both
+    policies, so rows of both start cases can be pooled.
+
+    rows: dicts as read by csv.DictReader (values may be strings).
+    Returns (mean difference, lower, upper), A minus B.
+    """
+    def by_run(policy):
+        return {
+            (str(row["initial_case"]), int(row["replicate"])): float(row[column])
+            for row in rows if row["policy"] == policy
+        }
+
+    values_a = by_run(policy_a)
+    values_b = by_run(policy_b)
+    if values_a.keys() != values_b.keys() or len(values_a) < 2:
+        raise ValueError("Both policies must have the same two or more runs.")
+
+    runs = sorted(values_a)
+    # Fill `...`: one paired difference per run, A minus B, in the order of
+    # `runs` (a list comprehension over runs; both dicts use the same keys).
+    differences = np.array([values_a[run] - values_b[run] for run in runs])
+    n = len(differences)
+
+    # Resample runs with replacement: each draw picks n run indices, so a
+    # run's A and B values always move together (that is what makes it paired).
+    indices = rng.integers(0, n, size=(draws, n))
+    bootstrap_means = differences[indices].mean(axis=1)
+    # Fill `...`: the 2.5% and 97.5% quantiles of bootstrap_means (one call
+    # that returns both, as in paired_payoff_difference_ci above).
+    lower, upper = np.quantile(bootstrap_means, (0.025, 0.975))
+    return float(differences.mean()), float(lower), float(upper)

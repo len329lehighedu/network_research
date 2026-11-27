@@ -10,6 +10,53 @@ evaluation seeds), and then plays every policy on --runs paired runs:
 14 days, V1 (people free to ignore), rotation belief last same phase.
 The daily CE cannot be solved at N = 200, so it is not in this comparison.
 
+Round 8 options:
+  --rl-belief b1   RL respondents forecast from what neighbors actually did
+                   on their last day with the same signal (run_rl_trajectory).
+                   The default, lottery, is the Report 7 belief.
+  --mechanism repaired   train with train_scenarios_repaired and send
+                   Nash-repaired profiles (run_rl_trajectory).
+  --behavior v3    followers and self-deciders with imitation, for rotation
+                   and RL (no recommendation is unchanged). The RL table is
+                   trained as under V1; --table-from can reuse a V1 table.
+  --table-from F   play the RL table saved in F (an .npz written by this
+                   script) instead of training one; used to check how a
+                   Report 7 table fares under the b1 belief. The .npz does
+                   not store v, so --v must be the v the table was trained at.
+
+Round 9 option:
+  --random-ne      also play the pure Nash benchmark without learning (a
+                   fair-coin profile repaired each day, row "random_ne"),
+                   from an eighth random stream, so every other row equals
+                   the run without the flag. The file name gets the suffix
+                   _with_random_ne; use it with --table-from to replay the
+                   saved repaired tables instead of retraining them.
+  --follower-ne    (V3 only) also play the recommender that labels people
+                   from past behavior, fixes likely self-deciders at their
+                   predicted actions and repairs among the rest (row
+                   "follower_ne", ninth stream), plus the same recommender
+                   with S labels expiring after 1, 2 and 3 days (rows
+                   "follower_ne_m1", "_m2", "_m3"). Extra columns
+                   label_coverage, label_accuracy, fixed_share and
+                   fixed_accuracy. Suffix _with_follower_ne.
+  --social-ne      (V3 only; exploration, test of H2) also play the labeling
+                   recommender that, after the equilibrium repair, keeps
+                   switching movable people while that raises the group's
+                   one-day payoff (rows "social_ne_m1" and
+                   "social_ne_nolabels", ninth stream, same extra columns).
+                   Suffix _with_social_ne. Every row is paired by seed, so a
+                   run with only this flag can be joined on (world, run,
+                   policy) with the _with_follower_ne files.
+  --social-price   (V3 only; exploration, dynamic test) also play
+                   social_ne_nolabels with the case price in its group
+                   objective scaled by 1.25, 1.5 and 2 (rows "social_ne_k1.25",
+                   "social_ne_k1.5", "social_ne_k2"; SOCIAL_CASE_PRICE_SCALES). Suffix
+                   _with_social_price; join with the _with_social_ne files.
+Report 7 runs (lottery belief, trained here, v in whole hundredths) keep
+their names, e.g. rl_community_v1_v014_w00.csv. Any other run is named with v in units of 1e-5 and the belief, e.g.
+rl_community_v1_b1_v02375_w00.csv, so 0.02375 and 0.0475 stay distinct and
+no saved file is overwritten.
+
 Each job writes its own CSV and .npz, and skips itself if its CSV exists, so
 an overnight run that stops can simply be started again. Run from the
 repository root (one job):
@@ -42,13 +89,50 @@ def main():
     parser.add_argument("--steps", type=int, default=20_000)
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--rl-belief", choices=("lottery", "b1"), default="lottery")
+    parser.add_argument("--behavior", choices=("v1", "v3"), default="v1",
+                        help="v3: followers and self-deciders with imitation (Round 8).")
+    parser.add_argument("--mechanism", choices=("lottery", "repaired"), default="lottery",
+                        help="repaired: train and send Nash-repaired profiles (Round 8).")
+    parser.add_argument("--table-from", type=Path, default=None,
+                        help="Saved .npz whose RL table is played instead of training one.")
+    parser.add_argument("--random-ne", action="store_true",
+                        help="Also play the pure Nash benchmark without learning (Round 9).")
+    parser.add_argument("--follower-ne", action="store_true",
+                        help="V3 only: also play the recommender that plans for self-deciders (Round 9).")
+    parser.add_argument("--social-ne", action="store_true",
+                        help="V3 only: also play the labeling recommender with a group-payoff repair (H2 test).")
+    parser.add_argument("--social-price", action="store_true",
+                        help="V3 only: the group-payoff repair with the case price scaled by 1.25, 1.5 and 2.")
     args = parser.parse_args()
+    if args.follower_ne and args.behavior != "v3":
+        parser.error("--follower-ne needs --behavior v3")
+    if args.social_ne and args.behavior != "v3":
+        parser.error("--social-ne needs --behavior v3")
+    if args.social_price and args.behavior != "v3":
+        parser.error("--social-price needs --behavior v3")
     if not 0 <= args.world < N_WORLDS:
         parser.error(f"--world must be in 0..{N_WORLDS - 1}")
     warnings.simplefilter("ignore")   # 0/0 in Bayes weights of never-sent signals is handled
 
-    tag = f"v{round(args.v * 100):03d}_w{args.world:02d}"
-    output = args.output_dir / f"rl_community_v1_{tag}.csv"
+    report7_naming = (args.rl_belief == "lottery" and args.table_from is None and args.mechanism == "lottery"
+                      and args.behavior == "v1" and not args.random_ne
+                      and abs(args.v * 100 - round(args.v * 100)) < 1e-9)
+    if report7_naming:
+        tag = f"v{round(args.v * 100):03d}_w{args.world:02d}"   # Report 7 naming, v in hundredths
+    else:
+        source = "" if args.table_from is None else "_from_" + args.table_from.stem.replace("rl_community_", "")
+        mech = "" if args.mechanism == "lottery" else f"{args.mechanism}_"
+        tag = f"{mech}{args.rl_belief}_v{round(args.v * 100_000):05d}_w{args.world:02d}{source}"
+        if args.random_ne:
+            tag += "_with_random_ne"
+        if args.follower_ne:
+            tag += "_with_follower_ne"
+        if args.social_ne:
+            tag += "_with_social_ne"
+        if args.social_price:
+            tag += "_with_social_price"
+    output = args.output_dir / f"rl_community_{args.behavior}_{tag}.csv"
     if output.exists():
         print(f"{output} exists; skipping (saved data is never overwritten).")
         return
@@ -59,10 +143,22 @@ def main():
     graph, communities, initial, rotation_groups, _controls, simulation_sequence = build_community_world(world_sequence)
 
     started = time.time()
-    train_seed = int(np.random.SeedSequence([TRAIN_ROOT, args.world]).generate_state(1, dtype=np.uint64)[0])
-    table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
-                                   args.steps, args.seeds, train_seed)
-    print(f"[{tag}] trained {len(table)} cells in {time.time() - started:.0f}s", flush=True)
+    if args.table_from is None:
+        train_seed = int(np.random.SeedSequence([TRAIN_ROOT, args.world]).generate_state(1, dtype=np.uint64)[0])
+        table, scores = train_rl_table(graph, communities, COMMUNITY_K_GRID, beta, gamma, L_day, c, v,
+                                       args.steps, args.seeds, train_seed, mechanism=args.mechanism)
+        print(f"[{tag}] trained {len(table)} cells in {time.time() - started:.0f}s", flush=True)
+    else:
+        saved = np.load(args.table_from)
+        if tuple(saved["grid"]) != tuple(COMMUNITY_K_GRID):
+            parser.error(f"{args.table_from} was trained on another k grid.")
+        # Rebuild {k: (weights, components)} exactly as train_rl_table returns it.
+        # components[i] has shape (scenarios, communities, max size + 1); list() gives
+        # the nested lists of per-community level vectors that run_rl_trajectory reads.
+        table = {int(k): (saved["weights"][i], [list(comp) for comp in saved["components"][i]])
+                 for i, k in enumerate(saved["grid"])}
+        scores = {int(k): float(x) for k, x in zip(saved["grid"], saved["scores"])}
+        print(f"[{tag}] loaded {len(table)} cells from {args.table_from}", flush=True)
 
     # Evaluation runs: the world's own simulation stream (stream 8 of build_community_world).
     rows = []
@@ -71,15 +167,25 @@ def main():
         # Fill `...`: play every policy on this seed with compare_world_once
         # (graph, communities, initial, rotation_groups, table, days, seed, then
         # beta, gamma, L_day, c, v).
-        results = compare_world_once(graph, communities, initial, rotation_groups, table, args.days, seed, beta, gamma, L_day, c, v)
+        results = compare_world_once(graph, communities, initial, rotation_groups, table, args.days, seed, beta, gamma, L_day, c, v,
+                                     rl_belief=args.rl_belief, rl_mechanism=args.mechanism,
+                                     behavior=args.behavior, include_random_ne=args.random_ne,
+                                     include_follower_ne=args.follower_ne, include_social_ne=args.social_ne,
+                                     include_social_price=args.social_price)
         for policy, summary in results.items():
             rows.append({"world": args.world, "run": run, "policy": policy, "days": args.days,
-                         "beta": beta, "gamma": gamma, "L_day": L_day, "c": c, "v": v, "behavior": "v1",
-                         "rotation_belief": "last_same_phase", "steps": args.steps, "seeds": args.seeds,
+                         "beta": beta, "gamma": gamma, "L_day": L_day, "c": c, "v": v, "behavior": args.behavior,
+                         "rotation_belief": "last_same_phase", "rl_belief": args.rl_belief, "rl_mechanism": args.mechanism,
+                         "table_from": "" if args.table_from is None else args.table_from.name,
+                         "steps": args.steps, "seeds": args.seeds,
                          "initial_infected": int(initial.sum()), **summary})
 
     with output.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        # Columns in order of first appearance: the follower_ne row adds two
+        # diagnostics, other rows leave them empty. Without --follower-ne this
+        # is exactly list(rows[0]), so earlier files keep their layout.
+        fieldnames = list(dict.fromkeys(key for row in rows for key in row))
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, restval="")
         writer.writeheader()
         writer.writerows(rows)
     np.savez(output.with_suffix(".npz"), grid=np.array(COMMUNITY_K_GRID),

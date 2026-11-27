@@ -305,6 +305,433 @@ def respond_v1(signals, gains):
     return "".join(actions)
 
 
+def last_same_signal_counts(graph, signals, recommendation_history, action_history):
+    """Belief (b1): each person's forecast of attending neighbors, from the last day with the same signal.
+
+    Round 8, step 3 (Wayne): people should still follow the RL "when their
+    beliefs come from what neighbors actually did". This is the RL analog of
+    the rotation's last-same-phase belief (rotation_forecast_profile in
+    game/multiday_game.py). Under rotation the whole schedule is public, so
+    "same phase" is a day with the same schedule. Under the RL a person sees
+    only their OWN signal, so "same phase" is the most recent past day on
+    which this person received today's signal (A or H). The person believes
+    each neighbor will repeat what that neighbor actually did on that day,
+    so the forecast is the number of neighbors who attended then.
+
+    signals: today's recommendations, a string of A/H (one letter per person).
+    recommendation_history[d], action_history[d]: the signals sent and the
+        ACTUAL actions on past day d (strings of A/H), days before today only,
+        so nobody looks at today or the future.
+    Returns an int array (N,): the forecast count for each person, or -1 when
+    the person has never received today's signal before. The caller then
+    falls back to the lottery-based gain (neighbors follow their signals),
+    the same fallback the last-same-phase rotation uses.
+    """
+    counts = np.full(graph.number_of_nodes(), -1, dtype=int)
+    for person in graph.nodes:
+        # Walk backward from yesterday to day 0 and stop at the first match,
+        # so the MOST RECENT day with the same signal is used.
+        for d in range(len(recommendation_history) - 1, -1, -1):
+            # Fill `...`: the condition "on day d this person was told the
+            # same letter as today" (compare one character of two strings).
+            if recommendation_history[d][person] == signals[person]:
+                # Fill `...`: how many of this person's neighbors actually
+                # attended on day d (count_attending_neighbors takes the graph,
+                # a profile string and the person).
+                counts[person] = count_attending_neighbors(graph, action_history[d], person)
+                break
+    return counts
+
+
+def respond_b1(signals, counts, fallback_gains, pi, beta, L_day, gamma, c, v):
+    """V1 response under belief (b1): switch exactly when switching strictly pays.
+
+    Same rule as respond_v1 (keep the signal unless the gain from switching is
+    above 1e-12, the tolerance of choose_actual_action), only the gain comes
+    from a different belief:
+      - counts[i] >= 0: person i expects exactly counts[i] attending neighbors
+        (last_same_signal_counts), a point forecast like the last-same-phase
+        rotation, so the gain is deviation_gain at that count and at TODAY's
+        prevalence pi (the prevalence is public, the forecast is about people);
+      - counts[i] == -1: no earlier day with this signal, so person i falls
+        back to the public lottery (neighbors follow their signals), whose
+        expected gain is fallback_gains[i, column] from mixture_deviation_gains
+        (column 0 = "A", 1 = "H").
+    Returns the actual actions, a string of A/H.
+    """
+    actions = []
+    for person, signal in enumerate(signals):
+        column = 0 if signal == "A" else 1
+        if counts[person] >= 0:
+            # Fill `...`: the gain from switching at the forecast count, one
+            # call to deviation_gain(recommendation, k, pi, beta, L_day, gamma, c, v)
+            # with this person's signal and counts[person] as k.
+            gain = deviation_gain(signal, counts[person], pi, beta, L_day, gamma, c, v)
+        else:
+            gain = fallback_gains[person, column]
+        actions.append(signal if gain <= 1e-12 else ("A" if signal == "H" else "H"))
+    return "".join(actions)
+
+
+# ---------------------------------------------------------------------------
+# Nash-repaired recommendations (Round 8, step 3).
+#
+# Why: Report 7 found the 200-person RL is not obedient (follow rate 0.53-0.79),
+# and replaying its tables under belief (b1) does not help (world 0, v = 0.14:
+# 0.79). A community-level lottery cannot tailor signals to who is next to whom.
+# The fix: after drawing the signals, the recommender repairs them by
+# asynchronous best responses at today's prevalence, so the profile it sends is
+# a PURE Nash equilibrium of the one-day game: each person's signal is already
+# their best action given what their neighbors are told. If people follow, a
+# person's actual neighbors do exactly that, so following pays under ANY belief
+# built from such profiles: the lottery belief (every profile it can send is an
+# equilibrium) and (b1) (the last day with the same signal was one too).
+# On 10 people the daily CE already does this: at every count k it puts all its
+# weight on pure equilibria except at k = 1 (and k = 9) for v >= 0.135, where it
+# gains at most 0.07 from a non-equilibrium profile.
+# The repair always stops: the gain from attending changes sign once in the
+# number of attending neighbors (attend iff at most a of them attend, checked on
+# the 200-person world for every pi and v used), so
+#     Phi(S) = (a + 1/2) |S| - (edges inside S),   S = people told A,
+# rises with every profitable switch, and Phi takes finitely many values.
+# ---------------------------------------------------------------------------
+
+
+def best_response_repair(graph, signals, pi, beta, L_day, gamma, c, v, rng, max_sweeps=1000, movable=None):
+    """Turn a profile into a pure Nash equilibrium by asynchronous best responses.
+
+    One sweep visits every person once in a fresh random order (drawn from
+    rng, the recommender's own stream). A visited person switches when the
+    switch strictly pays given the CURRENT profile (deviation_gain at the
+    count of currently attending neighbors and at today's pi), and the switch
+    is applied at once, so later people in the sweep see it. Asynchronous
+    updates matter: switching everyone at once can cycle (all attend -> all
+    stay home -> all attend), as in the (b1) sanity check of run_rl_trajectory.
+    The repair stops after the first sweep with no switch.
+
+    Returns (profile string, converged): converged is False only if max_sweeps
+    sweeps all had a switch, which the potential argument above rules out
+    when the gain changes sign once.
+
+    movable (Round 9, step 3): None (default) lets everyone switch, as before.
+    Otherwise a boolean array (N,): only movable people may switch; the others
+    keep their letter in `signals` and only enter their neighbors' counts.
+    The result is then an equilibrium among the movable people GIVEN the fixed
+    letters (the fixed people need not be best-responding). The permutation is
+    still drawn over all N people and fixed people are skipped, so the random
+    stream is consumed exactly as without the mask. The potential argument
+    still holds: fixed attenders only add a constant to some movable people's
+    counts, so the repair still stops.
+    """
+    profile = list(signals)
+    if movable is None:
+        movable = np.ones(graph.number_of_nodes(), dtype=bool)
+    for _ in range(max_sweeps):
+        switched = False
+        for person in rng.permutation(graph.number_of_nodes()):
+            # Fill `...`: skip a person who is not allowed to switch (one `if`
+            # on movable[person], then `continue`), BEFORE anything else, so a
+            # fixed person's letter is never changed.
+            if not movable[person]:
+                continue
+            k = count_attending_neighbors(graph, profile, person)
+            # Fill `...`: the condition "switching strictly pays for this
+            # person now": the gain from deviating from their current letter
+            # profile[person] at k attending neighbors, above 1e-12 (the same
+            # tolerance as respond_v1 and choose_actual_action).
+            if deviation_gain(profile[person], k, pi, beta, L_day, gamma, c, v) > 1e-12:
+                # Fill `...`: apply the switch in place (the other letter).
+                profile[person] = "A" if profile[person] == "H" else "H"
+                switched = True
+        if not switched:
+            return "".join(profile), True
+    return "".join(profile), False
+
+
+# ---------------------------------------------------------------------------
+# Round 9, step 2: a pure Nash benchmark without learning.
+# A reviewer will ask how much of the repaired RL's gain comes from the learned
+# lottery and how much from repairing each draw into a pure Nash equilibrium.
+# This benchmark keeps the repair and drops the learning: each day every person
+# is told A by an independent fair coin (p_attend = 0.5), and that random draw
+# goes through the SAME best_response_repair at today's pi. It sees nothing:
+# not the count, not the communities, not the past. So
+#     RL (repaired) - this benchmark = value of the learned lottery,
+#     this benchmark - no recommendation = value of sending any pure equilibrium.
+# The coin and the repair order both come from the caller's rng (the
+# recommender's own stream), so the benchmark never touches the SIS draws.
+# ---------------------------------------------------------------------------
+
+
+def draw_random_pure_nash(graph, pi, beta, L_day, gamma, c, v, rng, p_attend=0.5):
+    """Return a pure Nash equilibrium of today's one-day game, found from a random start.
+
+    Each person is told A independently with probability p_attend; the profile
+    is then repaired by best_response_repair at today's pi. The result is not
+    a uniform draw over all pure equilibria (repair from a random start favors
+    some), but it uses no information, which is what the benchmark needs.
+    Returns (profile string, converged), as best_response_repair does.
+    """
+    n_people = graph.number_of_nodes()
+
+    # Fill `...`: the random starting profile, one letter per person. Draw
+    # n_people uniforms from rng (rng.random(n_people)); a person is "A" when
+    # their uniform is below p_attend, otherwise "H". np.where(condition,
+    # "A", "H") gives the array of letters.
+    start = np.where(rng.random(n_people) < p_attend, "A", "H")
+
+    # Fill `...`: repair the start at TODAY's pi, one call to
+    # best_response_repair with the same rng (it draws the sweep order).
+    # Return what it returns.
+    return best_response_repair(graph, start, pi, beta, L_day, gamma, c, v, rng)
+
+
+# ---------------------------------------------------------------------------
+# Round 9, step 3: a recommender that plans for the people who ignore it (V3).
+# Under V3 a self-decider (S) ignores the signal and plays the no-recommendation
+# rule on yesterday's actual actions at today's prevalence. That rule is
+# deterministic, and the recommender sees yesterday's actions and today's count,
+# so it can compute exactly what each person WOULD do if they were S:
+#     predicted_self[i] = actions_without_recommendations(...)[i].
+# This gives a test of each person's type. On a day when i's signal differs from
+# predicted_self[i], a follower (F) takes the signal and an S takes
+# predicted_self[i], so the action reveals the type. On a day when the two
+# agree, F and S act the same and nothing is learned.
+# Imitation changes types over time, so the label is the type shown on the MOST
+# RECENT informative day; a person never tested so far is UNKNOWN.
+# Labels use the encoding of the V3 strategy array (1 = F, 0 = S), so accuracy
+# is a direct comparison with the true strategies, plus -1 for unknown.
+# ---------------------------------------------------------------------------
+
+UNKNOWN_TYPE = -1
+
+
+def update_type_labels(labels, signals, actions, predicted_self):
+    """Return the type labels after one day: 1 = follower, 0 = self-decider, -1 = unknown.
+
+    labels: int array (N,), the labels before today (all UNKNOWN_TYPE on day 0).
+    signals, actions, predicted_self: strings of A/H, today's signal, today's
+    actual action, and what each person would do as a self-decider today.
+    A person is relabeled only on an informative day (signal != predicted_self);
+    otherwise the old label is kept. The input array is not modified.
+    """
+    signals = np.array(list(signals))
+    actions = np.array(list(actions))
+    predicted_self = np.array(list(predicted_self))
+    labels = np.asarray(labels).copy()
+
+    # Fill `...`: the boolean array of people for whom today is informative,
+    # i.e. their signal differs from what they would do as a self-decider.
+    informative = signals != predicted_self
+
+    # On an informative day the action equals either the signal (F) or
+    # predicted_self (S); actions are A/H, so one of the two must hold.
+    # Fill `...`: the new label of the informative people, 1 where their action
+    # equals their signal and 0 otherwise (a boolean array .astype(int)).
+    labels[informative] = (actions[informative] == signals[informative]).astype(int)
+    return labels
+
+
+# ---------------------------------------------------------------------------
+# Round 9, exploration (H2, outside Wayne's steps). Step 3 showed that planning
+# for self-deciders does not close the gap to rotation at high v under V3:
+# rotation still has fewer infections. H2: rotation wins because its Followers
+# obey signals that are good for the group but bad for themselves (stay home
+# although attending pays), which cuts transmission. Every repair so far sends
+# only best responses, so it can never do that. The test: a "social repair"
+# that switches a person when the switch raises the GROUP's one-day payoff
+# (the daily CE's objective, extra_cost_with_contact_value, with L/gamma per
+# new case) instead of the person's own. Under V3 Followers obey anything, so
+# they carry it out, as they carry out the rotation.
+# ---------------------------------------------------------------------------
+
+
+def social_switch_gain(graph, profile, person, pi, beta, L_day, gamma, c, v):
+    """Return the change in the group's one-day expected payoff if `person` switches.
+
+    The group payoff is the sum of expected_payoff_with_contact_value over all
+    people, so this equals extra_cost(before) - extra_cost(after). Only the
+    person and their attending neighbors change payoff:
+      - the person gains attendance_gain(k) by attending, where k counts
+        their attending neighbors (as deviation_gain does);
+      - each attending neighbor j has one more attending neighbor, and gains
+        attendance_gain(k_j + 1) - attendance_gain(k_j), where k_j counts j's
+        attending neighbors OTHER than the person. This is the externality:
+        v more contact value, minus the extra infection risk.
+    A switch from A to H is the reverse, so its gain is minus the gain of
+    attending computed with the person removed from everyone's counts.
+    """
+    from contact_value_payoff import attendance_gain
+    from network_game import count_attending_neighbors
+
+    # Counts without the person, whatever their current letter: k excludes
+    # the person by definition; a neighbor's count includes the person only
+    # if the person currently attends.
+    person_attends = profile[person] == "A"
+    k = count_attending_neighbors(graph, profile, person)
+    gain_of_attending = attendance_gain(k, pi, beta, L_day, gamma, c, v)
+    for neighbor in graph.neighbors(person):
+        if profile[neighbor] != "A":
+            continue
+        k_neighbor = count_attending_neighbors(graph, profile, neighbor) - int(person_attends)
+        # Fill `...`: add this neighbor's externality, the change in their
+        # attendance_gain when their count goes from k_neighbor to k_neighbor + 1.
+        gain_of_attending += attendance_gain(k_neighbor+1, pi, beta, L_day, gamma, c, v) - attendance_gain(k_neighbor, pi, beta, L_day, gamma, c, v)
+
+    # The gain of SWITCHING: attending's gain if the person is now home,
+    # minus it if they now attend.
+    return gain_of_attending if not person_attends else -gain_of_attending
+
+
+def social_repair(graph, signals, pi, beta, L_day, gamma, c, v, rng, max_sweeps=1000, movable=None):
+    """Raise the group's one-day payoff by asynchronous single switches.
+
+    The same loop as best_response_repair (a fresh random order over all N
+    people each sweep from rng, fixed people skipped, switches applied at
+    once, stop after a sweep with no switch), with one change: a movable
+    person switches when the switch raises the GROUP payoff
+    (social_switch_gain > 1e-12), not their own. The result is a local
+    optimum of the daily CE's objective over the movable people, given the
+    fixed letters: no single movable person's switch helps the group. It is
+    usually NOT a Nash equilibrium: people told H may gain from attending.
+    Every switch raises the group payoff and there are finitely many
+    profiles, so the loop stops.
+
+    Returns (profile string, converged), as best_response_repair does.
+    """
+    profile = list(signals)
+    if movable is None:
+        movable = np.ones(graph.number_of_nodes(), dtype=bool)
+    for _ in range(max_sweeps):
+        switched = False
+        for person in rng.permutation(graph.number_of_nodes()):
+            if not movable[person]:
+                continue
+            # Fill `...`: the condition "switching this person now strictly
+            # raises the group payoff": social_switch_gain on the CURRENT
+            # profile (graph, profile, person, pi, beta, L_day, gamma, c, v),
+            # above 1e-12.
+            if social_switch_gain(graph, profile, person, pi, beta, L_day, gamma, c, v) > 1e-12:
+                profile[person] = "A" if profile[person] == "H" else "H"
+                switched = True
+        if not switched:
+            return "".join(profile), True
+    return "".join(profile), False
+
+
+def train_scenarios_repaired(graph, groups, pi, beta, L_day, gamma, c, v, n_steps, seed, *,
+                             n_scenarios=4, step_size=0.5, check_every=500, n_eval=400, init_noise=0.5):
+    """REINFORCE for a scenario lottery whose draws are repaired into pure Nash equilibria.
+
+    Same family and updates as train_scenarios_primal_dual (hidden scenario
+    z, then one level per community, then who is told A), with one change:
+    the drawn signals go through best_response_repair before they are sent,
+    and the reward is the one-day objective of the REPAIRED profile (the
+    daily CE's objective, minus extra_cost_with_contact_value).
+    No obedience prices and no mu are needed: a repaired profile is a pure
+    equilibrium, so nobody gains from ignoring it and the reward is what
+    people actually get. The repair is part of the environment: its random
+    order comes from its own stream and is not a choice of the policy, so
+    the policy gradient still only involves log P(z) and log P(levels | z).
+    The kept lottery is the one with the best score, the mean reward of
+    n_eval fresh repaired draws.
+    Returns (score, weights, components) of the kept lottery.
+    """
+    groups = np.asarray(groups)
+    sizes = [int((groups == j).sum()) for j in range(groups.max() + 1)]
+    params = dict(pi=pi, beta=beta, L_day=L_day, gamma=gamma, c=c, v=v)
+    # Five streams: scenario/level choice, who is told A, initial logits,
+    # evaluation draws, and the repair order during training.
+    level_rng, people_rng, init_rng, eval_rng, repair_rng = [
+        np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(5)]
+
+    scenario_logits = np.zeros(n_scenarios)
+    component_logits = [[init_rng.normal(0.0, init_noise, size + 1) for size in sizes]
+                        for _ in range(n_scenarios)]
+    baseline = 0.0
+    best = (None, None, None)
+
+    for step in range(n_steps):
+        weights = softmax_policy(scenario_logits)
+        components = [[softmax_policy(x) for x in comp] for comp in component_logits]
+        z = level_rng.choice(n_scenarios, p=weights)
+        levels = [level_rng.choice(len(q), p=q) for q in components[z]]
+        signals = draw_profile_from_levels(groups, levels, people_rng)
+
+        # Fill `...`: the profile actually sent, one call to
+        # best_response_repair (graph, signals, **params, rng=repair_rng);
+        # it returns (profile, converged), keep the profile.
+        sent, _ = best_response_repair(graph, signals, **params, rng=repair_rng)
+        # Fill `...`: the reward of the sent profile, the daily CE's one-day
+        # objective (minus extra_cost_with_contact_value of `sent`, **params).
+        reward = -extra_cost_with_contact_value(graph, sent, **params)
+
+        # REINFORCE with a running-mean baseline, as in train_scenarios_primal_dual.
+        advantage = reward - baseline
+        scenario_logits = scenario_logits + step_size * advantage * grad_log_softmax(scenario_logits, z)
+        for j in range(len(sizes)):
+            component_logits[z][j] = component_logits[z][j] + step_size * advantage * grad_log_softmax(
+                component_logits[z][j], levels[j])
+        baseline += 0.01 * (reward - baseline)
+
+        # The last step is always checked, so a short run still keeps a lottery.
+        if step % check_every == check_every - 1 or step == n_steps - 1:
+            weights = softmax_policy(scenario_logits)
+            components = [[softmax_policy(x) for x in comp] for comp in component_logits]
+            values = []
+            for _ in range(n_eval):
+                zz = eval_rng.choice(n_scenarios, p=weights)
+                lv = [eval_rng.choice(len(q), p=q) for q in components[zz]]
+                repaired, _ = best_response_repair(graph, draw_profile_from_levels(groups, lv, eval_rng),
+                                                   **params, rng=eval_rng)
+                values.append(-extra_cost_with_contact_value(graph, repaired, **params))
+            score = float(np.mean(values))
+            if best[0] is None or score > best[0]:
+                best = (score, weights.copy(), [[q.copy() for q in comp] for comp in components])
+
+    return best
+
+
+def repaired_profile_lottery(graph, groups, weights, components, pi, beta, L_day, gamma, c, v, rng, n_orders=100):
+    """The repaired mechanism as a lottery over all_action_profiles(graph) (small networks only).
+
+    Why: on 10 people the daily CE, the lookahead bound and the exact
+    full-state evaluator all take a lottery over the 1,024 profiles
+    (compare_tables_replicates, rl_exact_gap). Writing the repaired RL in the
+    same form scores it with the same code, runs and seeds as the daily CE.
+    The repaired mechanism draws a profile s from the scenario lottery
+    (exact probabilities from mixture_to_profile_lottery) and then repairs it
+    in a random order, so
+        P(send s') = sum over s of P(draw s) * P(repair(s) = s'),
+    where the first factor is exact and the second is estimated from
+    n_orders repairs of s (each order drawn from rng). Every profile in the
+    support is a pure equilibrium at pi, whatever the sampling error.
+    Returns an array (2^N,) that sums to 1, in the order of all_action_profiles.
+    """
+    from network_game import all_action_profiles
+
+    # all_action_profiles gives tuples of letters; best_response_repair returns
+    # strings, so the lookup is keyed by the joined string.
+    profiles = ["".join(profile) for profile in all_action_profiles(graph)]
+    index = {profile: i for i, profile in enumerate(profiles)}
+    drawn = mixture_to_profile_lottery(graph, groups, weights, components)
+    drawn = drawn / drawn.sum()
+
+    sent = np.zeros(len(profiles))
+    for s, q in zip(profiles, drawn):
+        if q <= 0:
+            continue
+        for _ in range(n_orders):
+            repaired, converged = best_response_repair(graph, s, pi, beta, L_day, gamma, c, v, rng)
+            if not converged:
+                raise RuntimeError(f"best_response_repair did not converge from {s}.")
+            # Fill `...`: add this repair's share of P(draw s) to the entry of
+            # the repaired profile: each of the n_orders repairs carries
+            # q / n_orders (use `index` to find the entry).
+            sent[index[repaired]] += q / n_orders
+    return sent
+
+
 def level_obedience_lp(graph, groups, pi, beta, L_day, gamma, c, v):
     """Best OBEDIENT lottery over level vectors: the CE LP with levels as columns (small networks only).
 
@@ -727,7 +1154,9 @@ def nearest_cell(grid, k):
 
 
 def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma, L_day, c, v,
-                      recommendation_rng, sis_rng, *, infection_draws_by_day=None, recovery_draws_by_day=None):
+                      recommendation_rng, sis_rng, *, infection_draws_by_day=None, recovery_draws_by_day=None,
+                      belief="lottery", mechanism="lottery", strategies=None, imitation_rng=None,
+                      label_expiry=None, case_price_scale=1.0):
     """Play a scenario-lottery table on the simulator for `days` days, any network size.
 
     table: dict {trained count k: (weights, components)}. Like the daily CE,
@@ -739,8 +1168,72 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     Disease and payoffs use run_one_day, the benchmark's code, with the paired
     SIS draws. Outputs match run_lookahead_trajectory (no willingness, V1),
     so summarize_trajectory can read them.
+
+    belief (Round 8): what a person assumes about neighbors when deciding.
+      "lottery" (default, Report 7): neighbors follow their signals, so the
+          gain is the expected gain under the public lottery (gains_cache).
+      "b1": neighbors repeat what they actually did on the person's last day
+          with the same signal (last_same_signal_counts, respond_b1); the
+          lottery gain is only the fallback for a signal never received before.
+    The belief changes only how people respond; the recommender, its random
+    draws and the SIS draws are the same, so the two beliefs are paired.
+
+    mechanism (Round 8): what the recommender sends.
+      "lottery" (default, Report 7): the drawn signals as they are.
+      "repaired": the drawn signals after best_response_repair at today's pi,
+          a pure Nash equilibrium (the table should come from
+          train_scenarios_repaired). The repair order is drawn from
+          recommendation_rng, so it needs no new stream. The fallback gain
+          (lottery belief, or (b1) for a first-time signal) is then 0 for
+          everyone: every profile this mechanism can send at today's pi is an
+          equilibrium, so E[gain | own signal] averages terms that are all
+          <= 1e-12, and following is a best response. Computing the
+          expectation by sampling would give the same decisions.
+      "random_repaired" (Round 9 benchmark): ignore the table; each day draw
+          a fair-coin profile and repair it (draw_random_pure_nash). Same
+          fallback gain of 0, same repair, same stream as "repaired".
+      "follower_repaired" (Round 9, step 3; V3 only): like "random_repaired",
+          but the recommender also sees past actual actions. It labels people
+          by update_type_labels, fixes those labeled S at what they would do as
+          self-deciders today, and repairs only the others (F or unknown)
+          given those fixed actions. Two more outputs are returned (sixth and
+          seventh): the labels used on each day 0..days-1 and who was fixed
+          on each day, for the accuracy diagnostics.
+          label_expiry: None (never) or m, the days an S label stays in force
+          after the test that set it (see the comment in the loop). m = 0
+          fixes nobody (every label is at least 1 day old when it is used),
+          so the labels are kept for the diagnostics but never act.
+      "social_repaired" (Round 9 exploration, test of H2; V3 only): exactly
+          "follower_repaired", then one more step before sending: the
+          repaired profile goes through social_repair over the same movable
+          people, so it raises the group's one-day payoff (the daily CE
+          objective) instead of stopping at an equilibrium. Fixed people keep
+          their predicted actions. The result is usually not an equilibrium,
+          so it is only meaningful under V3, where followers take their
+          signal whatever it costs them (the zero fallback gain is never
+          read). Same seven outputs as "follower_repaired".
+          case_price_scale (Round 9 exploration, dynamic test): kappa >= 1
+          multiplies the price of a new case in the social repair's objective
+          only, from L_day / gamma to kappa * L_day / gamma (attendance_gain
+          uses L_day only in that term, so passing kappa * L_day does exactly
+          this). kappa = 1 is the one-day objective; kappa > 1 also charges a
+          case for the onward cases it starts before the horizon ends, which
+          the one-day objective ignores. Payoffs, the private repair and
+          everyone's decisions keep the true L_day.
+
+    strategies (Round 8, behavior V3): None is V1 (everyone responds with the
+    belief above). Otherwise a 0/1 array from initial_willingness(..., "v3"):
+    followers (1) take their signal, self-deciders (0) ignore it and use the
+    no-recommendation rule on yesterday's actual actions (day 0: everyone
+    attended), exactly as actions_from_strategies does for the daily CE and
+    rotation. At the end of each day everyone copies the strategy of one
+    random neighbor who earned strictly more (update_willingness, drawn from
+    imitation_rng). Under V3 the belief is not used: followers follow.
+    With strategies, a fifth output is returned: the strategy array used on
+    each day 0..days (the last row is after the final update), as the
+    willingness history of run_fixed_rotation_trajectory.
     """
-    from multiday_game import run_one_day
+    from multiday_game import actions_from_strategies, run_one_day, update_willingness
 
     n_people = graph.number_of_nodes()
     grid = sorted(table)
@@ -749,6 +1242,26 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     infected = initial_infected.copy()
     infection_history = [infected.copy()]
     payoff_history, recommendation_history, action_history = [], [], []
+    if strategies is not None:
+        if imitation_rng is None:
+            raise ValueError("V3 (strategies given) needs imitation_rng.")
+        strategies = np.asarray(strategies, dtype=float).copy()
+        strategy_history = [strategies.copy()]
+        # Day 0 starts from everyone attending, as in run_fixed_rotation_trajectory.
+        previous_actions = "A" * n_people
+    # Both mechanisms that label people from past behavior share one code path.
+    labeling = mechanism in ("follower_repaired", "social_repaired")
+    if labeling:
+        if strategies is None:
+            raise ValueError(f"mechanism {mechanism!r} plans for self-deciders, so it needs V3 strategies.")
+        from multiday_game import actions_without_recommendations
+        # Everyone is untested on day 0. label_history[d] = labels used on day d,
+        # fixed_history[d] = who was fixed as a likely self-decider on day d.
+        labels = np.full(n_people, UNKNOWN_TYPE)
+        label_history, fixed_history = [], []
+        # Days since the test that set each label (meaningless while unknown).
+        # A label set by the test on day d has age 1 on day d + 1.
+        label_age = np.zeros(n_people, dtype=int)
 
     for day in range(days):
         infection_draws = None if infection_draws_by_day is None else infection_draws_by_day[day]
@@ -758,17 +1271,116 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
         pi = k / n_people
         weights, components = table[nearest_cell(grid, k)]
         if k not in gains_cache:
-            gains_cache[k], _ = mixture_deviation_gains(graph, groups, weights, components,
-                                                        pi, beta, L_day, gamma, c, v)
+            if mechanism == "lottery":
+                gains_cache[k], _ = mixture_deviation_gains(graph, groups, weights, components,
+                                                            pi, beta, L_day, gamma, c, v)
+            elif mechanism in ("repaired", "random_repaired", "follower_repaired", "social_repaired"):
+                gains_cache[k] = np.zeros((n_people, 2))   # see the docstring
+            else:
+                raise ValueError(f"Unknown mechanism {mechanism!r}; expected 'lottery', 'repaired', "
+                                 "'random_repaired', 'follower_repaired' or 'social_repaired'.")
 
-        # Draw the hidden scenario, the levels, and who is told A.
-        z = recommendation_rng.choice(len(weights), p=weights)
-        levels = [recommendation_rng.choice(len(q), p=q) for q in components[z]]
-        recommendations = draw_profile_from_levels(groups, levels, recommendation_rng)
+        if labeling:
+            # Round 9, step 3. What each person would do today as a
+            # self-decider: the no-recommendation rule on yesterday's actual
+            # actions at today's pi, exactly the rule actions_from_strategies
+            # applies to the true self-deciders below.
+            predicted_self = np.array(list(actions_without_recommendations(
+                graph, previous_actions, pi, beta, L_day, gamma, c, v)))
+            # People labeled S are fixed at their predicted action: whatever
+            # their true type, they then act as predicted (an F follows that
+            # signal, an S plays it anyway). F and unknown people are movable.
+            # A fixed person's signal equals predicted_self, so they are never
+            # tested again; imitation can meanwhile turn them into followers.
+            # label_expiry = m keeps an S label in force only for m days after
+            # the test that set it; after that the person is movable again
+            # (treated like F), so the next signal that differs from
+            # predicted_self tests them. label_expiry = None never expires
+            # (the recommender as Wayne specified it).
+            if label_expiry is None:
+                fixed = labels == 0
+            else:
+                # Fill `...`: the boolean array of people labeled S whose
+                # label is at most label_expiry days old (labels == 0 and
+                # label_age <= label_expiry).
+                fixed = (labels == 0) & (label_age <= label_expiry)
+            # Same fair coin as draw_random_pure_nash, so with nobody fixed the
+            # random stream is used exactly as in "random_repaired".
+            start = np.where(recommendation_rng.random(n_people) < 0.5, "A", "H")
+            # Fill `...`: overwrite the fixed people's letters in `start` with
+            # their predicted actions (boolean indexing on both sides).
+            start[fixed] = predicted_self[fixed]
+            recommendations, converged = best_response_repair(graph, start, pi, beta, L_day, gamma, c, v,
+                                                              recommendation_rng, movable=~fixed)
+            if not converged:
+                raise RuntimeError(f"follower repair did not converge on day {day} (k = {k}).")
+            if mechanism == "social_repaired":
+                # Test of H2: from the equilibrium just found, keep switching
+                # movable people while a switch raises the group payoff. The
+                # fixed (likely S) people stay at predicted_self, because the
+                # recommender expects them to act that way whatever it sends.
+                # The switch order comes from recommendation_rng, after the
+                # private repair, so the draws up to here are those of
+                # "follower_repaired" with the same expiry on the same day.
+                # Fill `...`: one call to social_repair (graph, the profile to
+                # start from, pi, beta, L_day, gamma, c, v, recommendation_rng,
+                # and the same movable mask as the private repair above); it
+                # returns (profile, converged).
+                # Dynamic test: the price of a case in the group objective is
+                # case_price_scale * L_day / gamma (see the docstring).
+                # Fill `...`: the L_day the social repair should score with,
+                # L_day scaled by case_price_scale. Then pass social_L_day in
+                # place of L_day in YOUR social_repair call just below.
+                social_L_day = L_day * case_price_scale
+                recommendations, converged = social_repair(graph, recommendations, pi, beta, social_L_day, gamma, c, v, recommendation_rng, movable=~fixed)
+                if not converged:
+                    raise RuntimeError(f"social repair did not converge on day {day} (k = {k}).")
+            label_history.append(labels.copy())
+            fixed_history.append(fixed.copy())
+        elif mechanism == "random_repaired":
+            # Round 9 benchmark: no table, no learning. Every profile it can
+            # send at today's pi is a pure equilibrium, so the zero fallback
+            # gain above holds for it too.
+            # Fill `...`: one call to draw_random_pure_nash at TODAY's pi, with
+            # recommendation_rng (graph, pi, beta, L_day, gamma, c, v, rng); it
+            # returns (profile, converged).
+            recommendations, converged = draw_random_pure_nash(graph, pi, beta, L_day, gamma, c, v, recommendation_rng)
+            if not converged:
+                raise RuntimeError(f"draw_random_pure_nash did not converge on day {day} (k = {k}).")
+        else:
+            # Draw the hidden scenario, the levels, and who is told A.
+            z = recommendation_rng.choice(len(weights), p=weights)
+            levels = [recommendation_rng.choice(len(q), p=q) for q in components[z]]
+            recommendations = draw_profile_from_levels(groups, levels, recommendation_rng)
+        if mechanism == "repaired":
+            # Fill `...`: repair today's draw at TODAY's pi before it is sent,
+            # one call to best_response_repair (graph, recommendations, pi,
+            # beta, L_day, gamma, c, v, recommendation_rng); it returns
+            # (profile, converged).
+            recommendations, converged = best_response_repair(graph, recommendations, pi, beta, L_day, gamma, c, v, recommendation_rng)
+            if not converged:
+                raise RuntimeError(f"best_response_repair did not converge on day {day} (k = {k}).")
 
-        # Fill `...`: the actual actions under V1, from today's signals and the
-        # gains table of this k (one call to respond_v1).
-        actions = respond_v1(recommendations, gains_cache[k])
+        if strategies is not None:
+            # Fill `...`: the V3 actions, one call to actions_from_strategies
+            # (graph, today's recommendations, the strategy array, yesterday's
+            # actual actions, then pi, beta, L_day, gamma, c, v).
+            actions = actions_from_strategies(graph, recommendations, strategies, previous_actions, pi, beta, L_day, gamma, c, v)
+        elif belief == "lottery":
+            # Fill `...`: the actual actions under V1, from today's signals and the
+            # gains table of this k (one call to respond_v1).
+            actions = respond_v1(recommendations, gains_cache[k])
+        elif belief == "b1":
+            # recommendation_history and action_history hold days before today
+            # only (today is appended below), so the forecast never peeks.
+            # Fill `...`: two calls. First the forecast counts from
+            # last_same_signal_counts (graph, today's recommendations, the two
+            # histories); then the actions from respond_b1, with those counts,
+            # gains_cache[k] as the fallback gains, and pi, beta, L_day, gamma, c, v.
+            counts = last_same_signal_counts(graph, recommendations, recommendation_history, action_history)
+            actions = respond_b1(recommendations, counts, gains_cache[k], pi, beta, L_day, gamma, c, v)
+        else:
+            raise ValueError(f"Unknown belief {belief!r}; expected 'lottery' or 'b1'.")
 
         infected, payoffs = run_one_day(graph, infected, actions, beta, gamma, L_day, c, v, sis_rng,
                                         infection_draws=infection_draws, recovery_draws=recovery_draws)
@@ -777,11 +1389,40 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
         recommendation_history.append(recommendations)
         action_history.append(actions)
 
+        if labeling:
+            # Fill `...`: tomorrow's labels from today's test, one call to
+            # update_type_labels (today's labels, the signals sent, the actual
+            # actions, predicted_self).
+            labels = update_type_labels(labels, recommendations, actions, predicted_self)
+            # Age the labels for tomorrow: a person tested today (signal !=
+            # predicted_self) has a fresh label, age 1 tomorrow; everyone
+            # else's label is one day older.
+            tested = np.array(list(recommendations)) != predicted_self
+            # Fill `...`: tomorrow's ages, 1 where tested and label_age + 1
+            # elsewhere (np.where).
+            label_age = np.where(tested, 1, label_age+1)
+
+        if strategies is not None:
+            previous_actions = actions
+            # Fill `...`: tomorrow's strategies after one round of imitation, one
+            # call to update_willingness (graph, today's strategies, today's
+            # payoffs, imitation_rng); it returns the new array.
+            strategies = update_willingness(graph, strategies, payoffs, imitation_rng)
+            strategy_history.append(strategies.copy())
+
+    if labeling:
+        return (np.stack(infection_history), np.stack(payoff_history), recommendation_history, action_history,
+                np.stack(strategy_history), np.stack(label_history), np.stack(fixed_history))
+    if strategies is not None:
+        return (np.stack(infection_history), np.stack(payoff_history), recommendation_history, action_history,
+                np.stack(strategy_history))
     return np.stack(infection_history), np.stack(payoff_history), recommendation_history, action_history
 
 
 def compare_world_once(graph, communities, initial_infected, rotation_groups, rl_table, days, seed,
-                       beta, gamma, L_day, c, v, *, rotation_belief="last_same_phase"):
+                       beta, gamma, L_day, c, v, *, rotation_belief="last_same_phase", rl_belief="lottery",
+                       rl_mechanism="lottery", behavior="v1", include_random_ne=False, include_follower_ne=False,
+                       include_social_ne=False, include_social_price=False):
     """Run RL, rotation (one per group split) and no recommendation on the same seed: {policy: summary}.
 
     Paired like compare_policies_once in game/multiday_game.py: the same
@@ -792,17 +1433,57 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     rotation_groups: {split name: 0/1 group array}, e.g. the whole / random /
     even splits of build_community_world. Rotation people use the
     last-same-phase belief, the main comparison Wayne asked for.
+    rl_belief: the RL respondents' belief, "lottery" (Report 7) or "b1"
+    (Round 8, see run_rl_trajectory). It uses no random stream, so every
+    other policy's row is unchanged by it. rl_mechanism: "lottery" or
+    "repaired" (see run_rl_trajectory); the repair draws from the RL's own
+    recommendation stream, so it does not touch the other policies either.
+    behavior: "v1" (default) or "v3" (Round 8). Under V3 rotation and RL start
+    from the same follower draw (initial_willingness(..., "v3") on the
+    willingness stream) and imitate on fresh copies of the imitation stream,
+    as compare_policies_once does on 10 people; no recommendation is the same
+    under both behaviors.
+    include_random_ne (Round 9, step 2): also play the pure Nash benchmark
+    without learning (mechanism "random_repaired") as the row "random_ne",
+    with the RL's belief and behavior. Its coins and repair order come from an
+    EIGHTH stream, appended to the spawn so the first seven (and therefore
+    every other row) are unchanged; with the flag off nothing changes at all.
+    include_follower_ne (Round 9, step 3; V3 only): also play the recommender
+    that plans for self-deciders (mechanism "follower_repaired") as the row
+    "follower_ne", from a NINTH stream, with the same follower draw and
+    imitation stream as rotation and RL, plus one row per S-label expiry in
+    FOLLOWER_LABEL_EXPIRIES ("follower_ne_m1", ...). Each row adds
+    label_coverage (share of person-days with a label), label_accuracy (share
+    of labeled person-days whose label equals the true strategy that day),
+    fixed_share (share of person-days fixed as likely S) and fixed_accuracy
+    (share of fixed person-days on which the person really was S).
+    include_social_ne (Round 9 exploration, test of H2; V3 only): also play
+    mechanism "social_repaired" from the same ninth stream, as the rows
+    "social_ne_m1" (S labels with expiry 1, so on each day it starts from
+    the profile "follower_ne_m1" would send given the same history) and
+    "social_ne_nolabels" (expiry 0: nobody fixed, everyone movable). Same
+    diagnostic columns. The follower_ne rows do not depend on this flag.
+    include_social_price (Round 9 exploration, dynamic test; V3 only): also
+    play "social_ne_nolabels" with the case price in the social objective
+    scaled by each kappa in SOCIAL_CASE_PRICE_SCALES, as the rows
+    "social_ne_k1.25", "social_ne_k1.5", "social_ne_k2" (same ninth stream; kappa = 1 is
+    "social_ne_nolabels" itself).
     """
     from multiday_game import (fixed_rotation_actions, initial_willingness, run_fixed_rotation_trajectory,
                                run_no_recommendation_trajectory, summarize_trajectory)
 
     params = dict(beta=beta, gamma=gamma, L_day=L_day, c=c, v=v)
     n_people = graph.number_of_nodes()
+    # spawn(9) returns the same first children as spawn(7) and spawn(8) (child i
+    # has spawn key (i,)), so the Report 7/8 and random_ne rows are reproduced exactly.
     (sis_seed, decision_seed, _imitation_seed, recommendation_seed, revision_seed,
-     willingness_seed, _shuffle_seed) = np.random.SeedSequence(seed).spawn(7)
+     willingness_seed, _shuffle_seed, random_ne_seed, follower_ne_seed) = np.random.SeedSequence(seed).spawn(9)
     rng = np.random.default_rng
 
-    willingness = initial_willingness(n_people, "v1", rng(willingness_seed))
+    if behavior not in ("v1", "v3"):
+        raise ValueError(f"behavior must be 'v1' or 'v3', got {behavior!r}")
+    willingness = initial_willingness(n_people, behavior, rng(willingness_seed))
+    v3 = behavior == "v3"
     sis_draw_rng = rng(sis_seed)
     shared_draws = dict(infection_draws_by_day=sis_draw_rng.random((days, n_people)),
                         recovery_draws_by_day=sis_draw_rng.random((days, n_people)))
@@ -819,16 +1500,103 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
         schedule = fixed_rotation_actions(groups, days)
         states, payoffs, actions, willingness_history = run_fixed_rotation_trajectory(
             graph, initial_infected, schedule, willingness, **params,
-            decision_rng=rng(decision_seed), sis_rng=rng(sis_seed), imitation_rng=None,
-            belief=rotation_belief, **shared_draws)
+            decision_rng=rng(decision_seed), sis_rng=rng(sis_seed),
+            imitation_rng=rng(_imitation_seed) if v3 else None,
+            belief=rotation_belief, use_strategies=v3, **shared_draws)
         results[f"rotation_{name}"] = summarize_trajectory(graph, states, payoffs, actions, schedule, willingness_history)
 
     # Fill `...`: the RL trajectory, run_rl_trajectory with a FRESH generator
     # built from recommendation_seed (rng(recommendation_seed)) and the same
     # sis stream and shared draws as the other policies.
-    states, payoffs, recommendations, actions = run_rl_trajectory(graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v, rng(recommendation_seed), rng(sis_seed), **shared_draws)
-    results["rl"] = summarize_trajectory(graph, states, payoffs, actions, recommendations)
+    rl_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+               rng(recommendation_seed), rng(sis_seed))
+    if v3:
+        states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+            *rl_args, **shared_draws, belief=rl_belief, mechanism=rl_mechanism,
+            strategies=willingness, imitation_rng=rng(_imitation_seed))
+        results["rl"] = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+    else:
+        states, payoffs, recommendations, actions = run_rl_trajectory(
+            *rl_args, **shared_draws, belief=rl_belief, mechanism=rl_mechanism)
+        results["rl"] = summarize_trajectory(graph, states, payoffs, actions, recommendations)
+
+    if include_random_ne:
+        # Same call as the RL above with two changes: a fresh generator from
+        # the eighth stream instead of recommendation_seed, and mechanism
+        # "random_repaired" (the table is passed but never read).
+        # Fill `...`: the argument tuple, like rl_args but with
+        # rng(random_ne_seed) in place of rng(recommendation_seed).
+        random_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+               rng(random_ne_seed), rng(sis_seed))
+        if v3:
+            states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+                *random_args, **shared_draws, belief=rl_belief, mechanism="random_repaired",
+                strategies=willingness, imitation_rng=rng(_imitation_seed))
+            results["random_ne"] = summarize_trajectory(graph, states, payoffs, actions, recommendations,
+                                                        strategy_history)
+        else:
+            states, payoffs, recommendations, actions = run_rl_trajectory(
+                *random_args, **shared_draws, belief=rl_belief, mechanism="random_repaired")
+            results["random_ne"] = summarize_trajectory(graph, states, payoffs, actions, recommendations)
+
+    # (row name, mechanism, S-label expiry) for every labeling recommender asked for.
+    # (row name, mechanism, S-label expiry, case-price scale of the social objective).
+    labeling_rows = []
+    if include_follower_ne:
+        labeling_rows += [("follower_ne" if expiry is None else f"follower_ne_m{expiry}", "follower_repaired",
+                           expiry, 1.0) for expiry in FOLLOWER_LABEL_EXPIRIES]
+    if include_social_ne:
+        labeling_rows += [("social_ne_m1", "social_repaired", 1, 1.0), ("social_ne_nolabels", "social_repaired", 0, 1.0)]
+    if include_social_price:
+        labeling_rows += [(f"social_ne_k{kappa:g}", "social_repaired", 0, float(kappa))
+                          for kappa in SOCIAL_CASE_PRICE_SCALES]
+    if labeling_rows and not v3:
+        raise ValueError("include_follower_ne / include_social_ne / include_social_price need behavior 'v3' "
+                         "(there are no self-deciders under V1).")
+    # Every row gets a FRESH generator from the same ninth stream (common
+    # random numbers, as all policies share the SIS and imitation streams):
+    # until the rules differ on some day, the variants make identical draws,
+    # so their differences come from the rule, not from noise.
+    for name, mechanism, expiry, scale in labeling_rows:
+        follower_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                         rng(follower_ne_seed), rng(sis_seed))
+        (states, payoffs, recommendations, actions, strategy_history, label_history,
+         fixed_history) = run_rl_trajectory(
+            *follower_args, **shared_draws, belief=rl_belief, mechanism=mechanism,
+            strategies=willingness, imitation_rng=rng(_imitation_seed), label_expiry=expiry,
+            case_price_scale=scale)
+        summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+        # strategy_history[d] is the strategy used on day d (its last row is
+        # after the final update), the same days as label_history.
+        labeled = label_history != UNKNOWN_TYPE
+        truth = strategy_history[:days].astype(int)
+        summary["label_coverage"] = float(labeled.mean())
+        summary["label_accuracy"] = (float((label_history[labeled] == truth[labeled]).mean())
+                                     if labeled.any() else None)
+        # The labels that act: who was fixed, and the share of fixed
+        # person-days on which that person really was a self-decider.
+        summary["fixed_share"] = float(fixed_history.mean())
+        summary["fixed_accuracy"] = (float((truth[fixed_history] == 0).mean())
+                                     if fixed_history.any() else None)
+        results[name] = summary
     return results
+
+
+# S-label expiries played by include_follower_ne: None = never (as specified),
+# then 1, 2 and 3 days. Chosen before seeing any result, all reported.
+FOLLOWER_LABEL_EXPIRIES = (None, 1, 2, 3)
+
+# Case-price scales played by include_social_price. Origin: the social
+# objective stops adding an attender next to one attending neighbor when
+# kappa * (L / gamma)(1 - pi) * pi * beta exceeds c + v, i.e. at
+# kappa ~ (0.05 + 0.07125) / (50 * 0.95 * 0.05 * 0.04) ~ 1.28 at the initial
+# pi = 0.05 and 0.75 v_dom, rising as pi falls. A first look (world 0, run 0)
+# found that every kappa >= 2 gives the same profiles (about 50-60 people
+# told A, nearly an independent set), so 4 was dropped and the grid covers
+# the transition: 1.25 (just below the threshold), 1.5, and 2 (saturated).
+# For scale, R ~ 0.83 * beta * 6.4 / gamma ~ 1.06 there (6.4 attending
+# neighbors, 83% of days attended), so kappa = 2 is about one onward generation.
+SOCIAL_CASE_PRICE_SCALES = (1.25, 1.5, 2)
 
 
 # Trained infected counts for the 200-person network: dense where 14-day runs
@@ -837,7 +1605,7 @@ COMMUNITY_K_GRID = (0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 5
 
 
 def train_rl_table(graph, communities, grid, beta, gamma, L_day, c, v, n_steps, n_seeds, train_seed, *,
-                   mu=0.01, dual_every=100):
+                   mu=0.01, dual_every=100, mechanism="lottery"):
     """Train one scenario lottery per count in `grid`: the table run_rl_trajectory plays.
 
     Each cell k is the one-day problem at pi = k / N, trained with
@@ -845,6 +1613,8 @@ def train_rl_table(graph, communities, grid, beta, gamma, L_day, c, v, n_steps, 
     never the evaluation seeds); the lottery with the best training score is
     kept, as in run_rl_benchmark.py. At N = 200 the gains table costs 0.045 s,
     so dual_every = 100 (instead of 20) keeps a 20,000-step run near 20 s.
+    mechanism="repaired" trains with train_scenarios_repaired instead (no mu,
+    no dual prices), for run_rl_trajectory(..., mechanism="repaired").
     Returns {k: (weights, components)} and {k: score}.
     """
     n_people = graph.number_of_nodes()
@@ -855,8 +1625,11 @@ def train_rl_table(graph, communities, grid, beta, gamma, L_day, c, v, n_steps, 
             seed = int(child.generate_state(1, dtype=np.uint64)[0])
             # Fill `...`: the prevalence of this cell (k people out of n_people).
             pi = k / n_people
-            result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
-                                                 mu=mu, dual_every=dual_every)
+            if mechanism == "repaired":
+                result = train_scenarios_repaired(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed)
+            else:
+                result = train_scenarios_primal_dual(graph, communities, pi, beta, L_day, gamma, c, v, n_steps, seed,
+                                                     mu=mu, dual_every=dual_every)
             if best is None or result[0] > best[0]:
                 best = result
         # Fill `...`: store the kept lottery in table[k] as the pair

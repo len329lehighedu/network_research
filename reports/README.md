@@ -11,5 +11,7 @@ Reports follow the sequence of result emails in the communication log. Each file
 | [Report 5](report5-deviation-curves-and-multiday-game.md) | Deviation curves, network features, and the multiday benchmark | Follow-up requests, pp. 24–25; fifth results email, pp. 25–30 |
 | [Report 6](report6-compliance-and-rotation-beliefs.md) | Compliance behavior and rotation beliefs in the multiday benchmark; does a lookahead recommender beat daily CE; CE gain regression on α | Reply to the Report 5 results email (pp. 30–31), steps 1, 2 and 4; sixth results email, pp. 32–36 |
 | [Report 7](report7-imitation-lookahead-and-rl-at-scale.md) | V3 strategy imitation and CE against every rotation version; exact full-state lookahead and the price of a new infection; RL against daily CE (10 people) and against rotation (200 people); one-page outline | Reply to the Report 6 results email (pasted 2026-11-20, not yet in the PDF), steps 1–4 |
+| [Report 8](report8-rl-exact-check-and-follower-share.md) | Follower share under V3; exact check of RL against the lookahead gap; v as a share of v_dom on both networks; repaired RL at 200 people under V1 and V3 | Wayne's Round 8 reply, pp. 44–45; eighth results email, pp. 45–48 |
+| [Report 9](report9-pure-nash-benchmark-and-self-deciders.md) | v checks; pure Nash benchmark without RL; planning for self-deciders under V3; Figure 5; exploration of why rotation wins at high v | Reply to the Report 8 results email (pasted 2026-11-26, not yet in the PDF), steps 1–4 |
 
 Run reproduction commands from the [repository root](../README.md#setup).

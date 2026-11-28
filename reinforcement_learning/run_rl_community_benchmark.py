@@ -104,7 +104,26 @@ def main():
                         help="V3 only: also play the labeling recommender with a group-payoff repair (H2 test).")
     parser.add_argument("--social-price", action="store_true",
                         help="V3 only: the group-payoff repair with the case price scaled by 1.25, 1.5 and 2.")
+    parser.add_argument("--switch-grid", action="store_true",
+                        help="V3 only: also play the p-rule (pure Nash, each A sent home with prob p) "
+                             "for p = 0, 0.1, ..., 1 (Round 10).")
+    parser.add_argument("--switch-schedule", action="store_true",
+                        help="V3 only: the p-rule on the first T days only, random or contact-targeted "
+                             "(Round 10, step 3a).")
+    parser.add_argument("--cohort", action="store_true",
+                        help="V3 only: rules with rotation-even cohort structure on top of pure Nash "
+                             "(Round 10 mechanism check).")
+    parser.add_argument("--rotation-hybrid", action="store_true",
+                        help="V3 only: rotation (even) for the first T days, then pure Nash (Round 10 mechanism check).")
     args = parser.parse_args()
+    if args.rotation_hybrid and args.behavior != "v3":
+        parser.error("--rotation-hybrid needs --behavior v3")
+    if args.cohort and args.behavior != "v3":
+        parser.error("--cohort needs --behavior v3")
+    if args.switch_grid and args.behavior != "v3":
+        parser.error("--switch-grid needs --behavior v3")
+    if args.switch_schedule and args.behavior != "v3":
+        parser.error("--switch-schedule needs --behavior v3")
     if args.follower_ne and args.behavior != "v3":
         parser.error("--follower-ne needs --behavior v3")
     if args.social_ne and args.behavior != "v3":
@@ -116,7 +135,7 @@ def main():
     warnings.simplefilter("ignore")   # 0/0 in Bayes weights of never-sent signals is handled
 
     report7_naming = (args.rl_belief == "lottery" and args.table_from is None and args.mechanism == "lottery"
-                      and args.behavior == "v1" and not args.random_ne
+                      and args.behavior == "v1" and not args.random_ne and args.days == 14
                       and abs(args.v * 100 - round(args.v * 100)) < 1e-9)
     if report7_naming:
         tag = f"v{round(args.v * 100):03d}_w{args.world:02d}"   # Report 7 naming, v in hundredths
@@ -132,6 +151,19 @@ def main():
             tag += "_with_social_ne"
         if args.social_price:
             tag += "_with_social_price"
+        if args.switch_grid:
+            tag += "_with_switch_grid"
+        if args.switch_schedule:
+            tag += "_with_switch_schedule"
+        if args.cohort:
+            tag += "_with_cohort"
+        if args.rotation_hybrid:
+            tag += "_with_rotation_hybrid"
+        # Round 10: a horizon other than the 14 days of Rounds 7-9 gets its own
+        # suffix, so a longer run neither collides with the saved 14-day file of
+        # the same world and flags nor is skipped because that file exists.
+        if args.days != 14:
+            tag += f"_d{args.days}"
     output = args.output_dir / f"rl_community_{args.behavior}_{tag}.csv"
     if output.exists():
         print(f"{output} exists; skipping (saved data is never overwritten).")
@@ -171,7 +203,11 @@ def main():
                                      rl_belief=args.rl_belief, rl_mechanism=args.mechanism,
                                      behavior=args.behavior, include_random_ne=args.random_ne,
                                      include_follower_ne=args.follower_ne, include_social_ne=args.social_ne,
-                                     include_social_price=args.social_price)
+                                     include_social_price=args.social_price,
+                                     include_switch_grid=args.switch_grid,
+                                     include_switch_schedule=args.switch_schedule,
+                                     include_cohort=args.cohort,
+                                     include_rotation_hybrid=args.rotation_hybrid)
         for policy, summary in results.items():
             rows.append({"world": args.world, "run": run, "policy": policy, "days": args.days,
                          "beta": beta, "gamma": gamma, "L_day": L_day, "c": c, "v": v, "behavior": args.behavior,

@@ -1,0 +1,3 @@
+policy,v,target,lr,seed_id,mode,val_payoff,val_followers_end,val_mean_q
+switch_rl_random_v04750_lr0.05_seed1_greedy,0.0475,random,0.05,1,greedy,398.66384999999985,0.0013200000000000002,0.2
+switch_rl_random_v04750_lr0.05_seed1_sample,0.0475,random,0.05,1,sample,380.11445999999984,2.9999999999999997e-05,0.31215238095238096

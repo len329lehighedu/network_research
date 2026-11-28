@@ -29,7 +29,7 @@ COLORS = {
     "rotation_whole": "#d47b1f",
     "rotation_random": "#b5651d",
     "rotation_even": "#8c4a12",
-    "no_recommendation": "#7a7a7a",
+    "no_recommendation": "#3d3d3d",   # dark gray: stays apart from the pure Nash purple (dataviz validator)
 }
 
 plt.rcParams.update({

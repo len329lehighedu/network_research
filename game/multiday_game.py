@@ -625,6 +625,26 @@ def summarize_trajectory(graph, states, payoffs, actions, recommendations=None, 
         final_mean_willingness = float(willingness_history[-1].mean())
         willingness_path = ";".join(f"{row.mean():.6f}" for row in willingness_history)
 
+    # Round 10, step 1: the daily paths behind a cumulative payoff gap over a
+    # long horizon (42 days). Saving them per run lets the plot, and any later
+    # day-by-day question, read the CSV instead of replaying the runs.
+    # payoff_path: the group payoff on each simulated day 0..days-1, so the
+    # path sums to group_payoff (up to the 6-decimal rounding of each entry).
+    # infected_path: the number infected at the END of each day, i.e. the rows
+    # states[1:], the same days infected_person_days counts, so the path sums
+    # to it exactly. (The Report 9 daily table used start-of-day counts,
+    # states[:-1]; the end-of-day choice keeps this invariant.)
+    # Both are joined with ";" like willingness_path, one CSV cell each.
+    # payoffs has shape (days, people): row d holds everyone's payoff on day d.
+    # Fill `...`: one group total per day, i.e. the sum over people of each row.
+    daily_payoffs = payoffs.sum(axis=1)
+    payoff_path = ";".join(f"{x:.6f}" for x in daily_payoffs)
+    # states has shape (days + 1, people) with 0/1 entries; row 0 is the start
+    # of day 0, row d + 1 is the end of day d.
+    # Fill `...`: the number infected at the end of each day, one count per day.
+    daily_infected = states[1:].sum(axis=1)
+    infected_path = ";".join(str(int(x)) for x in daily_infected)
+
     return {
         "infected_person_days": int(infected_person_days),
         "attendance_person_days": attendance_person_days,
@@ -635,6 +655,8 @@ def summarize_trajectory(graph, states, payoffs, actions, recommendations=None, 
         "willingness_d7": willingness_d7,
         "final_mean_willingness": final_mean_willingness,
         "willingness_path": willingness_path,
+        "payoff_path": payoff_path,
+        "infected_path": infected_path,
     }
 
     

@@ -487,6 +487,139 @@ def draw_random_pure_nash(graph, pi, beta, L_day, gamma, c, v, rng, p_attend=0.5
 
 
 # ---------------------------------------------------------------------------
+# Round 10, step 2: a one-parameter rule between pure Nash and rotation (V3).
+# Every equilibrium recommender only asks people to do what pays for them, so
+# under V3 it keeps its Followers but never uses them to cut transmission.
+# Rotation does the opposite: it sends half of each community home whatever it
+# costs them, Followers obey (and later leave), and it wins on payoff over 14
+# and 42 days at 0.5 and 0.75 v_dom. This rule moves between the two with one
+# number p: take the day's random pure Nash profile and tell each person who was
+# told A to stay home instead with probability p. p = 0 is the pure Nash
+# benchmark itself; p > 0 asks Followers told A for a sacrifice, at random.
+# The best fixed p is the bar a learned recommender (step 3) has to clear.
+# ---------------------------------------------------------------------------
+
+
+def switch_attenders_home(profile, switch_prob, uniforms):
+    """Tell each person told A to stay home instead with probability switch_prob.
+
+    profile: today's profile string of "A"/"H" (a repaired pure Nash).
+    uniforms: array (N,) of Uniform[0, 1) draws, one per person, drawn by the
+    caller EVERY day for everyone, including people told H. Two reasons:
+    the stream is then consumed the same way whatever the profile is, and for
+    the same profile and uniforms the set switched at a smaller p is contained
+    in the set switched at a larger p (common random numbers across the grid).
+    Person i is switched when told A and uniforms[i] < switch_prob, so p = 0
+    switches nobody (the profile comes back unchanged) and p = 1 sends every
+    A home. Returns the new profile string. The result is usually not an
+    equilibrium: this rule is meant for V3, where Followers take their signal.
+    """
+    letters = np.array(list(profile))
+    # Fill `...`: the boolean array (N,) of people to switch: told "A" today
+    # AND uniform below switch_prob.
+    switched = (letters == "A") & (uniforms < switch_prob)
+    # Fill `...`: set the switched people's letters to "H" (boolean indexing).
+    letters[switched] = "H"
+    return "".join(letters)
+
+
+# ---------------------------------------------------------------------------
+# Round 10, step 3a: WHO is sent home. Step 2 found that sending a random share
+# of the equilibrium attenders home uses up the Followers about as fast as
+# rotation but cuts far fewer infections. A likely reason: in a pure Nash
+# profile the attenders are people for whom attending pays, often people with
+# few attending neighbors, so a random switch mostly removes low-risk contacts.
+# This variant keeps the NUMBER of switches of switch_attenders_home (same
+# uniforms, same p) and changes only who: it sends home, one at a time, the
+# attender with the most attending neighbors in the current profile, which cuts
+# the most active contacts per person sent home (a greedy edge cut).
+# ---------------------------------------------------------------------------
+
+
+def switch_attenders_by_contacts(graph, profile, switch_prob, uniforms):
+    """Send home as many attenders as switch_attenders_home would, chosen by contacts.
+
+    The number switched is n = #{i told A with uniforms[i] < switch_prob},
+    exactly the number switch_attenders_home switches with the same arguments,
+    so the two rules differ only in who goes home. The n people are chosen
+    greedily: repeatedly switch the person still told A with the most
+    attending neighbors in the CURRENT profile (counts are updated after each
+    switch, since a switched person no longer counts for their neighbors).
+    Ties go to the smaller uniform, so the choice is a deterministic function
+    of (profile, uniforms) and uses no extra random numbers.
+    p = 0 switches nobody and p = 1 sends every A home, as in the random rule.
+    Returns the new profile string.
+    """
+    letters = np.array(list(profile))
+    # Attending neighbors of every person in today's profile.
+    counts = np.array([count_attending_neighbors(graph, profile, person)
+                       for person in range(graph.number_of_nodes())])
+    # Fill `...`: n, the number of people to switch: how many are told "A"
+    # AND have a uniform below switch_prob (the same mask as in
+    # switch_attenders_home, summed into an int).
+    n_switch = int(((letters == "A") & (uniforms < switch_prob)).sum())
+    for _ in range(n_switch):
+        candidates = np.flatnonzero(letters == "A")
+        # Most attending neighbors first; among equal counts, smallest uniform.
+        # np.lexsort sorts by the LAST key first, so -counts is the main key.
+        order = np.lexsort((uniforms[candidates], -counts[candidates]))
+        person = candidates[order[0]]
+        letters[person] = "H"
+        # Fill `...`: the switched person no longer attends, so each of their
+        # neighbors now has one attending neighbor fewer. One line: subtract 1
+        # from counts at the indices list(graph.neighbors(person)).
+        counts[list(graph.neighbors(person))] -=1
+    return "".join(letters)
+
+
+# ---------------------------------------------------------------------------
+# Round 10, mechanism check (between steps 3a and 3b). Step 3a: no rule of the
+# form "send some equilibrium attenders home" (any p, first T days, random or
+# by contacts) gets within 118 of rotation even, although rotation has the
+# same 42-day contact count as pure Nash. Two hypotheses for rotation's edge:
+#   H-a, balanced burden: each Follower is told H only every other day, so
+#       Followers earn about as much as self-deciders and stay longer;
+#   H-b, fixed cohorts: the same half of each community attends together, so
+#       chains stay inside a half instead of mixing the whole community.
+# The rules below start from pure Nash and add rotation's structure:
+#   cohort_ne: repair TODAY's rotation-even profile (instead of a fair coin)
+#       into a pure Nash equilibrium: cohort structure, no sacrifice;
+#   cohort_alt_p: random pure Nash, then each attender in TODAY's rotation
+#       home group is sent home with probability p: cohort + sacrifice, the
+#       burden alternating between the two groups (balanced);
+#   cohort_fixed_p: the same, but the home group is always the group at home
+#       on day 0: cohort + sacrifice, the burden always on the same people.
+# ---------------------------------------------------------------------------
+
+
+def rotation_home_mask(schedule, day, alternate):
+    """Boolean array (N,): who is in the rotation's home group for this rule today.
+
+    schedule: list of daily profile strings from fixed_rotation_actions.
+    alternate=True uses today's row (the home group alternates, as in
+    rotation); alternate=False always uses row 0 (one fixed home group).
+    """
+    # Fill `...`: pick the row (schedule[day] if alternate, else schedule[0]),
+    # turn it into an array of letters with np.array(list(...)), and compare
+    # with "H".
+    return np.array(list(schedule[day] if alternate else schedule[0])) == "H"
+
+
+def switch_attenders_in_group(profile, switch_prob, uniforms, eligible):
+    """Like switch_attenders_home, but only people with eligible[i] can be switched.
+
+    Person i is sent home when told A, eligible[i], and uniforms[i] <
+    switch_prob. With every entry of eligible True this is exactly
+    switch_attenders_home with the same uniforms.
+    """
+    # Fill `...`: reuse switch_attenders_home by giving every NON-eligible
+    # person a uniform of 1.0, which is never below any switch_prob <= 1, so
+    # they are never switched (np.where(eligible, uniforms, 1.0)).
+    masked_uniforms = np.where(eligible, uniforms, 1.0)
+    return switch_attenders_home(profile, switch_prob, masked_uniforms)
+
+
+# ---------------------------------------------------------------------------
 # Round 9, step 3: a recommender that plans for the people who ignore it (V3).
 # Under V3 a self-decider (S) ignores the signal and plays the no-recommendation
 # rule on yesterday's actual actions at today's prevalence. That rule is
@@ -1156,7 +1289,9 @@ def nearest_cell(grid, k):
 def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma, L_day, c, v,
                       recommendation_rng, sis_rng, *, infection_draws_by_day=None, recovery_draws_by_day=None,
                       belief="lottery", mechanism="lottery", strategies=None, imitation_rng=None,
-                      label_expiry=None, case_price_scale=1.0):
+                      label_expiry=None, case_price_scale=1.0, switch_prob=0.0, switch_rng=None,
+                      switch_days=None, switch_target="random", cohort_groups=None, cohort_alternate=True,
+                      rotation_days=None, switch_policy=None):
     """Play a scenario-lottery table on the simulator for `days` days, any network size.
 
     table: dict {trained count k: (weights, components)}. Like the daily CE,
@@ -1220,6 +1355,38 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
           case for the onward cases it starts before the horizon ends, which
           the one-day objective ignores. Payoffs, the private repair and
           everyone's decisions keep the true L_day.
+      "switched_repaired" (Round 10, step 2; V3 only): exactly
+          "random_repaired" (same coins and repair order from
+          recommendation_rng), then switch_attenders_home with switch_prob
+          and N uniforms drawn from switch_rng every day. switch_prob = 0
+          therefore reproduces "random_repaired" run for run. The sent profile
+          is usually not an equilibrium, so it needs V3 (the zero fallback
+          gain is never read there).
+          switch_days (Round 10, step 3a): None switches on every day; T
+          switches only on days 0..T-1 (switch_prob 0 afterwards). The
+          uniforms are still drawn every day, so days >= T leave the stream
+          where it would be and the rule is pure Nash from day T on.
+          switch_target (Round 10, step 3a): "random" (switch_attenders_home,
+          step 2) or "contacts" (switch_attenders_by_contacts: the same number
+          of people, chosen by most attending neighbors).
+          switch_policy (Round 10, step 3b): None, or a callable
+          (day, k, follow_yesterday) -> share in [0, 1] that replaces
+          switch_prob and switch_days on every day (see switch_policy_rl.py).
+      "cohort_repaired" (Round 10, mechanism check; V3 only): each day start
+          from TODAY's rotation profile of cohort_groups (fixed_rotation_actions)
+          and repair it into a pure Nash equilibrium (repair order from
+          recommendation_rng). Cohort structure without any sacrifice.
+      "cohort_switched" (Round 10, mechanism check; V3 only): the
+          "random_repaired" draw, then switch_attenders_in_group with
+          switch_prob, N uniforms from switch_rng every day, and eligible =
+          rotation_home_mask(schedule of cohort_groups, day, cohort_alternate).
+      "rotation_then_ne" (Round 10, mechanism check; V3 only): on days
+          0..rotation_days-1 send TODAY's rotation profile of cohort_groups
+          as it is (no repair, exactly what fixed rotation announces); from
+          day rotation_days on send the random pure Nash draw of
+          "random_repaired" (coins and repair order from recommendation_rng,
+          used only on those days). rotation_days=None sends rotation on
+          every day, which must reproduce the rotation row run for run.
 
     strategies (Round 8, behavior V3): None is V1 (everyone responds with the
     belief above). Otherwise a 0/1 array from initial_willingness(..., "v3"):
@@ -1251,6 +1418,14 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
         previous_actions = "A" * n_people
     # Both mechanisms that label people from past behavior share one code path.
     labeling = mechanism in ("follower_repaired", "social_repaired")
+    if mechanism in ("switched_repaired", "cohort_switched") and (strategies is None or switch_rng is None):
+        raise ValueError(f"mechanism {mechanism!r} sends non-equilibrium profiles, so it needs V3 "
+                         "strategies, and it needs switch_rng.")
+    if mechanism in ("cohort_repaired", "cohort_switched", "rotation_then_ne"):
+        if strategies is None or cohort_groups is None:
+            raise ValueError(f"mechanism {mechanism!r} is a V3 mechanism check and needs cohort_groups.")
+        from multiday_game import fixed_rotation_actions
+        cohort_schedule = fixed_rotation_actions(cohort_groups, days)
     if labeling:
         if strategies is None:
             raise ValueError(f"mechanism {mechanism!r} plans for self-deciders, so it needs V3 strategies.")
@@ -1274,11 +1449,13 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             if mechanism == "lottery":
                 gains_cache[k], _ = mixture_deviation_gains(graph, groups, weights, components,
                                                             pi, beta, L_day, gamma, c, v)
-            elif mechanism in ("repaired", "random_repaired", "follower_repaired", "social_repaired"):
+            elif mechanism in ("repaired", "random_repaired", "follower_repaired", "social_repaired",
+                               "switched_repaired", "cohort_repaired", "cohort_switched", "rotation_then_ne"):
                 gains_cache[k] = np.zeros((n_people, 2))   # see the docstring
             else:
                 raise ValueError(f"Unknown mechanism {mechanism!r}; expected 'lottery', 'repaired', "
-                                 "'random_repaired', 'follower_repaired' or 'social_repaired'.")
+                                 "'random_repaired', 'follower_repaired', 'social_repaired' or "
+                                 "'switched_repaired'.")
 
         if labeling:
             # Round 9, step 3. What each person would do today as a
@@ -1337,7 +1514,29 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
                     raise RuntimeError(f"social repair did not converge on day {day} (k = {k}).")
             label_history.append(labels.copy())
             fixed_history.append(fixed.copy())
-        elif mechanism == "random_repaired":
+        elif mechanism == "rotation_then_ne":
+            # Mechanism check: is rotation's 42-day lead built in its first
+            # days? Rotation while day < rotation_days, then pure Nash.
+            # Fill `...`: True when rotation is sent today: rotation_days is
+            # None (rotation on every day) OR day is below rotation_days.
+            use_rotation = (rotation_days is None) or (day < rotation_days)
+            if use_rotation:
+                # Fill `...`: today's rotation profile string, the row `day`
+                # of cohort_schedule (sent as it is, no repair).
+                recommendations = cohort_schedule[day]
+            else:
+                recommendations, converged = draw_random_pure_nash(graph, pi, beta, L_day, gamma, c, v,
+                                                                   recommendation_rng)
+                if not converged:
+                    raise RuntimeError(f"draw_random_pure_nash did not converge on day {day} (k = {k}).")
+        elif mechanism == "cohort_repaired":
+            # Mechanism check: today's rotation profile as the start, repaired
+            # into a pure Nash equilibrium (same repair, its own order draws).
+            recommendations, converged = best_response_repair(graph, cohort_schedule[day], pi, beta, L_day,
+                                                              gamma, c, v, recommendation_rng)
+            if not converged:
+                raise RuntimeError(f"cohort repair did not converge on day {day} (k = {k}).")
+        elif mechanism in ("random_repaired", "switched_repaired", "cohort_switched"):
             # Round 9 benchmark: no table, no learning. Every profile it can
             # send at today's pi is a pure equilibrium, so the zero fallback
             # gain above holds for it too.
@@ -1347,6 +1546,38 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             recommendations, converged = draw_random_pure_nash(graph, pi, beta, L_day, gamma, c, v, recommendation_rng)
             if not converged:
                 raise RuntimeError(f"draw_random_pure_nash did not converge on day {day} (k = {k}).")
+            if mechanism == "switched_repaired":
+                # Round 10, step 2: N uniforms from the rule's own stream every
+                # day, whoever is told A (see switch_attenders_home), so the
+                # equilibrium draw above is untouched and p = 0 is random_ne.
+                uniforms = switch_rng.random(n_people)
+                # Round 10, step 3a: switch only on the first switch_days days.
+                prob_today = switch_prob if (switch_days is None or day < switch_days) else 0.0
+                if switch_policy is not None:
+                    # Round 10, step 3b: a learned rule picks today's share from
+                    # what it observes: the day, today's infected count, and
+                    # yesterday's follow rate (share of people whose action
+                    # equaled their signal; 1.0 on day 0, before any evidence).
+                    if action_history:
+                        follow_yesterday = float(np.mean(np.array(list(action_history[-1]))
+                                                         == np.array(list(recommendation_history[-1]))))
+                    else:
+                        follow_yesterday = 1.0
+                    prob_today = switch_policy(day, k, follow_yesterday)
+                if switch_target == "random":
+                    recommendations = switch_attenders_home(recommendations, prob_today, uniforms)
+                elif switch_target == "contacts":
+                    recommendations = switch_attenders_by_contacts(graph, recommendations, prob_today, uniforms)
+                else:
+                    raise ValueError(f"switch_target must be 'random' or 'contacts', got {switch_target!r}")
+            elif mechanism == "cohort_switched":
+                # Mechanism check: only attenders in the rotation home group
+                # (today's, or the fixed day-0 one) can be sent home. Same
+                # uniforms stream as the p-rule, so at equal p the two rules
+                # differ only in who is eligible.
+                uniforms = switch_rng.random(n_people)
+                eligible = rotation_home_mask(cohort_schedule, day, cohort_alternate)
+                recommendations = switch_attenders_in_group(recommendations, switch_prob, uniforms, eligible)
         else:
             # Draw the hidden scenario, the levels, and who is told A.
             z = recommendation_rng.choice(len(weights), p=weights)
@@ -1422,7 +1653,8 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
 def compare_world_once(graph, communities, initial_infected, rotation_groups, rl_table, days, seed,
                        beta, gamma, L_day, c, v, *, rotation_belief="last_same_phase", rl_belief="lottery",
                        rl_mechanism="lottery", behavior="v1", include_random_ne=False, include_follower_ne=False,
-                       include_social_ne=False, include_social_price=False):
+                       include_social_ne=False, include_social_price=False, include_switch_grid=False,
+                       include_switch_schedule=False, include_cohort=False, include_rotation_hybrid=False):
     """Run RL, rotation (one per group split) and no recommendation on the same seed: {policy: summary}.
 
     Paired like compare_policies_once in game/multiday_game.py: the same
@@ -1468,16 +1700,40 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     scaled by each kappa in SOCIAL_CASE_PRICE_SCALES, as the rows
     "social_ne_k1.25", "social_ne_k1.5", "social_ne_k2" (same ninth stream; kappa = 1 is
     "social_ne_nolabels" itself).
+    include_switch_grid (Round 10, step 2; V3 only): also play the p-rule
+    (mechanism "switched_repaired") once per p in SWITCH_PROBS, as the rows
+    "switch_p0.0", ..., "switch_p1.0" (column switch_prob). Each row gets a
+    FRESH generator from the eighth stream (so its equilibrium draws are those
+    of random_ne until the trajectories differ) and a FRESH generator from a
+    TENTH stream for the switch uniforms (common random numbers across p).
+    "switch_p0.0" equals "random_ne" exactly. With the flag off nothing changes.
+    include_switch_schedule (Round 10, step 3a; V3 only): the p-rule switched
+    on only during the first T days, for every target in SWITCH_TARGETS,
+    p in SWITCH_PROBS[1:] and T in SWITCH_DAYS (None = all days), as rows
+    "sched_{target}_p{p}_T{T or 'all'}" (columns switch_prob, switch_days,
+    switch_target). Same eighth and tenth streams, fresh per row, as
+    include_switch_grid, so "sched_random_p{p}_Tall" equals "switch_p{p}".
+    include_cohort (Round 10, mechanism check; V3 only): rows "cohort_ne"
+    (mechanism "cohort_repaired", repair order from a fresh eighth stream)
+    and "cohort_alt_p{p}" / "cohort_fixed_p{p}" for p in SWITCH_PROBS[1:]
+    (mechanism "cohort_switched", same eighth and tenth streams as the
+    p-rule), all built on the "even" split of rotation_groups.
+    include_rotation_hybrid (Round 10, mechanism check; V3 only): rows
+    "rot_then_ne_T{T}" for T in ROTATION_DAYS (mechanism "rotation_then_ne"
+    on the "even" split; pure Nash draws from a fresh eighth stream).
+    "rot_then_ne_Tall" must equal "rotation_even" run for run.
     """
     from multiday_game import (fixed_rotation_actions, initial_willingness, run_fixed_rotation_trajectory,
                                run_no_recommendation_trajectory, summarize_trajectory)
 
     params = dict(beta=beta, gamma=gamma, L_day=L_day, c=c, v=v)
     n_people = graph.number_of_nodes()
-    # spawn(9) returns the same first children as spawn(7) and spawn(8) (child i
-    # has spawn key (i,)), so the Report 7/8 and random_ne rows are reproduced exactly.
+    # spawn(10) returns the same first children as spawn(7), spawn(8) and
+    # spawn(9) (child i has spawn key (i,)), so the Report 7/8/9 rows are
+    # reproduced exactly. The tenth child is the p-rule's switch stream (Round 10).
     (sis_seed, decision_seed, _imitation_seed, recommendation_seed, revision_seed,
-     willingness_seed, _shuffle_seed, random_ne_seed, follower_ne_seed) = np.random.SeedSequence(seed).spawn(9)
+     willingness_seed, _shuffle_seed, random_ne_seed, follower_ne_seed,
+     switch_seed) = np.random.SeedSequence(seed).spawn(10)
     rng = np.random.default_rng
 
     if behavior not in ("v1", "v3"):
@@ -1539,6 +1795,68 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
                 *random_args, **shared_draws, belief=rl_belief, mechanism="random_repaired")
             results["random_ne"] = summarize_trajectory(graph, states, payoffs, actions, recommendations)
 
+    if include_switch_grid:
+        if not v3:
+            raise ValueError("include_switch_grid needs behavior 'v3' (the p-rule sends non-equilibrium profiles).")
+        for p in SWITCH_PROBS:
+            switch_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                           rng(random_ne_seed), rng(sis_seed))
+            states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+                *switch_args, **shared_draws, belief=rl_belief, mechanism="switched_repaired",
+                strategies=willingness, imitation_rng=rng(_imitation_seed),
+                switch_prob=p, switch_rng=rng(switch_seed))
+            summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+            summary["switch_prob"] = p
+            results[f"switch_p{p:.1f}"] = summary
+
+    if include_switch_schedule:
+        if not v3:
+            raise ValueError("include_switch_schedule needs behavior 'v3' (the p-rule sends non-equilibrium profiles).")
+        for target in SWITCH_TARGETS:
+            for p in SWITCH_PROBS[1:]:          # p = 0 is random_ne for every T and target
+                for T in SWITCH_DAYS:
+                    sched_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                                  rng(random_ne_seed), rng(sis_seed))
+                    states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+                        *sched_args, **shared_draws, belief=rl_belief, mechanism="switched_repaired",
+                        strategies=willingness, imitation_rng=rng(_imitation_seed),
+                        switch_prob=p, switch_rng=rng(switch_seed), switch_days=T, switch_target=target)
+                    summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+                    summary.update(switch_prob=p, switch_days=days if T is None else T, switch_target=target)
+                    results[f"sched_{target}_p{p:.1f}_T{'all' if T is None else T}"] = summary
+
+    if include_cohort:
+        if not v3:
+            raise ValueError("include_cohort needs behavior 'v3'.")
+        cohort_rows = [("cohort_ne", "cohort_repaired", 0.0, True)]
+        cohort_rows += [(f"cohort_{'alt' if alt else 'fixed'}_p{p:.1f}", "cohort_switched", p, alt)
+                        for alt in (True, False) for p in SWITCH_PROBS[1:]]
+        for name, mechanism, p, alt in cohort_rows:
+            cohort_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                           rng(random_ne_seed), rng(sis_seed))
+            states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+                *cohort_args, **shared_draws, belief=rl_belief, mechanism=mechanism,
+                strategies=willingness, imitation_rng=rng(_imitation_seed),
+                switch_prob=p, switch_rng=rng(switch_seed),
+                cohort_groups=rotation_groups["even"], cohort_alternate=alt)
+            summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+            summary.update(switch_prob=p, cohort_alternate=alt)
+            results[name] = summary
+
+    if include_rotation_hybrid:
+        if not v3:
+            raise ValueError("include_rotation_hybrid needs behavior 'v3'.")
+        for T in ROTATION_DAYS:
+            hybrid_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                           rng(random_ne_seed), rng(sis_seed))
+            states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+                *hybrid_args, **shared_draws, belief=rl_belief, mechanism="rotation_then_ne",
+                strategies=willingness, imitation_rng=rng(_imitation_seed),
+                cohort_groups=rotation_groups["even"], rotation_days=T)
+            summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+            summary["rotation_days"] = days if T is None else T
+            results[f"rot_then_ne_T{'all' if T is None else T}"] = summary
+
     # (row name, mechanism, S-label expiry) for every labeling recommender asked for.
     # (row name, mechanism, S-label expiry, case-price scale of the social objective).
     labeling_rows = []
@@ -1597,6 +1915,27 @@ FOLLOWER_LABEL_EXPIRIES = (None, 1, 2, 3)
 # For scale, R ~ 0.83 * beta * 6.4 / gamma ~ 1.06 there (6.4 attending
 # neighbors, 83% of days attended), so kappa = 2 is about one onward generation.
 SOCIAL_CASE_PRICE_SCALES = (1.25, 1.5, 2)
+
+# Switch probabilities played by include_switch_grid (Round 10, step 2): Wayne
+# asked for a grid of p from 0 to 1; steps of 0.1 give 11 rows, with p = 0 the
+# pure Nash benchmark (a pairing check) and p = 1 every A sent home.
+SWITCH_PROBS = tuple(round(0.1 * i, 1) for i in range(11))
+
+# Step 3a (Round 10): who is switched, and on how many first days. Origin of
+# the T grid: in step 1 rotation even is behind random pure Nash until about
+# day 9 (0.75 v_dom) and day 14 (0.5 v_dom), its Followers are mostly gone by
+# day 7-14, and its lead is built on days 8-21. So T = 3, 7, 10, 14 cover
+# "cut only while prevalence is highest" to "cut while Followers last";
+# None (all 42 days) is the step 2 rule.
+SWITCH_TARGETS = ("random", "contacts")
+SWITCH_DAYS = (3, 7, 10, 14, None)
+
+# Mechanism check (Round 10): days of rotation before switching to pure Nash.
+# Step 1: rotation is behind pure Nash until about day 9-14 and its lead is
+# built on days 8-21, while its Followers last until about day 10-20. So T
+# runs from "only the first cut" (3) to "until Followers are gone" (21);
+# None (all 42 days) is rotation itself, a pairing check.
+ROTATION_DAYS = (3, 5, 7, 10, 14, 21, None)
 
 
 # Trained infected counts for the 200-person network: dense where 14-day runs

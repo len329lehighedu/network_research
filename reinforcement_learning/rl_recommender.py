@@ -620,6 +620,120 @@ def switch_attenders_in_group(profile, switch_prob, uniforms, eligible):
 
 
 # ---------------------------------------------------------------------------
+# Round 11, step 2: rotation OR pure Nash, chosen per community per day (V3).
+# Round 10 found that over 42 days the best plan is "rotate early, then pure
+# Nash": rotation spends Followers to cut transmission, pure Nash keeps them.
+# With outside introductions (step 1) an outbreak can come back, so WHEN and
+# WHERE to rotate becomes a real choice. The mechanism "community_rotation" of
+# run_rl_trajectory takes a rule that, each morning, looks at every
+# community's infected count and yesterday's follow rate and returns which
+# communities rotate today. Those communities get today's rotation-even letters
+# exactly as fixed rotation announces them; the others get a pure Nash profile
+# GIVEN those letters (best_response_repair with only them movable). So
+#     no community rotates  -> the random pure Nash benchmark (random_ne),
+#     every community rotates -> rotation even,
+# run for run, and every rule lies between the two. Wayne's simple rules are
+# CommunityRotationRule objects; the RL of step 3 is another callable with the
+# same signature, so rules and RL are played by the same code.
+# ---------------------------------------------------------------------------
+
+
+class CommunityRotationRule:
+    """Callable (day, community_counts, community_follow) -> boolean (n_communities,): who rotates today.
+
+    kind:
+      "always"      every community rotates every day (rotation even);
+      "never"       no community ever rotates (pure Nash);
+      "first_days"  every community rotates on days 0..param-1, none later
+                    (Round 10's rot_then_ne_T with T = param);
+      "min_cases"   a community rotates today when it has at least param
+                    infected people at the start of the day (param = m).
+    Round 11, step 2b (a richer family, to measure how much room is left
+    above min_cases before training RL):
+      "follow_cases"  min_cases with a threshold that depends on trust:
+                    m = 2 when the community's follow rate yesterday is below
+                    param (= f*), m = 1 otherwise. A low follow rate after a
+                    rotation day means few Followers are left, so the rule
+                    keeps rotating only for a bigger outbreak.
+      "hysteresis"  param = (m_on, m_off), m_on >= m_off: a community that
+                    is not rotating starts when it has >= m_on cases; one that
+                    is rotating keeps rotating while it has >= m_off cases.
+                    (1, 1) is min_cases 1. The only rule here with memory.
+      "exposure"    rotate when the community has >= 1 case OR at least param
+                    edges from its members to infected people in OTHER
+                    communities (a pre-emptive trigger). It uses network
+                    information the other rules and the planned RL do not see,
+                    so it measures the value of that information, not the
+                    room for the RL.
+    The rules use no random numbers. Every call is recorded in `decisions`
+    (one boolean row per day), for the rotating share and the plots.
+    community_follow (yesterday's share of each community whose action equaled
+    their signal) is used only by follow_cases (and later by the RL).
+    """
+
+    KINDS = ("always", "never", "first_days", "min_cases", "follow_cases", "hysteresis", "exposure")
+
+    def __init__(self, kind, param=None):
+        if kind not in self.KINDS:
+            raise ValueError(f"kind must be one of {self.KINDS}, got {kind!r}")
+        if kind not in ("always", "never") and param is None:
+            raise ValueError(f"kind {kind!r} needs param")
+        self.kind, self.param = kind, param
+        # run_rl_trajectory passes exposure=... only to rules that ask for it.
+        self.needs_exposure = kind == "exposure"
+        self.rotating = None          # hysteresis memory: who rotated yesterday
+        self.decisions = []
+
+    def __call__(self, day, community_counts, community_follow, exposure=None):
+        counts = np.asarray(community_counts)
+        follow = np.asarray(community_follow)
+        if self.kind == "always":
+            rotate = np.ones(len(counts), dtype=bool)
+        elif self.kind == "never":
+            rotate = np.zeros(len(counts), dtype=bool)
+        elif self.kind == "first_days":
+            rotate = np.full(len(counts), day < self.param)
+        elif self.kind == "min_cases":
+            rotate = counts >= self.param
+        elif self.kind == "follow_cases":
+            # follow and counts have shape (n_communities,). The threshold is
+            # per community: 2 where follow < f* (= self.param), 1 elsewhere.
+            # Fill `...`: the integer array (n_communities,) of thresholds
+            # (np.where on the condition follow < self.param).
+            threshold = np.where(follow < self.param, 2, 1)
+            rotate = counts >= threshold
+        elif self.kind == "hysteresis":
+            m_on, m_off = self.param
+            if self.rotating is None:                  # day 0: nobody rotated yesterday
+                self.rotating = np.zeros(len(counts), dtype=bool)
+            # Fill `...`: one np.where over communities: where the community
+            # rotated yesterday (self.rotating) it keeps rotating if counts >=
+            # m_off; elsewhere it starts only if counts >= m_on.
+            rotate = np.where(self.rotating, counts >= m_off, counts >= m_on)
+            self.rotating = rotate.copy()
+        else:
+            rotate = (counts >= 1) | (np.asarray(exposure) >= self.param)
+        rotate = np.asarray(rotate, dtype=bool)
+        self.decisions.append(rotate.copy())
+        return rotate
+
+
+def cross_community_edges(graph, communities):
+    """Arrays (source_community, target_person) for every edge between two communities, both directions.
+
+    exposure_j = number of these edges with source_community j whose target is
+    infected today: edges from j's members to infected people outside j
+    (np.bincount of source_community over the infected targets).
+    """
+    source, target = [], []
+    for a, b in graph.edges:
+        if communities[a] != communities[b]:
+            source += [communities[a], communities[b]]
+            target += [b, a]
+    return np.array(source, dtype=int), np.array(target, dtype=int)
+
+
+# ---------------------------------------------------------------------------
 # Round 9, step 3: a recommender that plans for the people who ignore it (V3).
 # Under V3 a self-decider (S) ignores the signal and plays the no-recommendation
 # rule on yesterday's actual actions at today's prevalence. That rule is
@@ -1291,8 +1405,15 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
                       belief="lottery", mechanism="lottery", strategies=None, imitation_rng=None,
                       label_expiry=None, case_price_scale=1.0, switch_prob=0.0, switch_rng=None,
                       switch_days=None, switch_target="random", cohort_groups=None, cohort_alternate=True,
-                      rotation_days=None, switch_policy=None):
+                      rotation_days=None, switch_policy=None, introductions_by_day=None, type_flips_by_day=None,
+                      community_rule=None):
     """Play a scenario-lottery table on the simulator for `days` days, any network size.
+
+    Round 11: introductions_by_day and type_flips_by_day are None or boolean
+    arrays (days, N) from daily_event_mask (game/multiday_game.py), row d used
+    on day d. Introductions go into run_one_day (outside infections at the end
+    of the day). Type flips act only under V3 (strategies given), at the end
+    of the day after imitation; under V1 there are no types, so they are ignored.
 
     table: dict {trained count k: (weights, components)}. Like the daily CE,
     the recommender sees only today's infected count k and uses the lottery
@@ -1387,6 +1508,20 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
           "random_repaired" (coins and repair order from recommendation_rng,
           used only on those days). rotation_days=None sends rotation on
           every day, which must reproduce the rotation row run for run.
+      "community_rotation" (Round 11, step 2; V3 only): each morning
+          community_rule(day, counts, follow) says which communities rotate
+          today (counts = infected per community at the start of the day,
+          follow = yesterday's follow rate per community, 1.0 on day 0;
+          `groups` holds each person's community). Rotating communities get
+          TODAY's letters of the cohort_groups rotation, sent as they are.
+          If every community rotates, that is the whole profile and no random
+          number is used (as "rotation_then_ne" on its rotation days).
+          Otherwise everyone gets the fair coin of draw_random_pure_nash, the
+          rotating people's letters are overwritten by the rotation, and the
+          profile is repaired with only the non-rotating people movable. With
+          no community rotating this is draw_random_pure_nash itself, so the
+          rule "never" reproduces "random_repaired" and "first_days" T
+          reproduces "rotation_then_ne" T, run for run.
 
     strategies (Round 8, behavior V3): None is V1 (everyone responds with the
     belief above). Otherwise a 0/1 array from initial_willingness(..., "v3"):
@@ -1400,7 +1535,7 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     each day 0..days (the last row is after the final update), as the
     willingness history of run_fixed_rotation_trajectory.
     """
-    from multiday_game import actions_from_strategies, run_one_day, update_willingness
+    from multiday_game import actions_from_strategies, random_type_flips, run_one_day, update_willingness
 
     n_people = graph.number_of_nodes()
     grid = sorted(table)
@@ -1421,11 +1556,20 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     if mechanism in ("switched_repaired", "cohort_switched") and (strategies is None or switch_rng is None):
         raise ValueError(f"mechanism {mechanism!r} sends non-equilibrium profiles, so it needs V3 "
                          "strategies, and it needs switch_rng.")
-    if mechanism in ("cohort_repaired", "cohort_switched", "rotation_then_ne"):
+    if mechanism in ("cohort_repaired", "cohort_switched", "rotation_then_ne", "community_rotation"):
         if strategies is None or cohort_groups is None:
-            raise ValueError(f"mechanism {mechanism!r} is a V3 mechanism check and needs cohort_groups.")
+            raise ValueError(f"mechanism {mechanism!r} is a V3 mechanism and needs cohort_groups.")
         from multiday_game import fixed_rotation_actions
         cohort_schedule = fixed_rotation_actions(cohort_groups, days)
+    if mechanism == "community_rotation":
+        if community_rule is None:
+            raise ValueError("mechanism 'community_rotation' needs community_rule.")
+        communities = np.asarray(groups, dtype=int)
+        n_communities = int(communities.max()) + 1
+        community_sizes = np.bincount(communities, minlength=n_communities)
+        # Step 2b: only a rule that asks for it gets the cross-community exposure.
+        if getattr(community_rule, "needs_exposure", False):
+            cross_source, cross_target = cross_community_edges(graph, communities)
     if labeling:
         if strategies is None:
             raise ValueError(f"mechanism {mechanism!r} plans for self-deciders, so it needs V3 strategies.")
@@ -1441,6 +1585,7 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     for day in range(days):
         infection_draws = None if infection_draws_by_day is None else infection_draws_by_day[day]
         recovery_draws = None if recovery_draws_by_day is None else recovery_draws_by_day[day]
+        introductions = None if introductions_by_day is None else introductions_by_day[day]
 
         k = int(infected.sum())
         pi = k / n_people
@@ -1450,7 +1595,8 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
                 gains_cache[k], _ = mixture_deviation_gains(graph, groups, weights, components,
                                                             pi, beta, L_day, gamma, c, v)
             elif mechanism in ("repaired", "random_repaired", "follower_repaired", "social_repaired",
-                               "switched_repaired", "cohort_repaired", "cohort_switched", "rotation_then_ne"):
+                               "switched_repaired", "cohort_repaired", "cohort_switched", "rotation_then_ne",
+                               "community_rotation"):
                 gains_cache[k] = np.zeros((n_people, 2))   # see the docstring
             else:
                 raise ValueError(f"Unknown mechanism {mechanism!r}; expected 'lottery', 'repaired', "
@@ -1514,6 +1660,52 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
                     raise RuntimeError(f"social repair did not converge on day {day} (k = {k}).")
             label_history.append(labels.copy())
             fixed_history.append(fixed.copy())
+        elif mechanism == "community_rotation":
+            # Round 11, step 2. What the rule sees this morning, per community:
+            # the infected count at the start of the day, and yesterday's
+            # follow rate (share of members whose action equaled their signal;
+            # 1.0 on day 0, before any evidence, as in Round 10).
+            community_counts = np.bincount(communities, weights=infected.astype(float),
+                                           minlength=n_communities).astype(int)
+            if action_history:
+                followed = np.array(list(action_history[-1])) == np.array(list(recommendation_history[-1]))
+                community_follow = (np.bincount(communities, weights=followed.astype(float),
+                                                minlength=n_communities) / community_sizes)
+            else:
+                community_follow = np.ones(n_communities)
+            extra = {}
+            if getattr(community_rule, "needs_exposure", False):
+                # Edges from each community to people infected this morning in other communities.
+                extra["exposure"] = np.bincount(cross_source[infected[cross_target]], minlength=n_communities)
+            rotating_communities = np.asarray(community_rule(day, community_counts, community_follow, **extra),
+                                              dtype=bool)
+            if rotating_communities.all():
+                # Everyone rotates: today's rotation profile as it is, no random
+                # number used (so "always" is rotation even, and "first_days" T is
+                # rotation_then_ne T on its rotation days).
+                recommendations = cohort_schedule[day]
+            else:
+                # rotating_communities has shape (n_communities,), one entry per
+                # community; communities has shape (N,), each person's community.
+                # Fill `...`: the boolean array (N,) that is True for every person
+                # whose community rotates today (index the community-level array
+                # by each person's community).
+                rotating_people = rotating_communities[communities]
+                # Same fair coin as draw_random_pure_nash, so with no community
+                # rotating the stream is used exactly as in "random_repaired".
+                start = np.where(recommendation_rng.random(n_people) < 0.5, "A", "H")
+                rotation_letters = np.array(list(cohort_schedule[day]))
+                # Fill `...`: overwrite the rotating people's letters in `start`
+                # with today's rotation letters (boolean indexing on both sides).
+                start[rotating_people] = rotation_letters[rotating_people]
+                # Only people in non-rotating communities may switch; the rotating
+                # people keep their rotation letter and only enter their
+                # neighbors' counts, so the result is an equilibrium among the
+                # pure Nash communities GIVEN the rotation.
+                recommendations, converged = best_response_repair(graph, start, pi, beta, L_day, gamma, c, v,
+                                                                  recommendation_rng, movable=~rotating_people)
+                if not converged:
+                    raise RuntimeError(f"community repair did not converge on day {day} (k = {k}).")
         elif mechanism == "rotation_then_ne":
             # Mechanism check: is rotation's 42-day lead built in its first
             # days? Rotation while day < rotation_days, then pure Nash.
@@ -1614,7 +1806,8 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             raise ValueError(f"Unknown belief {belief!r}; expected 'lottery' or 'b1'.")
 
         infected, payoffs = run_one_day(graph, infected, actions, beta, gamma, L_day, c, v, sis_rng,
-                                        infection_draws=infection_draws, recovery_draws=recovery_draws)
+                                        infection_draws=infection_draws, recovery_draws=recovery_draws,
+                                        introductions=introductions)
         infection_history.append(infected.copy())
         payoff_history.append(payoffs)
         recommendation_history.append(recommendations)
@@ -1639,6 +1832,11 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             # call to update_willingness (graph, today's strategies, today's
             # payoffs, imitation_rng); it returns the new array.
             strategies = update_willingness(graph, strategies, payoffs, imitation_rng)
+            # Round 11: random type switches after imitation, as in
+            # run_fixed_rotation_trajectory, so every V3 policy flips the same
+            # people on the same days.
+            if type_flips_by_day is not None:
+                strategies = random_type_flips(strategies, type_flips_by_day[day])
             strategy_history.append(strategies.copy())
 
     if labeling:
@@ -1654,8 +1852,39 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
                        beta, gamma, L_day, c, v, *, rotation_belief="last_same_phase", rl_belief="lottery",
                        rl_mechanism="lottery", behavior="v1", include_random_ne=False, include_follower_ne=False,
                        include_social_ne=False, include_social_price=False, include_switch_grid=False,
-                       include_switch_schedule=False, include_cohort=False, include_rotation_hybrid=False):
+                       include_switch_schedule=False, include_cohort=False, include_rotation_hybrid=False,
+                       intro_rate=0.0, flip_prob=0.0, include_community_rules=False, include_extra_rules=False):
     """Run RL, rotation (one per group split) and no recommendation on the same seed: {policy: summary}.
+
+    rl_table=None (Round 11) skips the "rl" row (the Round 9 learned lottery),
+    e.g. on the training worlds, which have no trained table; every other row
+    is unchanged, since the RL draws from its own stream.
+    include_community_rules (Round 11, step 2; V3 only): also play Wayne's
+    simple rules through mechanism "community_rotation" on the "even" split:
+    "rule_always", "rule_never", "rule_first_T{T}" for T in RULE_FIRST_DAYS and
+    "rule_cases_m{m}" for m in RULE_MIN_CASES. Each row gets a FRESH generator
+    from the eighth stream (as random_ne and the hybrid rows), so
+    rule_never == random_ne, rule_always == rotation_even and rule_first_T{T}
+    == rot_then_ne_T{T}, run for run. Extra columns: rule_kind, rule_param,
+    rotating_share (share of community-days rotating) and rotating_path (number
+    of rotating communities on each day, joined with ";").
+    include_extra_rules (Round 11, step 2b; V3 only): the richer family of
+    CommunityRotationRule ("rule_follow_f{f}", "rule_hyst_on{a}_off{b}",
+    "rule_expo_e{e}"; grids RULE_FOLLOW_THRESHOLDS, RULE_HYSTERESIS,
+    RULE_EXPOSURE), plus rule_never, rule_cases_m1 and rule_cases_m2 when
+    include_community_rules is off, so a step 2b file pairs with itself and
+    with the step 2 file of the same seed. Same fresh eighth stream per row.
+
+    Round 11, step 1 (outside events, see daily_event_mask in game/multiday_game.py):
+    intro_rate = expected number of people infected from OUTSIDE the network
+    per day, over the whole network (lambda); each person is hit with
+    probability intro_rate / N per day, whatever they do. flip_prob = epsilon,
+    each person's daily chance of switching type under V3 (must be 0 under V1,
+    which has no types). Both masks come from two NEW streams, the eleventh and
+    twelfth children of the seed, and are drawn once per run and shared by
+    every policy, like the SIS draws. The draws are made even at rate 0, and
+    the first ten streams are untouched, so intro_rate = flip_prob = 0
+    reproduces every earlier row exactly.
 
     Paired like compare_policies_once in game/multiday_game.py: the same
     spawn(7) streams in the same order, the same SIS draws for every policy,
@@ -1723,26 +1952,37 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     on the "even" split; pure Nash draws from a fresh eighth stream).
     "rot_then_ne_Tall" must equal "rotation_even" run for run.
     """
-    from multiday_game import (fixed_rotation_actions, initial_willingness, run_fixed_rotation_trajectory,
-                               run_no_recommendation_trajectory, summarize_trajectory)
+    from multiday_game import (daily_event_mask, fixed_rotation_actions, initial_willingness,
+                               run_fixed_rotation_trajectory, run_no_recommendation_trajectory, summarize_trajectory)
 
     params = dict(beta=beta, gamma=gamma, L_day=L_day, c=c, v=v)
     n_people = graph.number_of_nodes()
-    # spawn(10) returns the same first children as spawn(7), spawn(8) and
-    # spawn(9) (child i has spawn key (i,)), so the Report 7/8/9 rows are
-    # reproduced exactly. The tenth child is the p-rule's switch stream (Round 10).
+    # spawn(12) returns the same first children as spawn(7), ..., spawn(10)
+    # (child i has spawn key (i,)), so the Report 7-10 rows are reproduced
+    # exactly. The tenth child is the p-rule's switch stream (Round 10); the
+    # eleventh and twelfth are the outside introductions and the type flips
+    # (Round 11).
     (sis_seed, decision_seed, _imitation_seed, recommendation_seed, revision_seed,
      willingness_seed, _shuffle_seed, random_ne_seed, follower_ne_seed,
-     switch_seed) = np.random.SeedSequence(seed).spawn(10)
+     switch_seed, intro_seed, flip_seed) = np.random.SeedSequence(seed).spawn(12)
     rng = np.random.default_rng
 
     if behavior not in ("v1", "v3"):
         raise ValueError(f"behavior must be 'v1' or 'v3', got {behavior!r}")
+    if flip_prob > 0 and behavior != "v3":
+        raise ValueError("flip_prob > 0 needs behavior 'v3' (type flips switch Followers and Self-deciders).")
+    if intro_rate < 0 or intro_rate > n_people:
+        raise ValueError(f"intro_rate must be in [0, N], got {intro_rate}")
     willingness = initial_willingness(n_people, behavior, rng(willingness_seed))
     v3 = behavior == "v3"
     sis_draw_rng = rng(sis_seed)
     shared_draws = dict(infection_draws_by_day=sis_draw_rng.random((days, n_people)),
                         recovery_draws_by_day=sis_draw_rng.random((days, n_people)))
+    # Round 11: one mask per event type, shared by every policy below (they all
+    # take **shared_draws). Per-person daily chance of an outside infection =
+    # expected outside cases per day / N.
+    shared_draws["introductions_by_day"] = daily_event_mask(n_people, days, intro_rate / n_people, rng(intro_seed))
+    shared_draws["type_flips_by_day"] = daily_event_mask(n_people, days, flip_prob, rng(flip_seed))
 
     results = {}
     states, payoffs, actions = run_no_recommendation_trajectory(
@@ -1761,12 +2001,21 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
             belief=rotation_belief, use_strategies=v3, **shared_draws)
         results[f"rotation_{name}"] = summarize_trajectory(graph, states, payoffs, actions, schedule, willingness_history)
 
+    # Round 11: without a trained table the RL row is skipped, and the other
+    # mechanisms (which never read the table, but look a cell up every day)
+    # get a one-cell dummy.
+    play_rl = rl_table is not None
+    if not play_rl:
+        rl_table = NO_TABLE
+
     # Fill `...`: the RL trajectory, run_rl_trajectory with a FRESH generator
     # built from recommendation_seed (rng(recommendation_seed)) and the same
     # sis stream and shared draws as the other policies.
     rl_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
                rng(recommendation_seed), rng(sis_seed))
-    if v3:
+    if not play_rl:
+        pass
+    elif v3:
         states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
             *rl_args, **shared_draws, belief=rl_belief, mechanism=rl_mechanism,
             strategies=willingness, imitation_rng=rng(_imitation_seed))
@@ -1857,6 +2106,38 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
             summary["rotation_days"] = days if T is None else T
             results[f"rot_then_ne_T{'all' if T is None else T}"] = summary
 
+    if (include_community_rules or include_extra_rules) and not v3:
+        raise ValueError("include_community_rules / include_extra_rules need behavior 'v3' "
+                         "(rotation days ask for sacrifices).")
+    rules = []
+    if include_community_rules:
+        rules += [("rule_always", CommunityRotationRule("always")), ("rule_never", CommunityRotationRule("never"))]
+        rules += [(f"rule_first_T{T}", CommunityRotationRule("first_days", T)) for T in RULE_FIRST_DAYS]
+        rules += [(f"rule_cases_m{m}", CommunityRotationRule("min_cases", m)) for m in RULE_MIN_CASES]
+    if include_extra_rules:
+        # Step 2b. The three baselines again (identical to the step 2 rows of
+        # the same seed, a pairing check across files), then the new families.
+        if not include_community_rules:
+            rules += [("rule_never", CommunityRotationRule("never")),
+                      ("rule_cases_m1", CommunityRotationRule("min_cases", 1)),
+                      ("rule_cases_m2", CommunityRotationRule("min_cases", 2))]
+        rules += [(f"rule_follow_f{f:.2f}", CommunityRotationRule("follow_cases", f)) for f in RULE_FOLLOW_THRESHOLDS]
+        rules += [(f"rule_hyst_on{a}_off{b}", CommunityRotationRule("hysteresis", (a, b))) for a, b in RULE_HYSTERESIS]
+        rules += [(f"rule_expo_e{e}", CommunityRotationRule("exposure", e)) for e in RULE_EXPOSURE]
+    for name, rule in rules:
+        rule_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
+                     rng(random_ne_seed), rng(sis_seed))
+        states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
+            *rule_args, **shared_draws, belief=rl_belief, mechanism="community_rotation",
+            strategies=willingness, imitation_rng=rng(_imitation_seed),
+            cohort_groups=rotation_groups["even"], community_rule=rule)
+        summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
+        decisions = np.array(rule.decisions)          # (days, n_communities)
+        summary.update(rule_kind=rule.kind, rule_param=rule.param,
+                       rotating_share=float(decisions.mean()),
+                       rotating_path=";".join(str(int(x)) for x in decisions.sum(axis=1)))
+        results[name] = summary
+
     # (row name, mechanism, S-label expiry) for every labeling recommender asked for.
     # (row name, mechanism, S-label expiry, case-price scale of the social objective).
     labeling_rows = []
@@ -1936,6 +2217,36 @@ SWITCH_DAYS = (3, 7, 10, 14, None)
 # runs from "only the first cut" (3) to "until Followers are gone" (21);
 # None (all 42 days) is rotation itself, a pairing check.
 ROTATION_DAYS = (3, 5, 7, 10, 14, 21, None)
+
+# Round 11, step 2: the grids of Wayne's two tuned rules (T and m are chosen
+# on validation runs, never on the evaluation runs).
+# T, "rotate every community on the first T days": Round 10's hybrid grid
+# (3..21, where the 42-day lead was built) plus 30, 42, 60, 90 to reach into a
+# 120-day horizon in which later waves can come; "always" and "never" are the
+# ends (T = days and T = 0).
+# m, "rotate a community while it has at least m cases": a community has 25
+# people and starts with about 10 / 8 = 1.25 cases, so m = 1 means "any case"
+# and m = 8 is about a third of the community; pure Nash itself self-limits
+# around 5-7 cases in the whole network (attending is dominant below that).
+RULE_FIRST_DAYS = (3, 5, 7, 10, 14, 21, 30, 42, 60, 90)
+RULE_MIN_CASES = (1, 2, 3, 5, 8)
+
+# Round 11, step 2b grids, fixed before any step 2b run.
+# f*: yesterday's follow rate of a community with >= 1 case, after a rotation
+# day, has 10th / 25th / 50th / 75th / 90th percentiles 0.48 / 0.52 / 0.56 /
+# 0.64 / 0.76 (24 validation runs of rule_cases_m1, worlds 0-2, lambda 0.05,
+# both v); after a pure Nash day it is about 1.0. So f* spans that range.
+# (m_on, m_off): start at 2, 3 or 5 cases and stop only at 0 (m_off = 1), or
+# start at 3 and stop below 2. (1, 1) would be rule_cases_m1 itself.
+# e: each person has about 2 edges to other communities (P_OUT = 2/175 x 175),
+# so e = 1 means "any infected cross-community contact"; 2 and 3 are stricter.
+RULE_FOLLOW_THRESHOLDS = (0.5, 0.55, 0.65, 0.75)
+RULE_HYSTERESIS = ((2, 1), (3, 1), (5, 1), (3, 2))
+RULE_EXPOSURE = (1, 2, 3)
+
+# A one-cell table for mechanisms that ignore the table (run_rl_trajectory looks
+# a cell up every day); same dummy as switch_policy_rl.DUMMY_TABLE.
+NO_TABLE = {0: (np.array([1.0]), [[np.array([1.0])]])}
 
 
 # Trained infected counts for the 200-person network: dense where 14-day runs

@@ -51,10 +51,29 @@ def realized_daily_payoffs(graph, actions, next_infected, L_day, c, v):
 
     return payoffs
 
-def run_one_day(graph, infected, actions, beta, gamma, L_day, c, v, rng, *, infection_draws=None, recovery_draws=None):
-    """Run one day with given actions and return the next state and payoffs."""
+def run_one_day(graph, infected, actions, beta, gamma, L_day, c, v, rng, *, infection_draws=None, recovery_draws=None,
+                introductions=None):
+    """Run one day with given actions and return the next state and payoffs.
+
+    introductions (Round 11): None (no outside infections, as in Rounds 1-10)
+    or a boolean array (N,): who is infected from OUTSIDE the network today,
+    one row of daily_event_mask. They are added to the END-of-day state,
+    after transmission and recovery, so
+      (i) they are charged L_day today, like anyone infected at the end of
+          the day (realized_daily_payoffs reads the end-of-day state);
+      (ii) tomorrow's prevalence, which people and recommenders see, counts them;
+      (iii) they do not depend on today's action, so the one-day game's
+          comparison of A and H is unchanged (the outside risk is the same
+          for both actions and cancels in attendance_gain).
+    A person already infected at the end of the day is left as is.
+    """
     # Update infections using the actions taken today.
     next_infected = advance_infection_one_day(graph, infected, actions, beta, gamma, rng, infection_draws=infection_draws, recovery_draws=recovery_draws)
+
+    # Round 11: outside infections land on top of the network's own update.
+    # Boolean OR: infected if infected by the network OR from outside.
+    if introductions is not None:
+        next_infected = next_infected | introductions
 
     # Compute payoffs using today's actions and the end-of-day infection state.
     payoffs = realized_daily_payoffs(graph, actions, next_infected, L_day, c, v)
@@ -145,7 +164,7 @@ def actions_from_fixed_recommendations(
 def run_fixed_rotation_day(
     graph, infected, recommendations, willingness, beta, gamma, L_day, c, v,
     decision_rng, sis_rng, *, infection_draws=None, recovery_draws=None,
-    forecast_profile=None, previous_actions=None,
+    forecast_profile=None, previous_actions=None, introductions=None,
 ):
     """Run one rotation day and return actual actions, next state, and payoffs."""
     # Use start-of-day prevalence to evaluate the recommendation.
@@ -165,17 +184,21 @@ def run_fixed_rotation_day(
 
     # Use actual attendance for both infection updates and realized payoffs.
     next_infected, payoffs = run_one_day(graph, infected, actual_actions, beta, gamma, L_day, c, v, sis_rng, infection_draws=infection_draws,
-        recovery_draws=recovery_draws)
+        recovery_draws=recovery_draws, introductions=introductions)
 
     return actual_actions, next_infected, payoffs
 
 def run_fixed_rotation_trajectory(
     graph, initial_infected, daily_recommendations, willingness,
     beta, gamma, L_day, c, v, decision_rng, sis_rng, imitation_rng=None, *, infection_draws_by_day=None, recovery_draws_by_day=None,
-    belief="schedule", shuffle_rng=None, use_strategies=False,
+    belief="schedule", shuffle_rng=None, use_strategies=False, introductions_by_day=None, type_flips_by_day=None,
 ):
     """Return infection, payoff, attendance, and willingness histories."""
     # use_strategies=True is behavior v3 (see actions_from_strategies).
+    # Round 11: introductions_by_day and type_flips_by_day are None or boolean
+    # arrays (days, N) from daily_event_mask; row d is used on day d. Type
+    # flips act only under v3 (use_strategies), where the willingness array
+    # holds 0/1 strategies; under v1 / v2 it is a probability, so it is ignored.
     infected = initial_infected.copy()
     willingness = willingness.copy()
     infection_history = [infected.copy()]
@@ -197,14 +220,16 @@ def run_fixed_rotation_trajectory(
         recovery_draws = (
             None if recovery_draws_by_day is None else recovery_draws_by_day[day]
         )
-        
+        introductions = None if introductions_by_day is None else introductions_by_day[day]
+
         # Build the profile people use to count attending neighbors today.
         # action_history holds actual actions for days before `day` only.
         forecast_profile = rotation_forecast_profile(daily_recommendations, action_history, day, belief)
 
         actual_actions, infected, payoffs = run_fixed_rotation_day(graph, infected, recommendations, willingness, beta, gamma, 
         L_day, c, v, decision_rng, sis_rng, infection_draws=infection_draws, recovery_draws=recovery_draws,
-        forecast_profile=forecast_profile, previous_actions=previous_actions if use_strategies else None)
+        forecast_profile=forecast_profile, previous_actions=previous_actions if use_strategies else None,
+        introductions=introductions)
 
         infection_history.append(infected.copy())
         payoff_history.append(payoffs)
@@ -217,6 +242,11 @@ def run_fixed_rotation_trajectory(
         if imitation_rng is not None:
             willingness = update_willingness(
                 graph, willingness, imitation_payoffs(payoffs, shuffle_rng), imitation_rng)
+
+        # Round 11 (v3 only): random type switches at the end of the day,
+        # after imitation, so they show in tomorrow's strategies.
+        if use_strategies and type_flips_by_day is not None:
+            willingness = random_type_flips(willingness, type_flips_by_day[day])
 
         willingness_history.append(willingness.copy())
 
@@ -333,6 +363,59 @@ def update_willingness(graph, willingness, payoffs, rng):
             next_willingness[person] = willingness[neighbor]
 
     return next_willingness
+
+
+# ---------------------------------------------------------------------------
+# Round 11, step 1: events from outside the game. Wayne: "Real outbreaks come
+# back", and trust should be able to grow back once it is gone. Two daily
+# random events, both drawn BEFORE a run and shared by every policy (like the
+# SIS draws), so a difference between policies never comes from luck in who is
+# hit or when:
+#   outside introductions: a person is infected from outside the network
+#       (household, travel), whatever they did today (see run_one_day);
+#   type flips (v3): a person switches between Follower and Self-decider at
+#       random, so a policy that used up its Followers can get some back.
+# ---------------------------------------------------------------------------
+
+
+def daily_event_mask(n_people, days, prob, rng):
+    """Boolean array (days, n_people): True where the event hits that person on that day.
+
+    Every (day, person) cell is an independent event with probability prob.
+    The uniforms are drawn for EVERY cell whatever prob is, for two reasons:
+    the stream is consumed the same way for every prob, and with the same rng
+    state the events at a smaller prob are a subset of the events at a larger
+    prob (common random numbers across a grid of rates, as
+    switch_attenders_home does across p). prob = 0 gives no event at all.
+    Outside introductions use prob = (expected cases per day) / n_people;
+    type flips use prob = the daily flip chance epsilon.
+    """
+    if not 0.0 <= prob <= 1.0:
+        raise ValueError(f"prob must be in [0, 1], got {prob}")
+    # Shape (days, n_people): row d holds day d's uniform for every person.
+    uniforms = rng.random((days, n_people))
+    # Fill `...`: the boolean array of the same shape that is True exactly
+    # where the event happens, i.e. where the cell's uniform is below prob.
+    return uniforms < prob
+
+
+def random_type_flips(strategies, flips):
+    """v3: the strategy array after random type switches (1.0 = Follower, 0.0 = Self-decider).
+
+    flips: boolean array (N,), today's row of daily_event_mask(..., epsilon,
+    ...). A person with flips[i] True switches type (F -> S or S -> F);
+    everyone else keeps theirs. The switch is symmetric on purpose: with flips
+    alone the expected Follower share moves toward 0.5,
+        s(t + 1) = s(t) + epsilon * (1 - 2 s(t)),
+    so a population with no Followers left gets some back and one with many
+    loses some. Callers apply it at the end of the day, AFTER imitation.
+    Returns a new float array; the input is not changed.
+    """
+    strategies = np.asarray(strategies, dtype=float)
+    # Fill `...`: one np.where over the people: where flips is True the
+    # OTHER type (strategies are 0.0 / 1.0, so the other type is 1.0 minus
+    # it), elsewhere the current strategy.
+    return np.where(flips, 1.0 - strategies, strategies)
 
 def conditional_deviation_gain(
     graph, probabilities, person, recommendation, pi, beta, L_day, gamma, c, v
@@ -554,8 +637,15 @@ def actions_from_strategies(
 def run_no_recommendation_trajectory(
     graph, initial_infected, initial_actions, days, beta, gamma, L_day, c, v,
     sis_rng, *, infection_draws_by_day=None, recovery_draws_by_day=None, update_prob=1.0, revision_rng=None,
+    introductions_by_day=None, type_flips_by_day=None,
 ):
-    """Return infection, payoff, and attendance histories without recommendations."""
+    """Return infection, payoff, and attendance histories without recommendations.
+
+    Round 11: introductions_by_day is None or a boolean array (days, N) of
+    outside infections (row d on day d, see run_one_day). type_flips_by_day
+    is accepted so that one dict of shared draws can feed every policy, but it
+    is unused: without a recommendation there are no types to switch.
+    """
     infected = initial_infected.copy()
     previous_actions = initial_actions
     infection_history = [infected.copy()]
@@ -575,9 +665,11 @@ def run_no_recommendation_trajectory(
             None if recovery_draws_by_day is None else recovery_draws_by_day[day]
         )
 
+        introductions = None if introductions_by_day is None else introductions_by_day[day]
+
         # Advance SIS and compute payoffs using today's actual actions.
         infected, payoffs = run_one_day(graph, infected, actions, beta, gamma, L_day, c, v, sis_rng, infection_draws=infection_draws,
-            recovery_draws=recovery_draws,)
+            recovery_draws=recovery_draws, introductions=introductions)
 
         infection_history.append(infected.copy())
         payoff_history.append(payoffs)

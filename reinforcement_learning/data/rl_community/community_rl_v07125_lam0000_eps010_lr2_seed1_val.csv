@@ -1,0 +1,3 @@
+run_name,v,intro_rate,flip_prob,lr,seed_id,mode,val_payoff,val_followers_end,val_rotating_share
+community_rl_v07125_lam0000_eps010_lr2_seed1,0.07125,0.0,0.01,2.0,1,greedy,6708.842395000001,0.33085999999999993,0.21301041666666665
+community_rl_v07125_lam0000_eps010_lr2_seed1,0.07125,0.0,0.01,2.0,1,sample,6739.1031649999995,0.21267000000000003,0.24565833333333337

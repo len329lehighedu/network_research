@@ -1,0 +1,6 @@
+[community_rl_v04750_lam0025_eps010_lr0.5_seed1] update 0/1000 | batch 120-day return 3502 | rotating 0.280 | max |theta - start| 0.00 | 3s
+[community_rl_v04750_lam0025_eps010_lr0.5_seed0] update 0/1000 | batch 120-day return 3837 | rotating 0.268 | max |theta - start| 0.00 | 3s
+[community_rl_v04750_lam0000_eps010_lr2_seed0] update 0/1000 | batch 120-day return 4650 | rotating 0.247 | max |theta - start| 0.00 | 3s
+[community_rl_v04750_lam0000_eps010_lr0.5_seed0] update 0/1000 | batch 120-day return 4650 | rotating 0.247 | max |theta - start| 0.00 | 3s
+[community_rl_v04750_lam0000_eps010_lr2_seed1] update 0/1000 | batch 120-day return 5515 | rotating 0.218 | max |theta - start| 0.00 | 3s
+[community_rl_v04750_lam0000_eps010_lr0.5_seed1] update 0/1000 | batch 120-day return 5515 | rotating 0.218 | max |theta - start| 0.00 | 3s

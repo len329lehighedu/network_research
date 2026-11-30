@@ -1,0 +1,27 @@
+Saved figures/sub_fig/fig_community_rl_paths.png
+
+Cell v / v_dom = 0.5, lambda = 0.05; best rule (validation) = rule_cases_m1; 20 worlds x 50 runs per policy
+(a) example run: world 3, run 0 (pure Nash infected person-days closest to the median 471.5)
+    rule_never     infected person-days  472 | peak  8 at x =   1 | days with 0 infected  14
+    rule_always    infected person-days  579 | peak  9 at x =  89 | days with 0 infected   0
+    rule_cases_m1  infected person-days  461 | peak 10 at x =  89 | days with 0 infected   0
+    community_rl   infected person-days  461 | peak 10 at x =  89 | days with 0 infected   0
+(b) cumulative payoff minus pure Nash, mean [95% world CI]
+    day   7: Always rotate -37 [-43, -31]  cases_m1 -0 [-7, +7]  RL -0 [-7, +7]
+    day  14: Always rotate -8 [-25, +9]  cases_m1 +92 [+73, +110]  RL +92 [+74, +110]
+    day  30: Always rotate +142 [+109, +172]  cases_m1 +361 [+320, +399]  RL +360 [+320, +399]
+    day  60: Always rotate +217 [+132, +296]  cases_m1 +813 [+741, +885]  RL +813 [+741, +885]
+    day  90: Always rotate +215 [+76, +343]  cases_m1 +1199 [+1086, +1307]  RL +1202 [+1090, +1311]
+    day 120: Always rotate +188 [+21, +350]  cases_m1 +1570 [+1410, +1727]  RL +1538 [+1383, +1691]
+(c) share of Followers, mean [95% world CI]
+    day   0: Pure Nash 0.50 [0.50, 0.50]  Always rotate 0.50 [0.50, 0.50]  cases_m1 0.50 [0.50, 0.50]  RL 0.50 [0.50, 0.50]
+    day   7: Pure Nash 0.46 [0.45, 0.47]  Always rotate 0.46 [0.45, 0.47]  cases_m1 0.52 [0.51, 0.54]  RL 0.52 [0.51, 0.54]
+    day  14: Pure Nash 0.46 [0.45, 0.48]  Always rotate 0.14 [0.13, 0.16]  cases_m1 0.44 [0.43, 0.45]  RL 0.44 [0.43, 0.45]
+    day  30: Pure Nash 0.49 [0.47, 0.50]  Always rotate 0.03 [0.03, 0.04]  cases_m1 0.37 [0.36, 0.39]  RL 0.37 [0.36, 0.39]
+    day  60: Pure Nash 0.52 [0.50, 0.53]  Always rotate 0.03 [0.03, 0.04]  cases_m1 0.32 [0.31, 0.33]  RL 0.32 [0.31, 0.33]
+    day  90: Pure Nash 0.54 [0.53, 0.56]  Always rotate 0.03 [0.03, 0.03]  cases_m1 0.31 [0.29, 0.32]  RL 0.31 [0.30, 0.32]
+    day 120: Pure Nash 0.56 [0.54, 0.57]  Always rotate 0.03 [0.03, 0.04]  cases_m1 0.30 [0.29, 0.31]  RL 0.30 [0.29, 0.31]
+check rule_never    : max |sum(payoff_path) - group_payoff| 0.0000 (6-decimal rounding only) | sum(infected_path) == infected_person_days True | last willingness == final_mean_willingness True
+check rule_always   : max |sum(payoff_path) - group_payoff| 0.0000 (6-decimal rounding only) | sum(infected_path) == infected_person_days True | last willingness == final_mean_willingness True
+check rule_cases_m1 : max |sum(payoff_path) - group_payoff| 0.0000 (6-decimal rounding only) | sum(infected_path) == infected_person_days True | last willingness == final_mean_willingness True
+check community_rl  : max |sum(payoff_path) - group_payoff| 0.0000 (6-decimal rounding only) | sum(infected_path) == infected_person_days True | last willingness == final_mean_willingness True

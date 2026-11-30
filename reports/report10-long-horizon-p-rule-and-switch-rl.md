@@ -1,6 +1,5 @@
 # Report 10 — 42-day horizon, the p-rule, RL that sends people home, and the figures
 
-**Communication log:** Wayne's reply to the Round 9 results email, pp. 53–54 of the log PDF (copy (4)). Next steps:
 1. Under V3 on 200 people, at v/v_dom = 0.5 and 0.75, run rotation and pure Nash for 42 days; plot the cumulative payoff gap and the Follower share over time. Does rotation's lead fade once its Followers leave?
 2. Add a p-rule: start from the day's pure Nash profile and tell each person who was told to attend to stay home instead with probability p, for p from 0 to 1 (p = 0 is pure Nash).
 3. Train RL that sees the day, the number infected and the recent follow rate and chooses how many attenders to switch to home, on the 42-day V3 payoff. It must beat the best fixed p.

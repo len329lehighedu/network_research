@@ -1,0 +1,176 @@
+[visits v04750_lam0050_eps010] replaying community_rl_v04750_lam0050_eps010_lr0.5_seed1 greedy on the eval runs
+[visits v04750_lam0100_eps010] replaying community_rl_v04750_lam0100_eps010_lr0.5_seed1 greedy on the eval runs
+[visits v04750_lam0025_eps010] replaying community_rl_v04750_lam0025_eps010_lr0.5_seed1 greedy on the eval runs
+[visits v04750_lam0000_eps010] replaying community_rl_v04750_lam0000_eps010_lr0.5_seed1 greedy on the eval runs
+[visits v04750_lam0100_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 8s
+[visits v04750_lam0050_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 8s
+[visits v04750_lam0000_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 8s
+[visits v04750_lam0025_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 8s
+[visits v04750_lam0100_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 16s
+[visits v04750_lam0050_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 16s
+[visits v04750_lam0000_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 17s
+[visits v04750_lam0025_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 17s
+[visits v04750_lam0100_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 24s
+[visits v04750_lam0050_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 25s
+[visits v04750_lam0025_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 25s
+[visits v04750_lam0000_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 25s
+[visits v04750_lam0100_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 32s
+[visits v04750_lam0050_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 33s
+[visits v04750_lam0025_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 33s
+[visits v04750_lam0000_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 33s
+[visits v04750_lam0100_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 40s
+[visits v04750_lam0050_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 41s
+[visits v04750_lam0000_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 42s
+[visits v04750_lam0025_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 42s
+[visits v04750_lam0100_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 48s
+[visits v04750_lam0050_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 49s
+[visits v04750_lam0000_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 50s
+[visits v04750_lam0025_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 50s
+[visits v04750_lam0100_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 56s
+[visits v04750_lam0050_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 57s
+[visits v04750_lam0000_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 58s
+[visits v04750_lam0025_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 58s
+[visits v04750_lam0100_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 65s
+[visits v04750_lam0050_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 66s
+[visits v04750_lam0000_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 67s
+[visits v04750_lam0025_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 67s
+[visits v04750_lam0100_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 73s
+[visits v04750_lam0050_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 74s
+[visits v04750_lam0000_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 75s
+[visits v04750_lam0025_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 75s
+[visits v04750_lam0100_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 81s
+[visits v04750_lam0050_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 82s
+[visits v04750_lam0000_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 84s
+[visits v04750_lam0025_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 84s
+[visits v04750_lam0100_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 89s
+[visits v04750_lam0050_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 91s
+[visits v04750_lam0000_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 92s
+[visits v04750_lam0025_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 92s
+[visits v04750_lam0100_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 97s
+[visits v04750_lam0050_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 99s
+[visits v04750_lam0000_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 101s
+[visits v04750_lam0025_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 101s
+[visits v04750_lam0100_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 106s
+[visits v04750_lam0050_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 107s
+[visits v04750_lam0000_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 109s
+[visits v04750_lam0025_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 109s
+[visits v04750_lam0100_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 114s
+[visits v04750_lam0050_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 116s
+[visits v04750_lam0000_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 118s
+[visits v04750_lam0025_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 118s
+[visits v04750_lam0100_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 122s
+[visits v04750_lam0050_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 124s
+[visits v04750_lam0000_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 126s
+[visits v04750_lam0025_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 127s
+[visits v04750_lam0100_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 131s
+[visits v04750_lam0050_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 133s
+[visits v04750_lam0000_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 135s
+[visits v04750_lam0025_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 135s
+[visits v04750_lam0100_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 139s
+[visits v04750_lam0050_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 141s
+[visits v04750_lam0000_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 144s
+[visits v04750_lam0025_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 144s
+[visits v04750_lam0100_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 147s
+[visits v04750_lam0050_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 150s
+[visits v04750_lam0000_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 152s
+[visits v04750_lam0025_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 153s
+[visits v04750_lam0100_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 156s
+[visits v04750_lam0050_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 158s
+[visits v04750_lam0000_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 161s
+[visits v04750_lam0025_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 162s
+[visits v04750_lam0100_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 164s
+[visits v04750_lam0100_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v04750_lam0100_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.2690
+[visits v07125_lam0000_eps010] replaying community_rl_v07125_lam0000_eps010_lr0.5_seed1 greedy on the eval runs
+[visits v04750_lam0050_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 167s
+[visits v04750_lam0050_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v04750_lam0050_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.2075
+[visits v07125_lam0025_eps010] replaying community_rl_v07125_lam0025_eps010_lr2_seed1 greedy on the eval runs
+[visits v04750_lam0000_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 170s
+[visits v04750_lam0000_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v04750_lam0000_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.1172
+[visits v04750_lam0025_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 171s
+[visits v04750_lam0025_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v04750_lam0025_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.1692
+[visits v07125_lam0050_eps010] replaying community_rl_v07125_lam0050_eps010_lr2_seed1 greedy on the eval runs
+[visits v07125_lam0100_eps010] replaying community_rl_v07125_lam0100_eps010_lr2_seed0 greedy on the eval runs
+[visits v07125_lam0000_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 9s
+[visits v07125_lam0025_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 9s
+[visits v07125_lam0050_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 9s
+[visits v07125_lam0100_eps010] world 1/20 done, 50 runs, all equal to the saved rows, 9s
+[visits v07125_lam0000_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 18s
+[visits v07125_lam0025_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 18s
+[visits v07125_lam0100_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 17s
+[visits v07125_lam0050_eps010] world 2/20 done, 100 runs, all equal to the saved rows, 18s
+[visits v07125_lam0000_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 27s
+[visits v07125_lam0025_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 27s
+[visits v07125_lam0100_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 27s
+[visits v07125_lam0050_eps010] world 3/20 done, 150 runs, all equal to the saved rows, 27s
+[visits v07125_lam0000_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 36s
+[visits v07125_lam0025_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 36s
+[visits v07125_lam0100_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 36s
+[visits v07125_lam0050_eps010] world 4/20 done, 200 runs, all equal to the saved rows, 36s
+[visits v07125_lam0000_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 45s
+[visits v07125_lam0025_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 45s
+[visits v07125_lam0100_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 44s
+[visits v07125_lam0050_eps010] world 5/20 done, 250 runs, all equal to the saved rows, 45s
+[visits v07125_lam0000_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 54s
+[visits v07125_lam0025_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 54s
+[visits v07125_lam0100_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 53s
+[visits v07125_lam0050_eps010] world 6/20 done, 300 runs, all equal to the saved rows, 53s
+[visits v07125_lam0000_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 62s
+[visits v07125_lam0025_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 62s
+[visits v07125_lam0100_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 61s
+[visits v07125_lam0050_eps010] world 7/20 done, 350 runs, all equal to the saved rows, 62s
+[visits v07125_lam0000_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 71s
+[visits v07125_lam0025_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 70s
+[visits v07125_lam0100_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 69s
+[visits v07125_lam0050_eps010] world 8/20 done, 400 runs, all equal to the saved rows, 70s
+[visits v07125_lam0000_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 79s
+[visits v07125_lam0025_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 79s
+[visits v07125_lam0100_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 77s
+[visits v07125_lam0050_eps010] world 9/20 done, 450 runs, all equal to the saved rows, 78s
+[visits v07125_lam0000_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 88s
+[visits v07125_lam0025_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 87s
+[visits v07125_lam0100_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 86s
+[visits v07125_lam0050_eps010] world 10/20 done, 500 runs, all equal to the saved rows, 87s
+[visits v07125_lam0000_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 96s
+[visits v07125_lam0025_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 96s
+[visits v07125_lam0100_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 94s
+[visits v07125_lam0050_eps010] world 11/20 done, 550 runs, all equal to the saved rows, 95s
+[visits v07125_lam0000_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 105s
+[visits v07125_lam0025_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 104s
+[visits v07125_lam0100_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 102s
+[visits v07125_lam0050_eps010] world 12/20 done, 600 runs, all equal to the saved rows, 103s
+[visits v07125_lam0000_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 113s
+[visits v07125_lam0025_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 112s
+[visits v07125_lam0100_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 110s
+[visits v07125_lam0050_eps010] world 13/20 done, 650 runs, all equal to the saved rows, 112s
+[visits v07125_lam0000_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 121s
+[visits v07125_lam0025_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 121s
+[visits v07125_lam0100_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 118s
+[visits v07125_lam0050_eps010] world 14/20 done, 700 runs, all equal to the saved rows, 120s
+[visits v07125_lam0000_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 130s
+[visits v07125_lam0025_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 129s
+[visits v07125_lam0100_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 127s
+[visits v07125_lam0050_eps010] world 15/20 done, 750 runs, all equal to the saved rows, 128s
+[visits v07125_lam0000_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 138s
+[visits v07125_lam0025_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 137s
+[visits v07125_lam0100_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 135s
+[visits v07125_lam0050_eps010] world 16/20 done, 800 runs, all equal to the saved rows, 137s
+[visits v07125_lam0000_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 146s
+[visits v07125_lam0025_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 146s
+[visits v07125_lam0100_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 143s
+[visits v07125_lam0050_eps010] world 17/20 done, 850 runs, all equal to the saved rows, 145s
+[visits v07125_lam0000_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 155s
+[visits v07125_lam0025_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 154s
+[visits v07125_lam0100_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 151s
+[visits v07125_lam0050_eps010] world 18/20 done, 900 runs, all equal to the saved rows, 153s
+[visits v07125_lam0000_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 163s
+[visits v07125_lam0025_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 162s
+[visits v07125_lam0100_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 159s
+[visits v07125_lam0050_eps010] world 19/20 done, 950 runs, all equal to the saved rows, 161s
+[visits v07125_lam0000_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 171s
+[visits v07125_lam0000_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v07125_lam0000_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.2310
+[visits v07125_lam0025_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 170s
+[visits v07125_lam0025_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v07125_lam0025_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.2602
+[visits v07125_lam0100_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 167s
+[visits v07125_lam0100_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v07125_lam0100_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.3624
+[visits v07125_lam0050_eps010] world 20/20 done, 1000 runs, all equal to the saved rows, 169s
+[visits v07125_lam0050_eps010] wrote reinforcement_learning/data/rl_community/community_rl_visits_v07125_lam0050_eps010_d120.csv: 960000 community-days (1000 runs x 120 days x 8 communities), rotating share 0.3105

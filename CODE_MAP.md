@@ -36,7 +36,7 @@ Run everything from the repo root: `PYTHONPATH=.:game:network_sis .venv/bin/pyth
   - `CommunityRotationRule`: kinds always, never, first_days, min_cases, follow_cases, hysteresis, exposure.
   - `compare_world_once(...)`: plays every policy on one seed with common random numbers. Flags: `include_random_ne`, `include_switch_*`, `include_rotation_hybrid`, `include_community_rules`, `include_extra_rules`, `intro_rate`, `flip_prob`. `rl_table=None` skips the Round 9 RL row.
 - `reinforcement_learning/run_community_rules.py`: Round 11 rules runner. `world_and_seeds(split, world)` defines the validation and eval splits.
-- `reinforcement_learning/summarize_community_rules.py`: step 2 (default), `--extra` (2b), `--rl` (step 3).
+- `reinforcement_learning/summarize_community_rules.py`: step 2 (default), `--extra` (2b), `--rl` (step 3), `--rl-init` (start check: each start against the best rule and the m1-start RL, plus the greedy map of each chosen table).
 - `reinforcement_learning/community_rl.py`: per-community REINFORCE. Modes `train` and `evaluate`; outputs `rl_community/community_rl_*`. `--init m1|m2|neutral` (start check): m1 keeps the step 3 names; other starts write `community_rl_<tag>_init<name>_lr*` and `community_rl_eval_<tag>_init<name>_d120.csv` (rows `community_rl_init<name>`), which the step 3 globs and the `--rl` summarizer regex skip.
 - `reinforcement_learning/community_rl_visits.py`: replays the chosen community RL on the eval runs (stops unless every run equals its saved row) and counts community-days per state cell, for the policy map.
 - `figures_code/fig_community_rl_paths.py` (`load_cell`, `pick_example_run`) and `fig_community_rl_policy.py`: Round 11 figures (a) and (b); both print the plotted numbers and cross-checks.

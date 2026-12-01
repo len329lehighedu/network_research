@@ -52,8 +52,11 @@ seed, mode) of a cell on validation and only then plays it on the 20 eval
 worlds x 50 runs, seed for seed with the saved eval rows of the rules.
 
 Modes (repository root, PYTHONPATH=.:game:network_sis):
-  train     --v --intro-rate --flip-prob --lr --seed-id [--updates --batch]
-  evaluate  --v --intro-rate --flip-prob
+  train     --v --intro-rate --flip-prob --lr --seed-id [--updates --batch --init]
+  evaluate  --v --intro-rate --flip-prob [--init]
+--init (start check, after step 3): m1 is step 3; m2 and neutral retrain the
+same grid from another starting table (see initial_theta), to test whether
+the RL only stays where it starts.
 Outputs in reinforcement_learning/data/rl_community/, prefix community_rl_;
 existing files are never overwritten.
 """
@@ -74,6 +77,8 @@ CASE_EDGES = (1, 2, 3, 4, 6)                       # bins 0 | 1 | 2 | 3 | 4-5 | 
 FOLLOW_EDGES = (0.5, 0.55, 0.65, 0.75, 0.9)        # bins <0.5 | ... | >=0.9
 N_CASE_BINS, N_FOLLOW_BINS = len(CASE_EDGES) + 1, len(FOLLOW_EDGES) + 1
 INIT_LOGIT = 2.0
+# Starting tables (see initial_theta). m1 is step 3; m2 and neutral are the start check.
+INITS = ("m1", "m2", "neutral")
 TRAIN_ROOT = 6060
 OUT = Path("reinforcement_learning/data/rl_community")
 
@@ -88,11 +93,49 @@ def state_bins(counts, follow):
             np.digitize(np.asarray(follow, dtype=float), FOLLOW_EDGES))
 
 
-def initial_theta():
-    """The table whose greedy play is rule_cases_m1: +2 where cases >= 1 (bins 1..5), -2 at 0 cases."""
+def initial_theta(init="m1"):
+    """The starting table of a training run.
+
+    m1       (step 3) greedy play is rule_cases_m1: +2 where cases >= 1
+             (bins 1..5), -2 at 0 cases.
+    m2       (start check) greedy play is rule_cases_m2: +2 where cases >= 2
+             (bins 2..5), -2 at 0 and 1 case.
+    neutral  (start check) 0 everywhere: P(rotate) = 1/2 in every cell, so
+             sampled play tosses a fair coin and no rule is built in. Greedy
+             play of this start never rotates (P > 1/2 is False), but only the
+             trained table is ever played greedily.
+    Why the start check: started at m1, the step 3 RL stayed close to m1 and
+    did not find m2 at 0.75 v_dom, where m2 is the best rule. Started at m2,
+    an RL that only stays where it starts will stay at m2; started at neutral,
+    the table shows where the gradient leads with no rule built in.
+    """
+    if init not in INITS:
+        raise ValueError(f"init must be one of {INITS}, got {init!r}")
     theta = np.full((N_CASE_BINS, N_FOLLOW_BINS), INIT_LOGIT)
-    theta[0, :] = -INIT_LOGIT
+    if init == "m1":
+        theta[0, :] = -INIT_LOGIT
+    elif init == "m2":
+        # Fill `...`: how many case bins, counted from the top of the table
+        # (bin 0 = 0 cases, bin 1 = 1 case, ...), m2 does NOT rotate in.
+        # m2 rotates a community only when it has at least 2 cases.
+        n_no_rotation_bins = 2
+        theta[:n_no_rotation_bins, :] = -INIT_LOGIT
+    else:
+        # Fill `...`: the neutral table, the same shape as theta with every
+        # entry 0, so that sigmoid gives P = 1/2 in every cell.
+        theta = np.zeros_like(theta)
     return theta
+
+
+def run_prefix(v, intro_rate, flip_prob, init="m1"):
+    """File-name prefix of a cell's training runs.
+
+    m1 keeps the step 3 names, so the saved runs are found as before. Other
+    starts put _init<name> right after the cell tag. The step 3 readers glob
+    "<tag>_lr*", so they never pick up a start-check run by mistake.
+    """
+    tag = f"community_rl_{cell_tag(v, intro_rate, flip_prob)}"
+    return tag if init == "m1" else f"{tag}_init{init}"
 
 
 class TabularRotationPolicy:
@@ -220,15 +263,19 @@ def validation_scores(worlds_and_seeds, v, intro_rate, flip_prob, theta, sample)
     return float(np.mean(payoffs)), float(np.mean(followers)), float(np.mean(rotating))
 
 
-def train(v, intro_rate, flip_prob, lr, seed_id, n_updates, batch, out_dir=OUT, val_runs=None):
-    name = f"community_rl_{cell_tag(v, intro_rate, flip_prob)}_lr{lr:g}_seed{seed_id}"
+def train(v, intro_rate, flip_prob, lr, seed_id, n_updates, batch, out_dir=OUT, val_runs=None, init="m1"):
+    name = f"{run_prefix(v, intro_rate, flip_prob, init)}_lr{lr:g}_seed{seed_id}"
     if (out_dir / f"{name}.npz").exists():
         print(f"{name} exists; skipping.")
         return
     training = [world_and_seeds("validation", i, 0)[0] for i in range(N_WORLDS)]      # worlds only
+    # The master stream does not depend on init: every start draws the same
+    # sequence of training worlds and seeds for the same (seed_id, cell), so
+    # the starts are compared on the same training episodes.
     master = np.random.default_rng([TRAIN_ROOT, seed_id, round(v * 100_000), round(intro_rate * 1000),
                                     round(flip_prob * 1000)])
-    theta = initial_theta()
+    start = initial_theta(init)
+    theta = start.copy()
     baseline, curve, started = None, [], time.time()
     for update in range(n_updates + 1):
         episodes = []
@@ -247,7 +294,7 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates, batch, out_dir=OUT, 
             baseline = 0.9 * baseline + 0.1 * batch_returns
         rotating = float(np.mean([e[2].mean() for e in episodes]))
         curve.append({"update": update, "mean_return": float(batch_returns[0]) * 8, "rotating_share": rotating,
-                      "theta_max_change": float(np.abs(theta - initial_theta()).max())})
+                      "theta_max_change": float(np.abs(theta - start).max())})
         if update % 50 == 0:
             print(f"[{name}] update {update}/{n_updates} | batch 120-day return {curve[-1]['mean_return']:.0f} | "
                   f"rotating {rotating:.3f} | max |theta - start| {curve[-1]['theta_max_change']:.2f} | "
@@ -263,7 +310,7 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates, batch, out_dir=OUT, 
     for mode, sample in (("greedy", False), ("sample", True)):
         payoff, follow, rotating = validation_scores(validation, v, intro_rate, flip_prob, theta, sample)
         rows.append({"run_name": name, "v": v, "intro_rate": intro_rate, "flip_prob": flip_prob, "lr": lr,
-                     "seed_id": seed_id, "mode": mode, "val_payoff": payoff, "val_followers_end": follow,
+                     "seed_id": seed_id, "init": init, "mode": mode, "val_payoff": payoff, "val_followers_end": follow,
                      "val_rotating_share": rotating})
         print(f"[{name}] validation {mode}: payoff {payoff:.1f}, Followers at the end {follow:.2f}, "
               f"rotating share {rotating:.3f}", flush=True)
@@ -274,16 +321,25 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates, batch, out_dir=OUT, 
     print(f"[{name}] done in {time.time() - started:.0f}s", flush=True)
 
 
-def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None):
-    """Pick the best trained run of the cell on VALIDATION, then play it on the eval runs."""
+def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None, init="m1"):
+    """Pick the best trained run of the cell and start on VALIDATION, then play it on the eval runs.
+
+    Each start is picked among its own 4 runs (lr x seed) and written to its
+    own file: community_rl_eval_<tag>_d120.csv for m1 (step 3), and
+    community_rl_eval_<tag>_init<name>_d120.csv for the start check, whose
+    rows are called community_rl_init<name>. The step 3 summarizer's file
+    pattern does not match the start-check files.
+    """
     from multiday_game import summarize_trajectory
 
     tag = cell_tag(v, intro_rate, flip_prob)
-    output = out_dir / f"community_rl_eval_{tag}_d{DAYS}.csv"
+    suffix = "" if init == "m1" else f"_init{init}"
+    output = out_dir / f"community_rl_eval_{tag}{suffix}_d{DAYS}.csv"
     if output.exists():
         print(f"{output} exists; skipping.")
         return
-    candidates = [row for path in sorted(glob.glob(str(out_dir / f"community_rl_{tag}_lr*_seed*_val.csv")))
+    prefix = run_prefix(v, intro_rate, flip_prob, init)
+    candidates = [row for path in sorted(glob.glob(str(out_dir / f"{prefix}_lr*_seed*_val.csv")))
                   for row in csv.DictReader(open(path))]
     if not candidates:
         raise SystemExit(f"No trained runs for {tag}.")
@@ -303,7 +359,7 @@ def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None):
             decisions = np.array(policy.decisions)
             summary.update(rotating_share=float(decisions.mean()),
                            rotating_path=";".join(str(int(x)) for x in decisions.sum(axis=1)))
-            rows.append({"split": "eval", "world": w, "run": run, "policy": "community_rl", "days": DAYS,
+            rows.append({"split": "eval", "world": w, "run": run, "policy": f"community_rl{suffix}", "days": DAYS,
                          "beta": BETA, "gamma": GAMMA, "L_day": L_DAY, "c": C, "v": v, "behavior": "v3",
                          "intro_rate": intro_rate, "flip_prob": flip_prob, "chosen_run": best["run_name"],
                          "chosen_mode": best["mode"], **summary})
@@ -324,6 +380,8 @@ def main():
     parser.add_argument("--seed-id", type=int, default=0)
     parser.add_argument("--updates", type=int, default=1000)
     parser.add_argument("--batch", type=int, default=20)
+    parser.add_argument("--init", choices=INITS, default="m1",
+                        help="starting table: m1 (step 3), m2 or neutral (start check)")
     parser.add_argument("--output-dir", type=Path, default=OUT)
     parser.add_argument("--runs", type=int, default=None,
                         help="smoke tests only: runs per world for validation (train) or eval (evaluate)")
@@ -332,9 +390,9 @@ def main():
         parser.error("--runs changes the validation / eval runs; use it only with another --output-dir")
     if args.mode == "train":
         train(args.v, args.intro_rate, args.flip_prob, args.lr, args.seed_id, args.updates, args.batch,
-              args.output_dir, args.runs)
+              args.output_dir, args.runs, args.init)
     else:
-        evaluate(args.v, args.intro_rate, args.flip_prob, args.output_dir, args.runs)
+        evaluate(args.v, args.intro_rate, args.flip_prob, args.output_dir, args.runs, args.init)
 
 
 if __name__ == "__main__":

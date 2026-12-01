@@ -117,11 +117,15 @@ def main():
     parser.add_argument("--days", type=int, default=120)
     parser.add_argument("--extra", action="store_true", help="Summarize the step 2b files (_extra) instead.")
     parser.add_argument("--rl", action="store_true", help="Summarize the step 3 RL against the tuned rules.")
+    parser.add_argument("--rl-init", action="store_true",
+                        help="Summarize the step 3 start check (RL started at m1, m2 and neutral).")
     args = parser.parse_args()
     if args.extra:
         return extra_main(args)
     if args.rl:
         return rl_main(args)
+    if args.rl_init:
+        return rl_init_main(args)
     data = load(args.input_dir, args.days)
     cells = sorted(set(data["validation"]) & set(data["eval"]))
     if not cells:
@@ -305,6 +309,92 @@ def rl_main(args):
             print(f"    {Path(path).stem.removeprefix(tag + '_')}: max |theta - start| at the end "
                   f"{float(curve[-1]['theta_max_change']):.2f}, rotating share first / last update "
                   f"{float(curve[0]['rotating_share']):.3f} / {float(curve[-1]['rotating_share']):.3f}")
+
+
+def rl_init_main(args):
+    """Step 3 start check: the same RL trained from three starting tables, on eval.
+
+    Started at m1 (step 3), the RL stayed near m1 and missed m2 in the cells
+    where m2 is the best rule. community_rl.py --init m2 / neutral retrained it
+    in those cells from the m2 table and from theta = 0, with the same grid
+    and training episodes. Each start picked its own run on validation
+    (community_rl.py evaluate). Here every start is judged against the best
+    Wayne rule, against the m1-start RL, and against pure Nash, seed for seed.
+    The greedy map of each chosen table is printed (R = rotates), so one can
+    see whether a start moved or stayed where it began. The last line picks
+    the START on validation as well (highest validation payoff of the three
+    chosen runs) and shows that pick on eval.
+    """
+    out = Path(args.input_dir)
+    step2 = load(out, args.days)
+    init_name = re.compile(r"community_rl_eval_v(\d{5})_lam(\d{4})_eps(\d{3})_init(\w+?)_d(\d+)\.csv$")
+    starts = defaultdict(dict)       # cell -> {start: path}
+    for path in sorted(glob.glob(str(out / f"community_rl_eval_*_init*_d{args.days}.csv"))):
+        match = init_name.search(path)
+        if match is None:
+            continue
+        cell = (int(match.group(1)) / 100_000, int(match.group(2)) / 1000, int(match.group(3)) / 1000)
+        starts[cell][match.group(4)] = Path(path)
+    cells = sorted(starts)
+    if not cells:
+        raise SystemExit("No start-check eval files (community_rl_eval_*_init*) yet.")
+
+    def read_rows(path):
+        rows = defaultdict(list)
+        for row in csv.DictReader(open(path, encoding="utf-8")):
+            rows[int(row["world"])].append(row)
+        return rows
+
+    def val_payoff(first):
+        path = out / f"{first['chosen_run']}_val.csv"
+        return next(float(r["val_payoff"]) for r in csv.DictReader(open(path)) if r["mode"] == first["chosen_mode"])
+
+    print(f"# Round 11 step 3 start check: {len(cells)} cells, {args.days} days, V3 "
+          f"(each start picks its run on validation; judged on eval)\n")
+    print("| v/v_dom | lambda | start | RL used | val payoff (RL / best rule) | RL - best Wayne rule "
+          "| RL - RL from m1 | RL - pure Nash | rotating share (RL / best rule) | Followers end (RL / best rule) |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    maps, picks = [], []
+    for cell in cells:
+        val, ev = step2["validation"][cell], dict(step2["eval"][cell])
+        scores = {p: run_mean(val, p) for p in ALL_RULES}
+        best = pick_best(scores, ALL_RULES)
+        m1_path = out / f"community_rl_eval_v{round(cell[0] * 100_000):05d}_lam{round(cell[1] * 1000):04d}" \
+                        f"_eps{round(cell[2] * 1000):03d}_d{args.days}.csv"
+        paths = {"m1": m1_path, **starts[cell]}
+        for start, path in paths.items():
+            ev[f"rl_{start}"] = read_rows(path)
+            if sorted(ev[f"rl_{start}"]) != sorted(ev["rule_never"]) or any(
+                    len(ev[f"rl_{start}"][w]) != len(ev["rule_never"][w]) for w in ev["rule_never"]):
+                raise SystemExit(f"{path.name} does not cover the same worlds and runs as the rules.")
+        val_by_start = {}
+        for start in paths:
+            policy = f"rl_{start}"
+            first = ev[policy][min(ev[policy])][0]
+            val_by_start[start] = val_payoff(first)
+            used = first["chosen_run"].split("_lr")[1].replace("_seed", " seed ")
+            versus_m1 = "-" if start == "m1" else fmt(*paired(ev, policy, "rl_m1"))
+            print(f"| {cell[0] / V_DOM:.2f} | {cell[1]:g} | {start} | lr{used} {first['chosen_mode']} "
+                  f"| {val_by_start[start]:.0f} / {scores[best]:.0f} | {fmt(*paired(ev, policy, best))} | {versus_m1} "
+                  f"| {fmt(*paired(ev, policy, 'rule_never'))} "
+                  f"| {run_mean(ev, policy, 'rotating_share'):.3f} / {run_mean(ev, best, 'rotating_share'):.3f} "
+                  f"| {run_mean(ev, policy, 'final_mean_willingness'):.2f} / "
+                  f"{run_mean(ev, best, 'final_mean_willingness'):.2f} |")
+            curve = list(csv.DictReader(open(out / f"{first['chosen_run']}_curve.csv")))
+            theta = np.load(out / f"{first['chosen_run']}.npz")["theta"]
+            maps.append((cell, start, float(curve[-1]["theta_max_change"]), theta))
+        chosen = max(val_by_start, key=val_by_start.get)
+        picks.append((cell, chosen, best, fmt(*paired(ev, f"rl_{chosen}", best))))
+
+    print("\nGreedy maps of the chosen tables (rows = cases 0 | 1 | 2 | 3 | 4-5 | 6+, columns = follow "
+          "<0.50 | 0.50-0.55 | 0.55-0.65 | 0.65-0.75 | 0.75-0.90 | >=0.90; R = rotates, . = pure Nash):")
+    for cell, start, change, theta in maps:
+        rows = " | ".join("".join("R" if x > 0 else "." for x in row) for row in theta)
+        print(f"  v/v_dom {cell[0] / V_DOM:.2f}, lambda {cell[1]:g}, start {start:7s}: {rows}  "
+              f"(max |theta - start| {change:.2f})")
+    print("\nStart also chosen on validation (highest validation payoff of the chosen runs), on eval:")
+    for cell, chosen, best, text in picks:
+        print(f"  v/v_dom {cell[0] / V_DOM:.2f}, lambda {cell[1]:g}: start {chosen}, RL - {best.removeprefix('rule_')} {text}")
 
 
 if __name__ == "__main__":

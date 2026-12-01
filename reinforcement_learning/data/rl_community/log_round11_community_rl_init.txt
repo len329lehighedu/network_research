@@ -1,0 +1,588 @@
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 0/1000 | batch 120-day return 5634 | rotating 0.499 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 0/1000 | batch 120-day return 5634 | rotating 0.499 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 0/1000 | batch 120-day return 6433 | rotating 0.498 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 0/1000 | batch 120-day return 6433 | rotating 0.498 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 0/1000 | batch 120-day return 6556 | rotating 0.222 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 0/1000 | batch 120-day return 7337 | rotating 0.214 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 0/1000 | batch 120-day return 6556 | rotating 0.222 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 0/1000 | batch 120-day return 7337 | rotating 0.214 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 50/1000 | batch 120-day return 4751 | rotating 0.502 | max |theta - start| 1.19 | 166s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 50/1000 | batch 120-day return 5934 | rotating 0.503 | max |theta - start| 0.76 | 166s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 50/1000 | batch 120-day return 3834 | rotating 0.500 | max |theta - start| 4.31 | 167s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 50/1000 | batch 120-day return 6145 | rotating 0.479 | max |theta - start| 4.36 | 168s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 50/1000 | batch 120-day return 5809 | rotating 0.224 | max |theta - start| 3.03 | 175s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 50/1000 | batch 120-day return 6492 | rotating 0.214 | max |theta - start| 5.75 | 176s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 50/1000 | batch 120-day return 6159 | rotating 0.222 | max |theta - start| 1.08 | 177s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 50/1000 | batch 120-day return 6021 | rotating 0.222 | max |theta - start| 0.85 | 177s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 100/1000 | batch 120-day return 6249 | rotating 0.511 | max |theta - start| 1.40 | 338s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 100/1000 | batch 120-day return 6313 | rotating 0.504 | max |theta - start| 2.69 | 338s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 100/1000 | batch 120-day return 6758 | rotating 0.491 | max |theta - start| 4.11 | 340s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 100/1000 | batch 120-day return 5312 | rotating 0.517 | max |theta - start| 5.56 | 341s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 100/1000 | batch 120-day return 5462 | rotating 0.228 | max |theta - start| 3.69 | 356s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 100/1000 | batch 120-day return 5396 | rotating 0.221 | max |theta - start| 6.45 | 357s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 100/1000 | batch 120-day return 4771 | rotating 0.238 | max |theta - start| 1.27 | 358s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 100/1000 | batch 120-day return 5782 | rotating 0.229 | max |theta - start| 1.51 | 359s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 150/1000 | batch 120-day return 3680 | rotating 0.507 | max |theta - start| 1.73 | 509s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 150/1000 | batch 120-day return 6222 | rotating 0.508 | max |theta - start| 3.09 | 510s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 150/1000 | batch 120-day return 4769 | rotating 0.504 | max |theta - start| 5.53 | 513s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 150/1000 | batch 120-day return 5977 | rotating 0.498 | max |theta - start| 4.40 | 513s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 150/1000 | batch 120-day return 7164 | rotating 0.194 | max |theta - start| 4.28 | 538s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 150/1000 | batch 120-day return 5259 | rotating 0.224 | max |theta - start| 5.61 | 540s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 150/1000 | batch 120-day return 5661 | rotating 0.228 | max |theta - start| 1.15 | 541s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 150/1000 | batch 120-day return 7088 | rotating 0.206 | max |theta - start| 1.65 | 544s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 200/1000 | batch 120-day return 3102 | rotating 0.506 | max |theta - start| 2.42 | 689s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 200/1000 | batch 120-day return 4332 | rotating 0.515 | max |theta - start| 2.45 | 690s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 200/1000 | batch 120-day return 4324 | rotating 0.501 | max |theta - start| 5.94 | 694s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 200/1000 | batch 120-day return 4459 | rotating 0.523 | max |theta - start| 6.12 | 695s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 200/1000 | batch 120-day return 4873 | rotating 0.239 | max |theta - start| 4.53 | 730s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 200/1000 | batch 120-day return 4107 | rotating 0.235 | max |theta - start| 8.26 | 732s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 200/1000 | batch 120-day return 4966 | rotating 0.231 | max |theta - start| 2.58 | 733s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 200/1000 | batch 120-day return 5390 | rotating 0.232 | max |theta - start| 2.94 | 736s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 250/1000 | batch 120-day return 5046 | rotating 0.511 | max |theta - start| 2.17 | 869s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 250/1000 | batch 120-day return 4485 | rotating 0.502 | max |theta - start| 2.00 | 870s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 250/1000 | batch 120-day return 4388 | rotating 0.502 | max |theta - start| 6.31 | 874s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 250/1000 | batch 120-day return 3770 | rotating 0.501 | max |theta - start| 6.89 | 875s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 250/1000 | batch 120-day return 4851 | rotating 0.235 | max |theta - start| 5.80 | 919s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 250/1000 | batch 120-day return 6211 | rotating 0.204 | max |theta - start| 7.93 | 922s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 250/1000 | batch 120-day return 5101 | rotating 0.228 | max |theta - start| 4.18 | 923s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 250/1000 | batch 120-day return 5315 | rotating 0.229 | max |theta - start| 3.55 | 927s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 300/1000 | batch 120-day return 2829 | rotating 0.526 | max |theta - start| 2.81 | 1043s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 300/1000 | batch 120-day return 4973 | rotating 0.505 | max |theta - start| 2.37 | 1046s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 300/1000 | batch 120-day return 4871 | rotating 0.515 | max |theta - start| 6.17 | 1049s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 300/1000 | batch 120-day return 3172 | rotating 0.514 | max |theta - start| 6.73 | 1051s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 300/1000 | batch 120-day return 6026 | rotating 0.212 | max |theta - start| 6.99 | 1103s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 300/1000 | batch 120-day return 4182 | rotating 0.239 | max |theta - start| 8.12 | 1106s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 300/1000 | batch 120-day return 5205 | rotating 0.231 | max |theta - start| 2.90 | 1107s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 300/1000 | batch 120-day return 5957 | rotating 0.216 | max |theta - start| 3.96 | 1112s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 350/1000 | batch 120-day return 4348 | rotating 0.505 | max |theta - start| 1.96 | 1214s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 350/1000 | batch 120-day return 6639 | rotating 0.506 | max |theta - start| 2.57 | 1218s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 350/1000 | batch 120-day return 6189 | rotating 0.495 | max |theta - start| 6.04 | 1221s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 350/1000 | batch 120-day return 7588 | rotating 0.521 | max |theta - start| 6.55 | 1223s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 350/1000 | batch 120-day return 6820 | rotating 0.205 | max |theta - start| 5.99 | 1285s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 350/1000 | batch 120-day return 7315 | rotating 0.184 | max |theta - start| 7.76 | 1288s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 350/1000 | batch 120-day return 7144 | rotating 0.201 | max |theta - start| 3.14 | 1290s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 350/1000 | batch 120-day return 7391 | rotating 0.200 | max |theta - start| 4.15 | 1296s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 400/1000 | batch 120-day return 5175 | rotating 0.508 | max |theta - start| 2.51 | 1386s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 400/1000 | batch 120-day return 5468 | rotating 0.509 | max |theta - start| 3.37 | 1391s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 400/1000 | batch 120-day return 6489 | rotating 0.469 | max |theta - start| 6.93 | 1394s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 400/1000 | batch 120-day return 5799 | rotating 0.517 | max |theta - start| 6.50 | 1396s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 400/1000 | batch 120-day return 7056 | rotating 0.200 | max |theta - start| 5.10 | 1465s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 400/1000 | batch 120-day return 6342 | rotating 0.188 | max |theta - start| 8.42 | 1469s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 400/1000 | batch 120-day return 6635 | rotating 0.208 | max |theta - start| 3.63 | 1472s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 400/1000 | batch 120-day return 5894 | rotating 0.224 | max |theta - start| 4.50 | 1478s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 450/1000 | batch 120-day return 5507 | rotating 0.517 | max |theta - start| 2.19 | 1556s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 450/1000 | batch 120-day return 4594 | rotating 0.489 | max |theta - start| 3.45 | 1562s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 450/1000 | batch 120-day return 5211 | rotating 0.488 | max |theta - start| 7.11 | 1566s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 450/1000 | batch 120-day return 2090 | rotating 0.504 | max |theta - start| 7.15 | 1567s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 450/1000 | batch 120-day return 4292 | rotating 0.244 | max |theta - start| 5.05 | 1645s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 450/1000 | batch 120-day return 6693 | rotating 0.180 | max |theta - start| 8.78 | 1650s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 450/1000 | batch 120-day return 6075 | rotating 0.213 | max |theta - start| 3.47 | 1653s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 450/1000 | batch 120-day return 5692 | rotating 0.221 | max |theta - start| 5.47 | 1660s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 500/1000 | batch 120-day return 5554 | rotating 0.513 | max |theta - start| 2.63 | 1725s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 500/1000 | batch 120-day return 5853 | rotating 0.501 | max |theta - start| 3.94 | 1733s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 500/1000 | batch 120-day return 4192 | rotating 0.494 | max |theta - start| 6.99 | 1737s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 500/1000 | batch 120-day return 6316 | rotating 0.486 | max |theta - start| 7.07 | 1739s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 500/1000 | batch 120-day return 7306 | rotating 0.199 | max |theta - start| 5.95 | 1824s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 500/1000 | batch 120-day return 6819 | rotating 0.182 | max |theta - start| 8.59 | 1829s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 500/1000 | batch 120-day return 6492 | rotating 0.211 | max |theta - start| 3.56 | 1832s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 500/1000 | batch 120-day return 7106 | rotating 0.205 | max |theta - start| 6.37 | 1841s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 550/1000 | batch 120-day return 5432 | rotating 0.514 | max |theta - start| 3.47 | 1893s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 550/1000 | batch 120-day return 5199 | rotating 0.497 | max |theta - start| 4.36 | 1902s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 550/1000 | batch 120-day return 5495 | rotating 0.506 | max |theta - start| 7.31 | 1906s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 550/1000 | batch 120-day return 5887 | rotating 0.481 | max |theta - start| 6.94 | 1909s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 550/1000 | batch 120-day return 6592 | rotating 0.194 | max |theta - start| 10.90 | 2003s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 550/1000 | batch 120-day return 6378 | rotating 0.189 | max |theta - start| 8.37 | 2009s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 550/1000 | batch 120-day return 5627 | rotating 0.225 | max |theta - start| 4.21 | 2011s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 550/1000 | batch 120-day return 5934 | rotating 0.214 | max |theta - start| 6.42 | 2021s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 600/1000 | batch 120-day return 5863 | rotating 0.507 | max |theta - start| 3.42 | 2061s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 600/1000 | batch 120-day return 5988 | rotating 0.502 | max |theta - start| 4.39 | 2072s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 600/1000 | batch 120-day return 6079 | rotating 0.480 | max |theta - start| 7.22 | 2075s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 600/1000 | batch 120-day return 6501 | rotating 0.486 | max |theta - start| 7.25 | 2080s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 600/1000 | batch 120-day return 6455 | rotating 0.194 | max |theta - start| 10.88 | 2184s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 600/1000 | batch 120-day return 7055 | rotating 0.169 | max |theta - start| 8.45 | 2189s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 600/1000 | batch 120-day return 7762 | rotating 0.188 | max |theta - start| 4.00 | 2191s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 600/1000 | batch 120-day return 7183 | rotating 0.202 | max |theta - start| 6.95 | 2204s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 650/1000 | batch 120-day return 5462 | rotating 0.523 | max |theta - start| 3.64 | 2230s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 650/1000 | batch 120-day return 5161 | rotating 0.502 | max |theta - start| 4.48 | 2242s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 650/1000 | batch 120-day return 5385 | rotating 0.492 | max |theta - start| 7.10 | 2247s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 650/1000 | batch 120-day return 5306 | rotating 0.486 | max |theta - start| 7.15 | 2252s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 650/1000 | batch 120-day return 5742 | rotating 0.206 | max |theta - start| 10.86 | 2364s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 650/1000 | batch 120-day return 7594 | rotating 0.163 | max |theta - start| 8.20 | 2369s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 650/1000 | batch 120-day return 6080 | rotating 0.218 | max |theta - start| 4.70 | 2371s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 650/1000 | batch 120-day return 5281 | rotating 0.228 | max |theta - start| 6.65 | 2385s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 700/1000 | batch 120-day return 6309 | rotating 0.517 | max |theta - start| 3.29 | 2399s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 700/1000 | batch 120-day return 4294 | rotating 0.504 | max |theta - start| 4.98 | 2412s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 700/1000 | batch 120-day return 5204 | rotating 0.490 | max |theta - start| 7.15 | 2417s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 700/1000 | batch 120-day return 4376 | rotating 0.492 | max |theta - start| 7.31 | 2422s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 700/1000 | batch 120-day return 5492 | rotating 0.209 | max |theta - start| 10.84 | 2544s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 700/1000 | batch 120-day return 6433 | rotating 0.182 | max |theta - start| 7.91 | 2550s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 700/1000 | batch 120-day return 5281 | rotating 0.236 | max |theta - start| 4.25 | 2551s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 700/1000 | batch 120-day return 4837 | rotating 0.241 | max |theta - start| 6.62 | 2566s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 750/1000 | batch 120-day return 6260 | rotating 0.516 | max |theta - start| 3.34 | 2568s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 750/1000 | batch 120-day return 5122 | rotating 0.496 | max |theta - start| 4.91 | 2582s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 750/1000 | batch 120-day return 5806 | rotating 0.467 | max |theta - start| 7.67 | 2588s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 750/1000 | batch 120-day return 3941 | rotating 0.466 | max |theta - start| 7.20 | 2593s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 750/1000 | batch 120-day return 8149 | rotating 0.167 | max |theta - start| 10.82 | 2723s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 750/1000 | batch 120-day return 7774 | rotating 0.164 | max |theta - start| 7.46 | 2730s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 750/1000 | batch 120-day return 6967 | rotating 0.206 | max |theta - start| 4.07 | 2730s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 800/1000 | batch 120-day return 6599 | rotating 0.505 | max |theta - start| 3.40 | 2735s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 750/1000 | batch 120-day return 7879 | rotating 0.189 | max |theta - start| 6.65 | 2746s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 800/1000 | batch 120-day return 4919 | rotating 0.496 | max |theta - start| 5.00 | 2751s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 800/1000 | batch 120-day return 7105 | rotating 0.467 | max |theta - start| 7.59 | 2758s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 800/1000 | batch 120-day return 4626 | rotating 0.461 | max |theta - start| 7.08 | 2764s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 800/1000 | batch 120-day return 6998 | rotating 0.183 | max |theta - start| 10.79 | 2903s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 850/1000 | batch 120-day return 5405 | rotating 0.512 | max |theta - start| 3.94 | 2904s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 800/1000 | batch 120-day return 6534 | rotating 0.191 | max |theta - start| 6.71 | 2909s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 800/1000 | batch 120-day return 6219 | rotating 0.214 | max |theta - start| 4.11 | 2909s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 850/1000 | batch 120-day return 3035 | rotating 0.497 | max |theta - start| 5.81 | 2920s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 800/1000 | batch 120-day return 6599 | rotating 0.203 | max |theta - start| 6.78 | 2927s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 850/1000 | batch 120-day return 5401 | rotating 0.485 | max |theta - start| 8.31 | 2928s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 850/1000 | batch 120-day return 5008 | rotating 0.453 | max |theta - start| 7.07 | 2935s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 900/1000 | batch 120-day return 5099 | rotating 0.521 | max |theta - start| 4.18 | 3071s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 850/1000 | batch 120-day return 5388 | rotating 0.212 | max |theta - start| 10.77 | 3082s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 850/1000 | batch 120-day return 7039 | rotating 0.184 | max |theta - start| 5.94 | 3087s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 850/1000 | batch 120-day return 6454 | rotating 0.207 | max |theta - start| 5.22 | 3088s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 900/1000 | batch 120-day return 7190 | rotating 0.483 | max |theta - start| 5.94 | 3089s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 900/1000 | batch 120-day return 6815 | rotating 0.477 | max |theta - start| 8.28 | 3097s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 900/1000 | batch 120-day return 7651 | rotating 0.420 | max |theta - start| 7.94 | 3106s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 850/1000 | batch 120-day return 4597 | rotating 0.241 | max |theta - start| 6.67 | 3107s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 950/1000 | batch 120-day return 6107 | rotating 0.507 | max |theta - start| 4.44 | 3239s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 950/1000 | batch 120-day return 4977 | rotating 0.501 | max |theta - start| 5.84 | 3257s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 900/1000 | batch 120-day return 7103 | rotating 0.183 | max |theta - start| 10.75 | 3260s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 900/1000 | batch 120-day return 7212 | rotating 0.178 | max |theta - start| 5.67 | 3265s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 900/1000 | batch 120-day return 6878 | rotating 0.202 | max |theta - start| 5.34 | 3265s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 950/1000 | batch 120-day return 6790 | rotating 0.450 | max |theta - start| 8.24 | 3266s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 950/1000 | batch 120-day return 3709 | rotating 0.469 | max |theta - start| 7.89 | 3276s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 900/1000 | batch 120-day return 7076 | rotating 0.201 | max |theta - start| 6.79 | 3286s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] update 1000/1000 | batch 120-day return 5213 | rotating 0.504 | max |theta - start| 4.58 | 3407s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] update 1000/1000 | batch 120-day return 3549 | rotating 0.500 | max |theta - start| 5.73 | 3425s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] update 1000/1000 | batch 120-day return 5218 | rotating 0.461 | max |theta - start| 8.20 | 3437s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 950/1000 | batch 120-day return 5449 | rotating 0.213 | max |theta - start| 10.73 | 3438s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 950/1000 | batch 120-day return 7774 | rotating 0.167 | max |theta - start| 7.44 | 3443s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 950/1000 | batch 120-day return 6775 | rotating 0.203 | max |theta - start| 5.77 | 3444s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] update 1000/1000 | batch 120-day return 4393 | rotating 0.461 | max |theta - start| 7.83 | 3447s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 950/1000 | batch 120-day return 6102 | rotating 0.209 | max |theta - start| 7.25 | 3466s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] validation greedy: payoff 6633.6, Followers at the end 0.33, rotating share 0.217
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] validation greedy: payoff 6608.3, Followers at the end 0.33, rotating share 0.193
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] validation greedy: payoff 6836.7, Followers at the end 0.34, rotating share 0.195
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] validation greedy: payoff 6464.1, Followers at the end 0.30, rotating share 0.249
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] validation sample: payoff 5166.2, Followers at the end 0.05, rotating share 0.511
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed1] done in 3580s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 0/1000 | batch 120-day return 4633 | rotating 0.238 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] validation sample: payoff 5188.7, Followers at the end 0.05, rotating share 0.499
+[community_rl_v07125_lam0000_eps010_initneutral_lr0.5_seed0] done in 3599s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 0/1000 | batch 120-day return 6082 | rotating 0.226 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] validation sample: payoff 5782.1, Followers at the end 0.06, rotating share 0.460
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1] done in 3613s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] update 1000/1000 | batch 120-day return 4866 | rotating 0.224 | max |theta - start| 10.70 | 3616s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 0/1000 | batch 120-day return 4633 | rotating 0.238 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] validation sample: payoff 5894.5, Followers at the end 0.06, rotating share 0.441
+[community_rl_v07125_lam0000_eps010_initneutral_lr2_seed0] done in 3621s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] update 1000/1000 | batch 120-day return 7297 | rotating 0.180 | max |theta - start| 6.68 | 3622s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] update 1000/1000 | batch 120-day return 8054 | rotating 0.188 | max |theta - start| 6.25 | 3623s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 0/1000 | batch 120-day return 6082 | rotating 0.226 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] update 1000/1000 | batch 120-day return 5959 | rotating 0.210 | max |theta - start| 7.37 | 3645s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] validation greedy: payoff 7030.3, Followers at the end 0.40, rotating share 0.144
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] validation greedy: payoff 6661.4, Followers at the end 0.38, rotating share 0.161
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] validation greedy: payoff 7043.2, Followers at the end 0.41, rotating share 0.127
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] validation greedy: payoff 6977.7, Followers at the end 0.41, rotating share 0.126
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 50/1000 | batch 120-day return 5376 | rotating 0.233 | max |theta - start| 0.87 | 180s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 50/1000 | batch 120-day return 4538 | rotating 0.245 | max |theta - start| 2.83 | 180s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 50/1000 | batch 120-day return 5495 | rotating 0.221 | max |theta - start| 4.13 | 179s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] validation sample: payoff 6250.1, Followers at the end 0.23, rotating share 0.201
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed0] done in 3796s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 0/1000 | batch 120-day return 2367 | rotating 0.500 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] validation sample: payoff 6488.3, Followers at the end 0.26, rotating share 0.197
+[community_rl_v07125_lam0000_eps010_initm2_lr2_seed1] done in 3801s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 50/1000 | batch 120-day return 4150 | rotating 0.249 | max |theta - start| 2.92 | 180s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] validation sample: payoff 6192.7, Followers at the end 0.19, rotating share 0.213
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1] done in 3803s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 0/1000 | batch 120-day return 5389 | rotating 0.501 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 0/1000 | batch 120-day return 2367 | rotating 0.500 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] validation sample: payoff 6100.7, Followers at the end 0.18, rotating share 0.213
+[community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed0] done in 3827s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 0/1000 | batch 120-day return 5389 | rotating 0.501 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 100/1000 | batch 120-day return 3291 | rotating 0.266 | max |theta - start| 3.42 | 357s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 100/1000 | batch 120-day return 5497 | rotating 0.232 | max |theta - start| 1.58 | 356s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 50/1000 | batch 120-day return 5462 | rotating 0.496 | max |theta - start| 1.10 | 171s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 100/1000 | batch 120-day return 5791 | rotating 0.225 | max |theta - start| 5.40 | 355s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 50/1000 | batch 120-day return 3344 | rotating 0.506 | max |theta - start| 0.98 | 171s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 50/1000 | batch 120-day return 4417 | rotating 0.503 | max |theta - start| 5.74 | 170s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 100/1000 | batch 120-day return 5973 | rotating 0.219 | max |theta - start| 6.22 | 356s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 50/1000 | batch 120-day return 3360 | rotating 0.500 | max |theta - start| 3.83 | 170s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 150/1000 | batch 120-day return 4190 | rotating 0.255 | max |theta - start| 4.83 | 535s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 150/1000 | batch 120-day return 3531 | rotating 0.255 | max |theta - start| 2.48 | 533s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 100/1000 | batch 120-day return 3515 | rotating 0.494 | max |theta - start| 2.12 | 340s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 100/1000 | batch 120-day return 4848 | rotating 0.507 | max |theta - start| 1.52 | 340s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 100/1000 | batch 120-day return 4222 | rotating 0.507 | max |theta - start| 5.48 | 338s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 150/1000 | batch 120-day return 4416 | rotating 0.245 | max |theta - start| 5.77 | 533s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 150/1000 | batch 120-day return 5056 | rotating 0.230 | max |theta - start| 5.68 | 535s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 100/1000 | batch 120-day return 5357 | rotating 0.507 | max |theta - start| 4.54 | 339s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 200/1000 | batch 120-day return 5182 | rotating 0.238 | max |theta - start| 5.13 | 720s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 150/1000 | batch 120-day return 3104 | rotating 0.493 | max |theta - start| 1.90 | 515s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 150/1000 | batch 120-day return 3516 | rotating 0.507 | max |theta - start| 4.94 | 512s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 150/1000 | batch 120-day return 2998 | rotating 0.510 | max |theta - start| 1.84 | 515s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 200/1000 | batch 120-day return 5171 | rotating 0.235 | max |theta - start| 3.76 | 719s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 200/1000 | batch 120-day return 4814 | rotating 0.233 | max |theta - start| 6.72 | 718s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 150/1000 | batch 120-day return 3809 | rotating 0.502 | max |theta - start| 4.37 | 512s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 200/1000 | batch 120-day return 4123 | rotating 0.238 | max |theta - start| 6.79 | 720s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 250/1000 | batch 120-day return 5852 | rotating 0.224 | max |theta - start| 4.22 | 903s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 200/1000 | batch 120-day return 3998 | rotating 0.491 | max |theta - start| 2.80 | 688s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 200/1000 | batch 120-day return 3465 | rotating 0.498 | max |theta - start| 4.69 | 684s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 200/1000 | batch 120-day return 3628 | rotating 0.514 | max |theta - start| 1.79 | 687s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 250/1000 | batch 120-day return 4051 | rotating 0.254 | max |theta - start| 5.07 | 900s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 200/1000 | batch 120-day return 4247 | rotating 0.519 | max |theta - start| 5.52 | 683s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 250/1000 | batch 120-day return 5751 | rotating 0.213 | max |theta - start| 7.17 | 899s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 250/1000 | batch 120-day return 3750 | rotating 0.242 | max |theta - start| 8.12 | 902s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 250/1000 | batch 120-day return 5201 | rotating 0.492 | max |theta - start| 2.32 | 862s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 250/1000 | batch 120-day return 3131 | rotating 0.520 | max |theta - start| 2.77 | 859s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 250/1000 | batch 120-day return 3725 | rotating 0.483 | max |theta - start| 5.14 | 856s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 300/1000 | batch 120-day return 6142 | rotating 0.221 | max |theta - start| 4.77 | 1083s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 300/1000 | batch 120-day return 4318 | rotating 0.237 | max |theta - start| 5.46 | 1080s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 250/1000 | batch 120-day return 3572 | rotating 0.522 | max |theta - start| 5.52 | 855s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 300/1000 | batch 120-day return 5461 | rotating 0.215 | max |theta - start| 6.68 | 1079s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 300/1000 | batch 120-day return 4905 | rotating 0.208 | max |theta - start| 8.40 | 1083s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 300/1000 | batch 120-day return 5580 | rotating 0.494 | max |theta - start| 2.43 | 1035s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 300/1000 | batch 120-day return 3914 | rotating 0.508 | max |theta - start| 3.52 | 1031s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 300/1000 | batch 120-day return 5003 | rotating 0.475 | max |theta - start| 5.07 | 1029s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 350/1000 | batch 120-day return 5279 | rotating 0.230 | max |theta - start| 4.45 | 1265s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 300/1000 | batch 120-day return 4583 | rotating 0.524 | max |theta - start| 5.84 | 1025s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 350/1000 | batch 120-day return 4755 | rotating 0.236 | max |theta - start| 5.33 | 1261s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 350/1000 | batch 120-day return 4929 | rotating 0.230 | max |theta - start| 7.28 | 1261s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 350/1000 | batch 120-day return 4996 | rotating 0.212 | max |theta - start| 8.29 | 1266s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 350/1000 | batch 120-day return 3904 | rotating 0.510 | max |theta - start| 1.95 | 1210s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 350/1000 | batch 120-day return 3382 | rotating 0.504 | max |theta - start| 2.87 | 1205s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 350/1000 | batch 120-day return 4237 | rotating 0.473 | max |theta - start| 5.76 | 1205s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 350/1000 | batch 120-day return 3999 | rotating 0.534 | max |theta - start| 6.28 | 1198s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 400/1000 | batch 120-day return 4539 | rotating 0.240 | max |theta - start| 3.53 | 1449s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 400/1000 | batch 120-day return 4809 | rotating 0.231 | max |theta - start| 4.71 | 1444s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 400/1000 | batch 120-day return 5524 | rotating 0.221 | max |theta - start| 7.20 | 1444s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 400/1000 | batch 120-day return 5092 | rotating 0.203 | max |theta - start| 8.00 | 1451s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 400/1000 | batch 120-day return 4131 | rotating 0.502 | max |theta - start| 2.71 | 1383s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 400/1000 | batch 120-day return 3303 | rotating 0.510 | max |theta - start| 2.56 | 1378s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 400/1000 | batch 120-day return 4387 | rotating 0.441 | max |theta - start| 5.82 | 1380s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 400/1000 | batch 120-day return 3481 | rotating 0.564 | max |theta - start| 6.19 | 1368s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 450/1000 | batch 120-day return 4546 | rotating 0.243 | max |theta - start| 4.96 | 1633s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 450/1000 | batch 120-day return 4587 | rotating 0.229 | max |theta - start| 3.75 | 1627s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 450/1000 | batch 120-day return 4746 | rotating 0.245 | max |theta - start| 7.59 | 1626s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 450/1000 | batch 120-day return 4418 | rotating 0.215 | max |theta - start| 7.65 | 1635s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 450/1000 | batch 120-day return 2856 | rotating 0.508 | max |theta - start| 2.75 | 1556s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 450/1000 | batch 120-day return 4059 | rotating 0.494 | max |theta - start| 2.70 | 1562s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 450/1000 | batch 120-day return 4840 | rotating 0.429 | max |theta - start| 5.45 | 1559s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 450/1000 | batch 120-day return 3587 | rotating 0.554 | max |theta - start| 5.97 | 1542s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 500/1000 | batch 120-day return 5173 | rotating 0.227 | max |theta - start| 5.04 | 1822s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 500/1000 | batch 120-day return 5151 | rotating 0.223 | max |theta - start| 5.40 | 1814s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 500/1000 | batch 120-day return 5221 | rotating 0.232 | max |theta - start| 8.14 | 1813s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 500/1000 | batch 120-day return 4338 | rotating 0.233 | max |theta - start| 7.57 | 1824s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 500/1000 | batch 120-day return 5389 | rotating 0.518 | max |theta - start| 2.73 | 1730s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 500/1000 | batch 120-day return 3789 | rotating 0.503 | max |theta - start| 3.41 | 1737s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 500/1000 | batch 120-day return 3815 | rotating 0.452 | max |theta - start| 4.97 | 1736s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 500/1000 | batch 120-day return 3049 | rotating 0.562 | max |theta - start| 6.28 | 1713s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 550/1000 | batch 120-day return 4825 | rotating 0.233 | max |theta - start| 5.77 | 2006s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 550/1000 | batch 120-day return 6172 | rotating 0.217 | max |theta - start| 5.58 | 1997s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 550/1000 | batch 120-day return 4339 | rotating 0.253 | max |theta - start| 8.89 | 1994s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 550/1000 | batch 120-day return 5225 | rotating 0.218 | max |theta - start| 7.86 | 2006s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 550/1000 | batch 120-day return 4157 | rotating 0.514 | max |theta - start| 2.65 | 1901s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 550/1000 | batch 120-day return 3472 | rotating 0.502 | max |theta - start| 3.28 | 1909s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 550/1000 | batch 120-day return 4964 | rotating 0.547 | max |theta - start| 6.44 | 1882s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 550/1000 | batch 120-day return 3187 | rotating 0.447 | max |theta - start| 5.32 | 1910s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 600/1000 | batch 120-day return 4856 | rotating 0.234 | max |theta - start| 5.36 | 2189s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 600/1000 | batch 120-day return 4261 | rotating 0.234 | max |theta - start| 5.16 | 2179s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 600/1000 | batch 120-day return 6429 | rotating 0.224 | max |theta - start| 9.42 | 2175s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 600/1000 | batch 120-day return 4321 | rotating 0.225 | max |theta - start| 7.35 | 2189s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 600/1000 | batch 120-day return 3979 | rotating 0.518 | max |theta - start| 3.32 | 2073s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 600/1000 | batch 120-day return 4298 | rotating 0.552 | max |theta - start| 6.31 | 2051s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 600/1000 | batch 120-day return 4280 | rotating 0.511 | max |theta - start| 3.67 | 2082s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 600/1000 | batch 120-day return 4342 | rotating 0.435 | max |theta - start| 5.41 | 2084s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 650/1000 | batch 120-day return 4533 | rotating 0.245 | max |theta - start| 5.45 | 2372s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 650/1000 | batch 120-day return 3906 | rotating 0.246 | max |theta - start| 5.06 | 2362s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 650/1000 | batch 120-day return 5792 | rotating 0.229 | max |theta - start| 9.34 | 2357s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 650/1000 | batch 120-day return 4323 | rotating 0.221 | max |theta - start| 7.52 | 2375s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 650/1000 | batch 120-day return 3265 | rotating 0.520 | max |theta - start| 3.53 | 2250s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 650/1000 | batch 120-day return 3281 | rotating 0.555 | max |theta - start| 6.48 | 2225s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 650/1000 | batch 120-day return 4065 | rotating 0.513 | max |theta - start| 3.37 | 2260s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 650/1000 | batch 120-day return 4577 | rotating 0.453 | max |theta - start| 5.46 | 2264s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 700/1000 | batch 120-day return 4910 | rotating 0.234 | max |theta - start| 5.43 | 2562s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 700/1000 | batch 120-day return 4131 | rotating 0.239 | max |theta - start| 3.92 | 2552s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 700/1000 | batch 120-day return 4917 | rotating 0.251 | max |theta - start| 9.43 | 2546s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 700/1000 | batch 120-day return 3648 | rotating 0.243 | max |theta - start| 8.13 | 2566s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 700/1000 | batch 120-day return 2568 | rotating 0.553 | max |theta - start| 7.14 | 2403s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 700/1000 | batch 120-day return 3707 | rotating 0.525 | max |theta - start| 3.54 | 2431s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 700/1000 | batch 120-day return 3967 | rotating 0.509 | max |theta - start| 3.01 | 2441s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 700/1000 | batch 120-day return 4417 | rotating 0.453 | max |theta - start| 5.41 | 2447s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 750/1000 | batch 120-day return 3868 | rotating 0.254 | max |theta - start| 6.20 | 2754s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 750/1000 | batch 120-day return 4482 | rotating 0.240 | max |theta - start| 4.03 | 2743s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 750/1000 | batch 120-day return 3454 | rotating 0.290 | max |theta - start| 9.43 | 2734s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 750/1000 | batch 120-day return 5479 | rotating 0.215 | max |theta - start| 7.88 | 2757s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 750/1000 | batch 120-day return 3193 | rotating 0.556 | max |theta - start| 7.04 | 2580s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 750/1000 | batch 120-day return 3981 | rotating 0.524 | max |theta - start| 3.42 | 2611s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 750/1000 | batch 120-day return 3813 | rotating 0.514 | max |theta - start| 2.92 | 2622s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 750/1000 | batch 120-day return 3981 | rotating 0.450 | max |theta - start| 7.14 | 2629s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 800/1000 | batch 120-day return 4489 | rotating 0.250 | max |theta - start| 5.82 | 2945s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 800/1000 | batch 120-day return 4839 | rotating 0.226 | max |theta - start| 5.53 | 2933s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 800/1000 | batch 120-day return 4558 | rotating 0.270 | max |theta - start| 9.60 | 2922s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 800/1000 | batch 120-day return 5026 | rotating 0.224 | max |theta - start| 8.05 | 2949s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 800/1000 | batch 120-day return 3890 | rotating 0.532 | max |theta - start| 6.93 | 2758s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 800/1000 | batch 120-day return 3969 | rotating 0.517 | max |theta - start| 3.09 | 2791s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 800/1000 | batch 120-day return 3558 | rotating 0.522 | max |theta - start| 2.78 | 2803s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 800/1000 | batch 120-day return 3566 | rotating 0.453 | max |theta - start| 7.02 | 2812s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 850/1000 | batch 120-day return 5186 | rotating 0.229 | max |theta - start| 5.54 | 3136s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 850/1000 | batch 120-day return 5708 | rotating 0.244 | max |theta - start| 9.53 | 3110s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 850/1000 | batch 120-day return 4758 | rotating 0.230 | max |theta - start| 5.34 | 3124s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 850/1000 | batch 120-day return 5322 | rotating 0.219 | max |theta - start| 8.32 | 3139s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 850/1000 | batch 120-day return 3014 | rotating 0.545 | max |theta - start| 7.00 | 2934s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 850/1000 | batch 120-day return 3606 | rotating 0.522 | max |theta - start| 2.74 | 2970s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 850/1000 | batch 120-day return 3226 | rotating 0.515 | max |theta - start| 1.98 | 2981s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 850/1000 | batch 120-day return 4634 | rotating 0.456 | max |theta - start| 6.89 | 2993s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 900/1000 | batch 120-day return 4467 | rotating 0.243 | max |theta - start| 5.48 | 3324s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 900/1000 | batch 120-day return 5225 | rotating 0.258 | max |theta - start| 9.45 | 3296s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 900/1000 | batch 120-day return 4274 | rotating 0.237 | max |theta - start| 5.16 | 3313s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 900/1000 | batch 120-day return 3080 | rotating 0.554 | max |theta - start| 6.89 | 3110s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 900/1000 | batch 120-day return 5826 | rotating 0.210 | max |theta - start| 8.04 | 3328s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 900/1000 | batch 120-day return 3372 | rotating 0.524 | max |theta - start| 2.63 | 3148s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 900/1000 | batch 120-day return 3851 | rotating 0.510 | max |theta - start| 3.02 | 3160s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 900/1000 | batch 120-day return 3848 | rotating 0.439 | max |theta - start| 7.18 | 3173s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 950/1000 | batch 120-day return 5484 | rotating 0.232 | max |theta - start| 5.75 | 3511s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 950/1000 | batch 120-day return 4775 | rotating 0.277 | max |theta - start| 9.37 | 3480s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 950/1000 | batch 120-day return 4537 | rotating 0.236 | max |theta - start| 4.87 | 3499s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 950/1000 | batch 120-day return 3233 | rotating 0.555 | max |theta - start| 6.74 | 3282s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 950/1000 | batch 120-day return 4103 | rotating 0.530 | max |theta - start| 3.11 | 3324s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 950/1000 | batch 120-day return 4152 | rotating 0.508 | max |theta - start| 3.10 | 3336s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 950/1000 | batch 120-day return 5240 | rotating 0.228 | max |theta - start| 8.09 | 3514s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 950/1000 | batch 120-day return 3787 | rotating 0.441 | max |theta - start| 7.08 | 3351s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] update 1000/1000 | batch 120-day return 5673 | rotating 0.246 | max |theta - start| 9.43 | 3666s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] update 1000/1000 | batch 120-day return 4655 | rotating 0.234 | max |theta - start| 5.91 | 3700s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] update 1000/1000 | batch 120-day return 5493 | rotating 0.540 | max |theta - start| 6.61 | 3458s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] update 1000/1000 | batch 120-day return 6227 | rotating 0.206 | max |theta - start| 6.00 | 3688s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] update 1000/1000 | batch 120-day return 5148 | rotating 0.519 | max |theta - start| 3.35 | 3502s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] update 1000/1000 | batch 120-day return 3630 | rotating 0.508 | max |theta - start| 3.41 | 3516s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] update 1000/1000 | batch 120-day return 5854 | rotating 0.222 | max |theta - start| 8.31 | 3705s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] update 1000/1000 | batch 120-day return 4071 | rotating 0.432 | max |theta - start| 6.96 | 3534s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] validation greedy: payoff 5464.4, Followers at the end 0.28, rotating share 0.241
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] validation greedy: payoff 4408.0, Followers at the end 0.06, rotating share 0.566
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] validation greedy: payoff 5495.3, Followers at the end 0.38, rotating share 0.156
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] validation greedy: payoff 5560.0, Followers at the end 0.38, rotating share 0.153
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] validation greedy: payoff 4073.6, Followers at the end 0.06, rotating share 0.567
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] validation greedy: payoff 5363.8, Followers at the end 0.26, rotating share 0.274
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] validation greedy: payoff 5472.7, Followers at the end 0.34, rotating share 0.176
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] validation greedy: payoff 5286.4, Followers at the end 0.32, rotating share 0.195
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] validation sample: payoff 4152.3, Followers at the end 0.05, rotating share 0.550
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed1] done in 3637s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 0/1000 | batch 120-day return 1918 | rotating 0.288 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] validation sample: payoff 5327.2, Followers at the end 0.20, rotating share 0.253
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed0] done in 3857s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 0/1000 | batch 120-day return 2728 | rotating 0.276 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] validation sample: payoff 5060.2, Followers at the end 0.18, rotating share 0.231
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed0] done in 3895s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 0/1000 | batch 120-day return 1918 | rotating 0.288 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] validation sample: payoff 5182.5, Followers at the end 0.19, rotating share 0.223
+[community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1] done in 3882s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] validation sample: payoff 3976.9, Followers at the end 0.06, rotating share 0.521
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed1] done in 3683s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 0/1000 | batch 120-day return 2728 | rotating 0.276 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 0/1000 | batch 120-day return 932 | rotating 0.502 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] validation sample: payoff 4076.0, Followers at the end 0.06, rotating share 0.505
+[community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0] done in 3703s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 0/1000 | batch 120-day return 1214 | rotating 0.502 | max |theta - start| 0.00 | 4s
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] validation sample: payoff 5352.2, Followers at the end 0.22, rotating share 0.226
+[community_rl_v07125_lam0025_eps010_initm2_lr2_seed1] done in 3898s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 0/1000 | batch 120-day return 932 | rotating 0.502 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] validation sample: payoff 4148.6, Followers at the end 0.07, rotating share 0.431
+[community_rl_v07125_lam0025_eps010_initneutral_lr2_seed0] done in 3723s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 0/1000 | batch 120-day return 1214 | rotating 0.502 | max |theta - start| 0.00 | 3s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 50/1000 | batch 120-day return 2485 | rotating 0.279 | max |theta - start| 1.39 | 192s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 50/1000 | batch 120-day return 2654 | rotating 0.273 | max |theta - start| 0.77 | 191s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 50/1000 | batch 120-day return 1621 | rotating 0.504 | max |theta - start| 0.74 | 182s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 50/1000 | batch 120-day return 2631 | rotating 0.282 | max |theta - start| 2.17 | 192s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 50/1000 | batch 120-day return 2839 | rotating 0.274 | max |theta - start| 1.73 | 191s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 50/1000 | batch 120-day return 1751 | rotating 0.504 | max |theta - start| 0.93 | 184s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 50/1000 | batch 120-day return 2117 | rotating 0.508 | max |theta - start| 3.24 | 181s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 50/1000 | batch 120-day return 1253 | rotating 0.497 | max |theta - start| 4.34 | 182s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 100/1000 | batch 120-day return 1106 | rotating 0.504 | max |theta - start| 1.20 | 364s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 100/1000 | batch 120-day return 2210 | rotating 0.282 | max |theta - start| 1.94 | 385s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 100/1000 | batch 120-day return 2310 | rotating 0.275 | max |theta - start| 1.02 | 382s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 100/1000 | batch 120-day return 2378 | rotating 0.280 | max |theta - start| 4.59 | 384s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 100/1000 | batch 120-day return 2525 | rotating 0.278 | max |theta - start| 3.21 | 383s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 100/1000 | batch 120-day return 1517 | rotating 0.503 | max |theta - start| 1.09 | 369s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 100/1000 | batch 120-day return 1998 | rotating 0.495 | max |theta - start| 5.39 | 363s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 100/1000 | batch 120-day return 1917 | rotating 0.475 | max |theta - start| 5.38 | 365s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 150/1000 | batch 120-day return 1578 | rotating 0.507 | max |theta - start| 2.62 | 551s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 150/1000 | batch 120-day return 2186 | rotating 0.275 | max |theta - start| 2.74 | 582s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 150/1000 | batch 120-day return 1729 | rotating 0.290 | max |theta - start| 2.39 | 578s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 150/1000 | batch 120-day return 3107 | rotating 0.273 | max |theta - start| 4.60 | 580s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 150/1000 | batch 120-day return 1174 | rotating 0.499 | max |theta - start| 2.52 | 558s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 150/1000 | batch 120-day return 1950 | rotating 0.285 | max |theta - start| 3.03 | 579s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 150/1000 | batch 120-day return 1983 | rotating 0.516 | max |theta - start| 6.07 | 548s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 150/1000 | batch 120-day return 1205 | rotating 0.479 | max |theta - start| 5.63 | 552s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 200/1000 | batch 120-day return 2188 | rotating 0.508 | max |theta - start| 2.78 | 733s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 200/1000 | batch 120-day return 3453 | rotating 0.260 | max |theta - start| 3.30 | 774s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 200/1000 | batch 120-day return 2767 | rotating 0.271 | max |theta - start| 3.10 | 770s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 200/1000 | batch 120-day return 1993 | rotating 0.501 | max |theta - start| 2.66 | 742s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 200/1000 | batch 120-day return 2078 | rotating 0.536 | max |theta - start| 5.78 | 726s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 200/1000 | batch 120-day return 3361 | rotating 0.266 | max |theta - start| 4.43 | 772s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 200/1000 | batch 120-day return 3227 | rotating 0.267 | max |theta - start| 4.48 | 770s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 200/1000 | batch 120-day return 1736 | rotating 0.483 | max |theta - start| 5.53 | 732s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 250/1000 | batch 120-day return 2433 | rotating 0.508 | max |theta - start| 2.90 | 910s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 250/1000 | batch 120-day return 1585 | rotating 0.541 | max |theta - start| 5.83 | 900s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 250/1000 | batch 120-day return 1668 | rotating 0.488 | max |theta - start| 3.05 | 922s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 250/1000 | batch 120-day return 3559 | rotating 0.257 | max |theta - start| 3.42 | 957s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 250/1000 | batch 120-day return 2589 | rotating 0.272 | max |theta - start| 3.39 | 962s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 250/1000 | batch 120-day return 2573 | rotating 0.269 | max |theta - start| 4.26 | 959s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 250/1000 | batch 120-day return 2580 | rotating 0.472 | max |theta - start| 5.94 | 909s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 250/1000 | batch 120-day return 3083 | rotating 0.261 | max |theta - start| 5.93 | 956s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 300/1000 | batch 120-day return 1413 | rotating 0.513 | max |theta - start| 2.31 | 1085s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 300/1000 | batch 120-day return 1863 | rotating 0.547 | max |theta - start| 6.39 | 1072s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 300/1000 | batch 120-day return 1583 | rotating 0.494 | max |theta - start| 3.21 | 1099s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 300/1000 | batch 120-day return 2096 | rotating 0.482 | max |theta - start| 6.38 | 1084s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 300/1000 | batch 120-day return 2587 | rotating 0.270 | max |theta - start| 4.98 | 1141s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 300/1000 | batch 120-day return 2246 | rotating 0.273 | max |theta - start| 4.72 | 1147s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 300/1000 | batch 120-day return 2946 | rotating 0.264 | max |theta - start| 4.05 | 1144s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 300/1000 | batch 120-day return 3382 | rotating 0.259 | max |theta - start| 6.24 | 1141s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 350/1000 | batch 120-day return 2134 | rotating 0.510 | max |theta - start| 2.22 | 1260s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 350/1000 | batch 120-day return 2300 | rotating 0.539 | max |theta - start| 6.61 | 1244s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 350/1000 | batch 120-day return 1693 | rotating 0.498 | max |theta - start| 3.59 | 1277s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 350/1000 | batch 120-day return 2219 | rotating 0.498 | max |theta - start| 6.16 | 1259s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 350/1000 | batch 120-day return 2377 | rotating 0.276 | max |theta - start| 4.36 | 1326s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 350/1000 | batch 120-day return 3130 | rotating 0.272 | max |theta - start| 5.22 | 1334s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 350/1000 | batch 120-day return 2420 | rotating 0.280 | max |theta - start| 5.80 | 1329s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 350/1000 | batch 120-day return 2313 | rotating 0.276 | max |theta - start| 6.86 | 1325s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 400/1000 | batch 120-day return 911 | rotating 0.513 | max |theta - start| 2.20 | 1435s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 400/1000 | batch 120-day return 1954 | rotating 0.528 | max |theta - start| 6.54 | 1418s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 400/1000 | batch 120-day return 1441 | rotating 0.493 | max |theta - start| 4.16 | 1456s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 400/1000 | batch 120-day return 1044 | rotating 0.494 | max |theta - start| 5.97 | 1435s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 400/1000 | batch 120-day return 2533 | rotating 0.269 | max |theta - start| 5.45 | 1513s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 400/1000 | batch 120-day return 2450 | rotating 0.274 | max |theta - start| 5.07 | 1522s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 400/1000 | batch 120-day return 2547 | rotating 0.282 | max |theta - start| 5.77 | 1516s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 400/1000 | batch 120-day return 1982 | rotating 0.273 | max |theta - start| 7.30 | 1512s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 450/1000 | batch 120-day return 2527 | rotating 0.509 | max |theta - start| 1.84 | 1615s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 450/1000 | batch 120-day return 2748 | rotating 0.542 | max |theta - start| 6.89 | 1595s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 450/1000 | batch 120-day return 2140 | rotating 0.499 | max |theta - start| 4.23 | 1639s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 450/1000 | batch 120-day return 1721 | rotating 0.486 | max |theta - start| 5.82 | 1615s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 450/1000 | batch 120-day return 3428 | rotating 0.259 | max |theta - start| 5.35 | 1703s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 450/1000 | batch 120-day return 3436 | rotating 0.260 | max |theta - start| 5.00 | 1713s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 450/1000 | batch 120-day return 2562 | rotating 0.278 | max |theta - start| 5.71 | 1707s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 450/1000 | batch 120-day return 3127 | rotating 0.258 | max |theta - start| 6.48 | 1702s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 500/1000 | batch 120-day return 2255 | rotating 0.503 | max |theta - start| 1.92 | 1797s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 500/1000 | batch 120-day return 1344 | rotating 0.537 | max |theta - start| 6.78 | 1774s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 500/1000 | batch 120-day return 1183 | rotating 0.496 | max |theta - start| 4.35 | 1824s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 500/1000 | batch 120-day return 1572 | rotating 0.475 | max |theta - start| 5.78 | 1798s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 500/1000 | batch 120-day return 1873 | rotating 0.275 | max |theta - start| 5.52 | 1894s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 500/1000 | batch 120-day return 2988 | rotating 0.260 | max |theta - start| 4.88 | 1905s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 500/1000 | batch 120-day return 2485 | rotating 0.277 | max |theta - start| 5.66 | 1898s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 500/1000 | batch 120-day return 2646 | rotating 0.267 | max |theta - start| 7.19 | 1893s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 550/1000 | batch 120-day return 996 | rotating 0.509 | max |theta - start| 2.90 | 1974s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 550/1000 | batch 120-day return 2074 | rotating 0.544 | max |theta - start| 6.63 | 1949s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 550/1000 | batch 120-day return 1347 | rotating 0.478 | max |theta - start| 5.85 | 1975s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 550/1000 | batch 120-day return 1586 | rotating 0.490 | max |theta - start| 4.34 | 2003s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 550/1000 | batch 120-day return 2171 | rotating 0.272 | max |theta - start| 4.77 | 2082s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 550/1000 | batch 120-day return 2866 | rotating 0.268 | max |theta - start| 5.29 | 2093s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 550/1000 | batch 120-day return 2665 | rotating 0.274 | max |theta - start| 5.61 | 2086s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 550/1000 | batch 120-day return 2549 | rotating 0.270 | max |theta - start| 6.33 | 2080s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 600/1000 | batch 120-day return 2029 | rotating 0.509 | max |theta - start| 3.10 | 2153s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 600/1000 | batch 120-day return 1737 | rotating 0.537 | max |theta - start| 6.49 | 2126s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 600/1000 | batch 120-day return 1423 | rotating 0.465 | max |theta - start| 5.82 | 2154s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 600/1000 | batch 120-day return 1514 | rotating 0.500 | max |theta - start| 4.19 | 2184s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 600/1000 | batch 120-day return 1836 | rotating 0.279 | max |theta - start| 4.72 | 2270s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 600/1000 | batch 120-day return 2716 | rotating 0.266 | max |theta - start| 5.63 | 2268s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 600/1000 | batch 120-day return 2875 | rotating 0.258 | max |theta - start| 5.44 | 2284s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 600/1000 | batch 120-day return 2374 | rotating 0.265 | max |theta - start| 5.55 | 2276s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 650/1000 | batch 120-day return 1982 | rotating 0.517 | max |theta - start| 3.72 | 2331s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 650/1000 | batch 120-day return 2320 | rotating 0.552 | max |theta - start| 6.29 | 2300s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 650/1000 | batch 120-day return 1580 | rotating 0.449 | max |theta - start| 5.63 | 2333s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 650/1000 | batch 120-day return 1460 | rotating 0.492 | max |theta - start| 4.08 | 2364s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 650/1000 | batch 120-day return 2675 | rotating 0.262 | max |theta - start| 5.38 | 2456s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 650/1000 | batch 120-day return 2599 | rotating 0.265 | max |theta - start| 5.54 | 2453s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 650/1000 | batch 120-day return 2732 | rotating 0.272 | max |theta - start| 5.42 | 2472s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 650/1000 | batch 120-day return 2799 | rotating 0.263 | max |theta - start| 5.49 | 2463s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 700/1000 | batch 120-day return 2279 | rotating 0.520 | max |theta - start| 4.41 | 2506s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 700/1000 | batch 120-day return 1865 | rotating 0.561 | max |theta - start| 6.35 | 2473s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 700/1000 | batch 120-day return 2160 | rotating 0.439 | max |theta - start| 5.85 | 2509s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 700/1000 | batch 120-day return 2229 | rotating 0.486 | max |theta - start| 4.09 | 2541s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 700/1000 | batch 120-day return 2713 | rotating 0.256 | max |theta - start| 5.50 | 2640s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 700/1000 | batch 120-day return 3372 | rotating 0.256 | max |theta - start| 3.96 | 2638s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 700/1000 | batch 120-day return 1866 | rotating 0.277 | max |theta - start| 5.36 | 2658s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 700/1000 | batch 120-day return 2755 | rotating 0.265 | max |theta - start| 5.44 | 2648s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 750/1000 | batch 120-day return 1772 | rotating 0.570 | max |theta - start| 6.69 | 2644s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 750/1000 | batch 120-day return 1199 | rotating 0.530 | max |theta - start| 4.21 | 2680s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 750/1000 | batch 120-day return 1395 | rotating 0.451 | max |theta - start| 5.47 | 2685s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 750/1000 | batch 120-day return 1071 | rotating 0.495 | max |theta - start| 4.35 | 2718s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 750/1000 | batch 120-day return 3214 | rotating 0.248 | max |theta - start| 4.99 | 2825s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 750/1000 | batch 120-day return 2805 | rotating 0.262 | max |theta - start| 4.01 | 2822s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 750/1000 | batch 120-day return 2710 | rotating 0.264 | max |theta - start| 5.31 | 2833s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 750/1000 | batch 120-day return 2827 | rotating 0.275 | max |theta - start| 5.61 | 2844s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 800/1000 | batch 120-day return 3487 | rotating 0.548 | max |theta - start| 6.55 | 2815s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 800/1000 | batch 120-day return 2312 | rotating 0.524 | max |theta - start| 4.55 | 2854s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 800/1000 | batch 120-day return 2471 | rotating 0.422 | max |theta - start| 5.71 | 2861s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 800/1000 | batch 120-day return 1207 | rotating 0.495 | max |theta - start| 4.31 | 2895s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 800/1000 | batch 120-day return 2203 | rotating 0.271 | max |theta - start| 3.79 | 3008s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 800/1000 | batch 120-day return 3016 | rotating 0.264 | max |theta - start| 4.35 | 3005s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 800/1000 | batch 120-day return 2854 | rotating 0.248 | max |theta - start| 5.23 | 3017s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 800/1000 | batch 120-day return 2904 | rotating 0.266 | max |theta - start| 5.32 | 3029s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 850/1000 | batch 120-day return 2836 | rotating 0.531 | max |theta - start| 6.38 | 2987s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 850/1000 | batch 120-day return 2080 | rotating 0.524 | max |theta - start| 4.52 | 3027s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 850/1000 | batch 120-day return 1913 | rotating 0.424 | max |theta - start| 5.56 | 3037s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 850/1000 | batch 120-day return 2201 | rotating 0.497 | max |theta - start| 4.30 | 3070s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 850/1000 | batch 120-day return 2204 | rotating 0.271 | max |theta - start| 2.63 | 3189s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 850/1000 | batch 120-day return 2848 | rotating 0.274 | max |theta - start| 5.58 | 3185s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 900/1000 | batch 120-day return 30 | rotating 0.555 | max |theta - start| 6.20 | 3154s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 850/1000 | batch 120-day return 3588 | rotating 0.239 | max |theta - start| 5.15 | 3200s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 850/1000 | batch 120-day return 4396 | rotating 0.245 | max |theta - start| 5.16 | 3211s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 900/1000 | batch 120-day return 879 | rotating 0.529 | max |theta - start| 4.49 | 3196s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 900/1000 | batch 120-day return 1986 | rotating 0.424 | max |theta - start| 5.31 | 3209s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 900/1000 | batch 120-day return 1506 | rotating 0.502 | max |theta - start| 4.70 | 3242s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 900/1000 | batch 120-day return 2356 | rotating 0.266 | max |theta - start| 3.22 | 3369s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 950/1000 | batch 120-day return 2632 | rotating 0.531 | max |theta - start| 10.58 | 3322s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 900/1000 | batch 120-day return 2488 | rotating 0.282 | max |theta - start| 6.37 | 3364s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 950/1000 | batch 120-day return 1348 | rotating 0.533 | max |theta - start| 4.50 | 3365s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 900/1000 | batch 120-day return 2156 | rotating 0.265 | max |theta - start| 5.33 | 3380s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 900/1000 | batch 120-day return 1733 | rotating 0.283 | max |theta - start| 4.88 | 3392s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 950/1000 | batch 120-day return 2246 | rotating 0.423 | max |theta - start| 5.54 | 3383s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 950/1000 | batch 120-day return 2760 | rotating 0.503 | max |theta - start| 5.11 | 3415s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] update 1000/1000 | batch 120-day return 1203 | rotating 0.523 | max |theta - start| 10.58 | 3489s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] update 1000/1000 | batch 120-day return 1248 | rotating 0.537 | max |theta - start| 4.30 | 3533s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 950/1000 | batch 120-day return 4082 | rotating 0.242 | max |theta - start| 4.14 | 3548s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 950/1000 | batch 120-day return 3775 | rotating 0.250 | max |theta - start| 7.59 | 3543s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 950/1000 | batch 120-day return 2690 | rotating 0.263 | max |theta - start| 6.35 | 3560s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 950/1000 | batch 120-day return 2815 | rotating 0.262 | max |theta - start| 5.17 | 3571s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] update 1000/1000 | batch 120-day return 1081 | rotating 0.424 | max |theta - start| 5.84 | 3556s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] update 1000/1000 | batch 120-day return 1514 | rotating 0.503 | max |theta - start| 5.06 | 3587s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] validation greedy: payoff 3241.0, Followers at the end 0.20, rotating share 0.301
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] validation greedy: payoff 2695.4, Followers at the end 0.15, rotating share 0.425
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] validation greedy: payoff 3097.7, Followers at the end 0.26, rotating share 0.241
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] validation greedy: payoff 3128.3, Followers at the end 0.18, rotating share 0.313
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] validation sample: payoff 2049.7, Followers at the end 0.07, rotating share 0.508
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0] done in 3662s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] validation sample: payoff 1992.4, Followers at the end 0.07, rotating share 0.530
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed0] done in 3702s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] update 1000/1000 | batch 120-day return 2512 | rotating 0.267 | max |theta - start| 4.34 | 3727s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] update 1000/1000 | batch 120-day return 2728 | rotating 0.271 | max |theta - start| 7.33 | 3721s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] update 1000/1000 | batch 120-day return 2731 | rotating 0.257 | max |theta - start| 6.35 | 3737s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] update 1000/1000 | batch 120-day return 2363 | rotating 0.275 | max |theta - start| 4.72 | 3748s
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] validation sample: payoff 2061.4, Followers at the end 0.08, rotating share 0.418
+[community_rl_v07125_lam0100_eps010_initneutral_lr2_seed1] done in 3727s
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] validation sample: payoff 1796.7, Followers at the end 0.07, rotating share 0.508
+[community_rl_v07125_lam0100_eps010_initneutral_lr0.5_seed1] done in 3757s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] validation greedy: payoff 3437.4, Followers at the end 0.33, rotating share 0.193
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] validation greedy: payoff 3371.7, Followers at the end 0.30, rotating share 0.210
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] validation greedy: payoff 3368.9, Followers at the end 0.31, rotating share 0.206
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] validation greedy: payoff 3405.9, Followers at the end 0.32, rotating share 0.191
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] validation sample: payoff 2776.6, Followers at the end 0.18, rotating share 0.263
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1] done in 3893s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] validation sample: payoff 2929.8, Followers at the end 0.20, rotating share 0.270
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed1] done in 3886s
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] validation sample: payoff 2907.9, Followers at the end 0.22, rotating share 0.252
+[community_rl_v07125_lam0100_eps010_initm2_lr2_seed0] done in 3902s
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] validation sample: payoff 2702.2, Followers at the end 0.17, rotating share 0.268
+[community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed0] done in 3913s
+[eval v07125_lam0000_eps010] chosen on validation: community_rl_v07125_lam0000_eps010_initneutral_lr2_seed1 greedy (val payoff 6836.7 among 8)
+[eval v07125_lam0025_eps010] chosen on validation: community_rl_v07125_lam0025_eps010_initm2_lr0.5_seed1 greedy (val payoff 5560.0 among 8)
+[eval v07125_lam0000_eps010] chosen on validation: community_rl_v07125_lam0000_eps010_initm2_lr0.5_seed1 greedy (val payoff 7043.2 among 8)
+[eval v07125_lam0025_eps010] chosen on validation: community_rl_v07125_lam0025_eps010_initneutral_lr0.5_seed0 greedy (val payoff 5363.8 among 8)
+[eval v07125_lam0025_eps010] mean payoff 5650.2 on 1000 runs
+[eval v07125_lam0100_eps010] chosen on validation: community_rl_v07125_lam0100_eps010_initm2_lr0.5_seed1 greedy (val payoff 3437.4 among 8)
+[eval v07125_lam0000_eps010] mean payoff 7025.8 on 1000 runs
+[eval v07125_lam0100_eps010] chosen on validation: community_rl_v07125_lam0100_eps010_initneutral_lr2_seed0 greedy (val payoff 3241.0 among 8)
+[eval v07125_lam0025_eps010] mean payoff 5963.9 on 1000 runs
+[eval v07125_lam0000_eps010] mean payoff 7112.1 on 1000 runs
+[eval v07125_lam0100_eps010] mean payoff 2926.2 on 1000 runs
+[eval v07125_lam0100_eps010] mean payoff 3299.1 on 1000 runs

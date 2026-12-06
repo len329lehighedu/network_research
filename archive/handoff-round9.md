@@ -5,7 +5,7 @@ Not committed. Le Minh commits himself; nothing from Round 8 or 9 is committed y
 
 ## Where we are
 
-- Wayne's Round 9 email (reply to the Round 8 results email, pasted 2026-11-26) asked for four steps. All four are done, plus an exploration of why rotation wins at high v.
+- The professor's Round 9 email (reply to the Round 8 results email, pasted 2026-11-26) asked for four steps. All four are done, plus an exploration of why rotation wins at high v.
 - **Report 9 is written:** `reports/report9-pure-nash-benchmark-and-self-deciders.md`. `reports/README.md` now has rows for Reports 8 and 9.
 - **Figures 1–5 are in `figures/outline/`.**
   - Figures 2–5 have one panel per row. Figure 5 is 10 × 11 inches.
@@ -13,9 +13,9 @@ Not committed. Le Minh commits himself; nothing from Round 8 or 9 is committed y
   - Every script saves straight to `figures/outline/`.
   - The old PNGs are backed up in the session scratchpad only. The old `figures/fig3_follower_share_payoff.png` at the top level is left in place.
 - **Email draft:** `email-round9-draft.md`, at the repo root and untracked. Le Minh is still editing it. Proposed text not yet applied is in "Pending email edits" below.
-- **Next:** finish the email (step 3 and exploration wording, step 2 setup wording, Figure 5 caption), add Figure 5 to the figure document shared with Wayne, then send.
+- **Next:** finish the email (step 3 and exploration wording, step 2 setup wording, Figure 5 caption), add Figure 5 to the figure document shared with the professor, then send.
 
-## Wayne's Round 9 requests (verbatim summary)
+## The professor's Round 9 requests (verbatim summary)
 
 1. Check the v values on the 200-person network (0.75 v_dom = 0.07125, not 0.135) and the identical rotation follower shares at v/v_dom = 0, 0.25, 0.5; confirm v enters the payoffs people compare.
 2. Add a pure Nash benchmark without RL (pick a pure NE each day, e.g. at random, send it the same way), under V1 and V3.
@@ -31,7 +31,7 @@ Not committed. Le Minh commits himself; nothing from Round 8 or 9 is committed y
   - The 0.135 was a typo in Le Minh's own Round 8 email; the runs used 0.07125.
 - **Step 2.**
   - Random pure Nash (fair-coin draw, then the same `best_response_repair`, sent the same way) equals RL at every v. RL − Random NE runs from −7 to +9, and every CI contains 0 except V3 at v = 0 (−4 [−8, −1]).
-  - The learned lottery adds nothing measurable. Naming question for Wayne: call it an "equilibrium-repaired recommender"?
+  - The learned lottery adds nothing measurable. Naming question for the professor: call it an "equilibrium-repaired recommender"?
 - **Step 3.**
   - The recommender knows the S rule (`predicted_self`) and labels people on informative days (signal ≠ predicted_self). S labels are held fixed and the rest are repaired.
   - Variants: as specified (labels never lapse), plus labels lapsing after 1, 2 or 3 days (chosen before any run).

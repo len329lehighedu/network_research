@@ -1,0 +1,7 @@
+--v 0.0475 --lam 0 --m 1 --n-star 2.20
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2

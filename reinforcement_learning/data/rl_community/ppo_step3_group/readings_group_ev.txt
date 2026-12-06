@@ -1,0 +1,4 @@
+GE1     EV, last 50 updates, mean of 4 seeds: lam0 0.97 | lam0.025 0.95 | lam0.05 0.94 | lam0.1 0.89
+GN      EV, last 50 updates, mean of 4 seeds: lam0 0.97 | lam0.025 0.95 | lam0.05 0.93 | lam0.1 0.88
+own E1  EV, last 50 updates, mean of 4 seeds: lam0 0.94 | lam0.025 0.90 | lam0.05 0.87 | lam0.1 0.79
+own N   EV, last 50 updates, mean of 4 seeds: lam0 0.94 | lam0.025 0.90 | lam0.05 0.86 | lam0.1 0.78

@@ -4,14 +4,14 @@ Read this first in a new session, together with `CLAUDE.md`, `reports/report10-l
 
 ## Where we are
 
-- Wayne's Round 10 email (his reply to the Round 9 results email; log PDF copy (4), pp. 53–54) asked for four steps. **All four are done.** The question about the RL Follower share at 0.25 v_dom is also answered.
+- The professor's Round 10 email (his reply to the Round 9 results email; log PDF copy (4), pp. 53–54) asked for four steps. **All four are done.** The question about the RL Follower share at 0.25 v_dom is also answered.
 - **Everything is committed.** Le Minh committed all of it himself in `c2caf1c report 10`: code, data, logs, figures, Report 10 and `email-round10-draft.md`. The working tree was clean afterwards.
   - The heading "Code changes this round (uncommitted)" in Report 10 is now stale. It has not been edited.
 - **Report 10 is written:** `reports/report10-long-horizon-p-rule-and-switch-rl.md`. It has a row in `reports/README.md`.
 - **Email.** `email-round10-draft.md` is my full draft. Le Minh wrote his own version in his email client, based on it.
   - Whether it has been sent is unknown. **Ask Le Minh** before working on it.
   - In my last review of his pasted version, every table number matched. The fixes below were still open.
-- **Figure document shared with Wayne.** Le Minh still has to update Figures 2, 5 and 6 and add the step 1 and step 2 figures, with the new captions. These are in Report 10, step 4.
+- **Figure document shared with the professor.** Le Minh still has to update Figures 2, 5 and 6 and add the step 1 and step 2 figures, with the new captions. These are in Report 10, step 4.
 
 ### Open fixes for Le Minh's email (from my last review)
 
@@ -27,7 +27,7 @@ Read this first in a new session, together with `CLAUDE.md`, `reports/report10-l
    > In short: (1) rotation's lead over pure Nash does not fade over 42 days; (2) the p-rule never comes close to rotation, and its own lead fades; (3) RL does not beat the best fixed p. The room is in rotation's timing, not in sending some attenders home.
 6. **Attachments:** attach the step 1 figure (`figures/sub_fig/fig_long_horizon_v3.png`) and the step 2 figure (`figures/sub_fig/fig_switch_grid_v3.png`), not only Figures 2, 5 and 6.
 
-## Wayne's Round 10 requests (summary)
+## The professor's Round 10 requests (summary)
 
 1. **Step 1.** Under V3 on 200 people, at 0.5 and 0.75 v_dom, run rotation and pure Nash for 42 days. Plot the cumulative payoff gap and the Follower share over time. Does rotation's lead fade once its Followers leave?
 2. **Step 2.** The p-rule: take the day's pure Nash profile, and switch each person told A to H with probability p, for p in [0, 1].
@@ -82,12 +82,12 @@ All of these are in Report 10. The setting is 200 people, 20 worlds × 50 paired
   - A Self-decider told H who attends out-earns the neighboring Follower, who is then copied away.
   - Net Follower loss per person-day: 0.0004, 0.0112, 0.0032 and −0.0059 at the four v.
 
-## Questions sent to Wayne (the next direction depends on his answers)
+## Questions sent to the professor (the next direction depends on his answers)
 
 1. **Should the Followers left at the end count?** For example through a longer horizon or a value on the final Follower share. With a fixed 42-day payoff and no such value, spending all Followers early, as rotation does, is optimal. Any RL choosing between rotation and pure Nash would then learn rotation.
 2. **If they count:** the plan is an RL whose daily action is "rotation or pure Nash" in each community. This needs the infected count per community as an input. Because of the noise, it would first be compared with simple rules such as "rotate for T days".
 
-**Still not shown to Wayne:** the Round 9 κ = 2 case-price exploration (+40 [27, 54] at 0.75). It was left out of both the Round 9 and the Round 10 emails.
+**Still not shown to the professor:** the Round 9 κ = 2 case-price exploration (+40 [27, 54] at 0.75). It was left out of both the Round 9 and the Round 10 emails.
 
 ## Code (all committed in `c2caf1c`; details in Report 10, "Code changes")
 

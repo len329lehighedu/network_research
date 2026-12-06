@@ -1,0 +1,43 @@
+## Jobs found: 16/16 in reinforcement_learning/data/rl_community/ppo_step3_warmup
+
+## G0 gates
+
+lam0     seed0: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.560 / 0.943 (ref 0.937 - 0.05) OK
+lam0     seed1: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.589 / 0.943 (ref 0.937 - 0.05) OK
+lam0     seed2: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.603 / 0.948 (ref 0.937 - 0.05) OK
+lam0     seed3: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.581 / 0.946 (ref 0.937 - 0.05) OK
+lam0.025 seed0: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.594 / 0.907 (ref 0.905 - 0.05) OK
+lam0.025 seed1: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.600 / 0.906 (ref 0.905 - 0.05) OK
+lam0.025 seed2: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.606 / 0.911 (ref 0.905 - 0.05) OK
+lam0.025 seed3: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.578 / 0.911 (ref 0.905 - 0.05) OK
+lam0.05  seed0: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.599 / 0.869 (ref 0.867 - 0.05) OK
+lam0.05  seed1: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.599 / 0.867 (ref 0.867 - 0.05) OK
+lam0.05  seed2: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.582 / 0.874 (ref 0.867 - 0.05) OK
+lam0.05  seed3: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.595 / 0.873 (ref 0.867 - 0.05) OK
+lam0.1   seed0: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.555 / 0.783 (ref 0.789 - 0.05) OK
+lam0.1   seed1: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.561 / 0.782 (ref 0.789 - 0.05) OK
+lam0.1   seed2: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.558 / 0.798 (ref 0.789 - 0.05) OK
+lam0.1   seed3: first batch = saved update 0 True | policy frozen True | EV first 10 / last 10 0.565 / 0.789 (ref 0.789 - 0.05) OK
+
+G0: PASS (EV ok in 16/16 jobs)
+
+## Gaps A(rotate) - A(stay), 4 seeds pooled, 95% CI by world bootstrap
+
+| lam | E1-N decisions rot / stay | R1: E1-N gap, lam_GAE 0.8 (payoff) | E1-N gap, lam_GAE 1.0 (payoff) | deviation: rotate vs skip, per pre-emptive day | E1-N gap, normalized (SD units) | O0-low gap, lam_GAE 0.8 | O>=1 gap, lam_GAE 0.8 |
+|---|---|---|---|---|---|---|---|
+| 0 | 45814 / 18127 | +1.84 [+0.36, +3.28] | +2.89 [-4.74, +11.04] | +2.34 | +0.03 [+0.00, +0.05] | -2.54 [-2.74, -2.35] | +5.91 [+4.22, +7.69] |
+| 0.025 | 61888 / 24698 | +1.75 [+0.88, +2.64] | +1.77 [-2.75, +7.07] | +2.64 | +0.02 [+0.01, +0.03] | -2.10 [-2.34, -1.88] | +0.97 [-0.61, +2.59] |
+| 0.05 | 77624 / 30779 | +0.24 [-0.54, +1.06] | +1.60 [-3.28, +7.01] | +1.00 | +0.00 [-0.01, +0.01] | -2.17 [-2.45, -1.90] | +0.16 [-1.67, +2.00] |
+| 0.1 | 100437 / 38929 | +0.81 [+0.17, +1.49] | +4.90 [+0.93, +9.03] | +0.95 | +0.01 [+0.00, +0.02] | -1.67 [-1.87, -1.44] | -0.37 [-1.42, +0.59] |
+
+## One PPO step with the warmed critic (mean of the jobs per cell); cold critic (update-0 replay): -0.045 / -0.023 / -0.019 / -0.019, N3.0 drops in 16/16
+
+lam0    : dP(O0 N2.2 / N3.0 / N3.5 / O1 N0) -0.0024 -0.0024 -0.0017 -0.0029 | N3.0 drops in 2/4 | push E1-N / O0-low / O>=1 -0.0014 -0.0031 +0.0092 | kl 0.00111
+lam0.025: dP(O0 N2.2 / N3.0 / N3.5 / O1 N0) -0.0235 -0.0114 -0.0092 -0.0125 | N3.0 drops in 4/4 | push E1-N / O0-low / O>=1 +0.0018 -0.0029 +0.0009 | kl 0.00116
+lam0.05 : dP(O0 N2.2 / N3.0 / N3.5 / O1 N0) -0.0255 -0.0103 -0.0078 -0.0104 | N3.0 drops in 3/4 | push E1-N / O0-low / O>=1 -0.0025 -0.0030 -0.0015 | kl 0.00116
+lam0.1  : dP(O0 N2.2 / N3.0 / N3.5 / O1 N0) -0.0147 -0.0075 -0.0060 -0.0081 | N3.0 drops in 2/4 | push E1-N / O0-low / O>=1 +0.0036 -0.0020 -0.0020 | kl 0.00090
+all jobs: dP -0.0165 -0.0079 -0.0062 -0.0085; N3.0 drops in 11/16
+
+## R1 verdict
+
+E1-N gap CI above 0 / covers 0 / below 0 in 3 / 1 / 0 of 4 cells -> a calibrated critic pulls back toward E1 -> run step 2 (full warm-up train)

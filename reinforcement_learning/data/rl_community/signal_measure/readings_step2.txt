@@ -1,0 +1,35 @@
+# Report 12, step 2: the planner's signal, settings I (true counts) and II (half detected, 2 days late)
+
+Under m1, validation worlds 0-19 x 2 runs, 8 cells pooled (measure_case_signal.py).
+
+| quantity | setting I | setting II |
+|---|---|---|
+| community-days | 307200 | 307200 |
+| mean true count / mean count seen | 0.458 / 0.458 | 0.499 / 0.256 |
+| infected community-days that look empty (true >= 1, O = 0) | 0.0% | 40.3% |
+| community-days with O = 0 | 76.2% | 82.2% |
+| N on O = 0 days: 50/75/90/95/99th pct | 0.48 / 1.44 / 2.20 / 2.64 / 3.48 | 0.32 / 0.80 / 1.28 / 1.56 / 2.20 |
+| O = 0: P(own case within 3 days), all | 0.07 | 0.17 |
+| O = 0: P(own case within 3 days), N in [0, 0.25) | 0.01 (share of O = 0 days 43.4%) | 0.07 (share of O = 0 days 45.1%) |
+| O = 0: P(own case within 3 days), N in [0.25, 0.5) | 0.05 (share of O = 0 days 7.8%) | 0.21 (share of O = 0 days 14.8%) |
+| O = 0: P(own case within 3 days), N in [0.5, 1) | 0.08 (share of O = 0 days 12.4%) | 0.26 (share of O = 0 days 21.6%) |
+| O = 0: P(own case within 3 days), N in [1, 2) | 0.12 (share of O = 0 days 22.7%) | 0.28 (share of O = 0 days 16.8%) |
+| O = 0: P(own case within 3 days), N in [2, 4) | 0.15 (share of O = 0 days 13.5%) | 0.30 (share of O = 0 days 1.7%) |
+| O = 0: P(own case within 3 days), N in [4, inf) | 0.16 (share of O = 0 days 0.3%) | 0.33 (share of O = 0 days 0.0%) |
+| O = 1: P(true >= 2 within 3 days), rising (T > 0) / not | 0.27 / 0.28 | 0.47 / 0.47 |
+| O = 2: P(true >= 3 within 3 days), rising (T > 0) / not | 0.36 / 0.33 | 0.52 / 0.50 |
+
+## What detection costs the case-count rule (eval; each setting picks its own m on validation)
+
+| v/v_dom | lambda | m (I / II) | m - pure Nash, I | m - pure Nash, II | II - I | share of the gain lost | rotating share (I / II) | infected person-days (I / II) | Followers on day 120 (I / II) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.50 | 0 | m1 / m1 | +1702 [+1495, +1902], 20/20 | +1242 [+1048, +1447], 20/20 | -460 [-622, -305], 1/20 | 27% | 0.121 / 0.097 | 199 / 230 | 0.44 / 0.42 |
+| 0.50 | 0.025 | m1 / m1 | +1674 [+1554, +1793], 20/20 | +1133 [+974, +1290], 20/20 | -541 [-706, -376], 2/20 | 32% | 0.170 / 0.129 | 283 / 319 | 0.36 / 0.37 |
+| 0.50 | 0.05 | m1 / m1 | +1570 [+1410, +1727], 20/20 | +940 [+761, +1118], 20/20 | -629 [-798, -462], 1/20 | 40% | 0.208 / 0.155 | 346 / 387 | 0.30 / 0.32 |
+| 0.50 | 0.1 | m1 / m1 | +1144 [+942, +1336], 20/20 | +644 [+491, +794], 20/20 | -500 [-660, -340], 3/20 | 44% | 0.270 / 0.190 | 450 / 481 | 0.23 / 0.27 |
+| 0.75 | 0 | m2 / m1 | +2417 [+2134, +2689], 20/20 | +1896 [+1637, +2140], 20/20 | -521 [-762, -276], 4/20 | 22% | 0.127 / 0.177 | 451 / 482 | 0.41 / 0.35 |
+| 0.75 | 0.025 | m2 / m1 | +2211 [+1966, +2449], 20/20 | +1652 [+1396, +1910], 20/20 | -559 [-792, -331], 3/20 | 25% | 0.148 / 0.206 | 534 / 567 | 0.38 / 0.30 |
+| 0.75 | 0.05 | m1 / m2 | +1760 [+1594, +1935], 20/20 | +1101 [+931, +1274], 20/20 | -659 [-849, -467], 1/20 | 37% | 0.319 / 0.080 | 608 / 656 | 0.22 / 0.45 |
+| 0.75 | 0.1 | m2 / m2 | +1507 [+1410, +1609], 20/20 | +952 [+838, +1061], 20/20 | -555 [-670, -439], 0/20 | 37% | 0.195 / 0.088 | 705 / 738 | 0.32 / 0.45 |
+
+Pure Nash and always rotate (they do not read cases) are identical run for run in the two settings: True

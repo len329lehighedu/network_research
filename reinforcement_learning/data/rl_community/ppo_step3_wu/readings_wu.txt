@@ -1,0 +1,53 @@
+## Runs (final update): keep = row O = 0 of the greedy map rotates somewhere (N grid x follow 0.45 ... 0.95, T 0)
+
+WU    lam0     seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.04 0.21 | rot first20/last20 of policy updates 0.167/0.124 | kl 0.00007 (0.65x lam0.8 cell mean) | EV end of warm-up 0.94 | EV last50 0.94
+WU    lam0     seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.13 | rot first20/last20 of policy updates 0.166/0.128 | kl 0.00008 (0.71x lam0.8 cell mean) | EV end of warm-up 0.94 | EV last50 0.94
+WU    lam0     seed2: KEEP at N [3.5] | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.03 0.21 0.57 | rot first20/last20 of policy updates 0.162/0.121 | kl 0.00011 (1.07x lam0.8 cell mean) | EV end of warm-up 0.95 | EV last50 0.94
+WU    lam0     seed3: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.15 0.67 0.91 | rot first20/last20 of policy updates 0.162/0.127 | kl 0.00011 (1.01x lam0.8 cell mean) | EV end of warm-up 0.95 | EV last50 0.94
+WU    lam0.025 seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.06 0.13 | rot first20/last20 of policy updates 0.211/0.172 | kl 0.00010 (0.69x lam0.8 cell mean) | EV end of warm-up 0.91 | EV last50 0.90
+WU    lam0.025 seed1: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.10 0.46 0.82 | rot first20/last20 of policy updates 0.225/0.171 | kl 0.00008 (0.58x lam0.8 cell mean) | EV end of warm-up 0.91 | EV last50 0.91
+WU    lam0.025 seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 | rot first20/last20 of policy updates 0.205/0.163 | kl 0.00012 (0.79x lam0.8 cell mean) | EV end of warm-up 0.91 | EV last50 0.90
+WU    lam0.025 seed3: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.06 0.35 0.72 | rot first20/last20 of policy updates 0.219/0.177 | kl 0.00010 (0.66x lam0.8 cell mean) | EV end of warm-up 0.91 | EV last50 0.90
+WU    lam0.05  seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 | rot first20/last20 of policy updates 0.266/0.217 | kl 0.00007 (0.56x lam0.8 cell mean) | EV end of warm-up 0.87 | EV last50 0.86
+WU    lam0.05  seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.03 0.15 0.40 | rot first20/last20 of policy updates 0.254/0.216 | kl 0.00012 (0.93x lam0.8 cell mean) | EV end of warm-up 0.87 | EV last50 0.86
+WU    lam0.05  seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.04 | rot first20/last20 of policy updates 0.242/0.208 | kl 0.00011 (0.84x lam0.8 cell mean) | EV end of warm-up 0.87 | EV last50 0.87
+WU    lam0.05  seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.04 | rot first20/last20 of policy updates 0.243/0.199 | kl 0.00014 (1.07x lam0.8 cell mean) | EV end of warm-up 0.87 | EV last50 0.86
+WU    lam0.1   seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.06 | rot first20/last20 of policy updates 0.300/0.266 | kl 0.00016 (1.02x lam0.8 cell mean) | EV end of warm-up 0.78 | EV last50 0.78
+WU    lam0.1   seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.02 0.06 0.10 | rot first20/last20 of policy updates 0.344/0.271 | kl 0.00010 (0.62x lam0.8 cell mean) | EV end of warm-up 0.78 | EV last50 0.79
+WU    lam0.1   seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.03 0.13 0.27 | rot first20/last20 of policy updates 0.304/0.268 | kl 0.00011 (0.70x lam0.8 cell mean) | EV end of warm-up 0.80 | EV last50 0.79
+WU    lam0.1   seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.02 | rot first20/last20 of policy updates 0.314/0.257 | kl 0.00018 (1.16x lam0.8 cell mean) | EV end of warm-up 0.79 | EV last50 0.78
+
+GAE.8 lam0     seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.10 | rot first20/last20 of policy updates 0.123/0.130 | kl 0.00009 (0.86x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.94
+GAE.8 lam0     seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.05 | rot first20/last20 of policy updates 0.117/0.125 | kl 0.00009 (0.85x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.93
+GAE.8 lam0     seed2: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.22 0.44 | rot first20/last20 of policy updates 0.127/0.126 | kl 0.00010 (0.95x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.94
+GAE.8 lam0     seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.19 0.40 | rot first20/last20 of policy updates 0.112/0.128 | kl 0.00014 (1.34x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.94
+GAE.8 lam0.025 seed0: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.32 0.69 | rot first20/last20 of policy updates 0.174/0.168 | kl 0.00014 (0.98x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.91
+GAE.8 lam0.025 seed1: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.03 0.20 0.58 0.76 | rot first20/last20 of policy updates 0.168/0.174 | kl 0.00016 (1.08x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.90
+GAE.8 lam0.025 seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.05 0.09 | rot first20/last20 of policy updates 0.164/0.179 | kl 0.00013 (0.89x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.90
+GAE.8 lam0.025 seed3: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.08 0.39 0.68 | rot first20/last20 of policy updates 0.150/0.174 | kl 0.00015 (1.06x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.91
+GAE.8 lam0.05  seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.04 0.07 | rot first20/last20 of policy updates 0.221/0.210 | kl 0.00009 (0.68x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.87
+GAE.8 lam0.05  seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.03 0.13 0.29 | rot first20/last20 of policy updates 0.181/0.207 | kl 0.00016 (1.25x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.87
+GAE.8 lam0.05  seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.04 | rot first20/last20 of policy updates 0.211/0.207 | kl 0.00012 (0.89x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.87
+GAE.8 lam0.05  seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.01 0.01 0.03 0.11 0.34 | rot first20/last20 of policy updates 0.215/0.206 | kl 0.00015 (1.17x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.86
+GAE.8 lam0.1   seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.05 | rot first20/last20 of policy updates 0.284/0.245 | kl 0.00013 (0.82x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.79
+GAE.8 lam0.1   seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.02 0.04 | rot first20/last20 of policy updates 0.258/0.268 | kl 0.00012 (0.74x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.79
+GAE.8 lam0.1   seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.06 0.24 0.39 | rot first20/last20 of policy updates 0.288/0.268 | kl 0.00016 (1.01x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.79
+GAE.8 lam0.1   seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 | rot first20/last20 of policy updates 0.266/0.249 | kl 0.00022 (1.43x lam0.8 cell mean) | EV end of warm-up nan | EV last50 0.79
+
+## Gates: PASS (warm-up 50, 383 updates, policy still during warm-up, row 0 = saved update 0)
+
+## Counts (16 runs per arm)
+
+WU: keep 4/16
+GAE.8: keep 4/16
+WU keeps that pass the inertia guard: 4/4
+WU vs lam_GAE 0.8 E1 start: 4/16 vs 4/16 -> the start-up artifact is not the main cause
+
+## Eval, world-paired (mean [95% CI], worlds ahead / 20); setting I, 0.50 v_dom
+
+| lam | pick used | pick - E1 rule | pick - lam_GAE 0.8 E1-start pick | pick - m1 | pick - lam_GAE 1.0 pick | rot pick / E1 / m1 |
+|---|---|---|---|---|---|---|
+| 0 | seed3 greedy | -254 [-398, -122], 4/20 | +126 [+31, +226], 15/20 | +45 [-58, +158], 11/20 | +73 [-51, +205], 10/20 | 0.124 / 0.131 / 0.121 |
+| 0.025 | seed3 sample | -287 [-415, -151], 5/20 | +71 [-4, +146], 14/20 | +56 [-87, +194], 11/20 | -1 [-73, +71], 10/20 | 0.173 / 0.186 / 0.170 |
+| 0.05 | seed1 sample | -342 [-510, -166], 4/20 | -6 [-118, +96], 11/20 | +17 [-61, +90], 11/20 | -243 [-385, -97], 3/20 | 0.208 / 0.231 / 0.208 |
+| 0.1 | seed2 sample | -317 [-489, -155], 6/20 | -28 [-138, +81], 11/20 | +41 [-20, +108], 9/20 | -260 [-425, -101], 5/20 | 0.272 / 0.307 / 0.270 |

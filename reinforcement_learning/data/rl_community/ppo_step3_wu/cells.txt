@@ -1,0 +1,4 @@
+--v 0.0475 --intro-rate 0 --start-rule e1_m1_n2.20
+--v 0.0475 --intro-rate 0.025 --start-rule e1_m1_n2.20
+--v 0.0475 --intro-rate 0.05 --start-rule e1_m1_n2.20
+--v 0.0475 --intro-rate 0.1 --start-rule e1_m1_n2.20

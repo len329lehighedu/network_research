@@ -1,6 +1,6 @@
 Subject: Results for steps 1–4 (42 days, the p-rule, RL, figures)
 
-Dear Professor Wayne,
+Dear Professor,
 
 Thank you for your feedback. Here are the results for steps 1–4. Steps 1–3 use V3 on the 200-person network, 42 days, v/v_dom = 0.5 and 0.75. Each cell gives the mean over 20 worlds (50 paired runs each), the 95% CI over worlds, and the number of worlds in which the first policy is ahead. "Pure Nash" is the random pure Nash recommendation from my last email.
 

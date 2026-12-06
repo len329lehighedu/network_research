@@ -7,7 +7,5 @@ network_sis/reproduced_*.txt
 network_sis/reproduced_*.npz
 game/reproduced_*.txt
 CLAUDE.md
-CODE_MAP.md
-DECISIONS.md
-STATE.md
+claude-research.md
 

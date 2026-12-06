@@ -69,6 +69,7 @@ from pathlib import Path
 
 import numpy as np
 
+from reinforcement_learning.case_signal import CaseSignal, community_link_matrix
 from reinforcement_learning.rl_recommender import NO_TABLE, run_rl_trajectory
 from reinforcement_learning.run_community_rules import BETA, C, GAMMA, L_DAY, N_WORLDS, world_and_seeds
 
@@ -166,23 +167,26 @@ class TabularRotationPolicy:
         return rotate
 
 
-def community_policy_trajectory(world, days, seed, v, intro_rate, flip_prob, policy):
+def community_policy_trajectory(world, days, seed, v, intro_rate, flip_prob, policy, detect_prob=1.0, detect_delay=0):
     """One V3 run of a community rule or policy, with the streams of compare_world_once's rule rows.
 
     world: the tuple of build_community_world. compare_world_once gives every
     rule row: the SIS draws of stream 1, the willingness draw of stream 6, the
     imitation stream 3, a FRESH generator from stream 8 for the pure Nash coins
-    and repair order, and the outside events of streams 11 and 12 (spawn(12)).
+    and repair order, the outside events of streams 11 and 12, and (Round 12)
+    the detection coins of stream 13 through a fresh CaseSignal (spawn(13)).
     This function does the same, so a rule played here equals its saved row
     for the same seed (checked in the sanity check). Returns run_rl_trajectory's
     V3 outputs (states, payoffs, recommendations, actions, strategy_history).
+    detect_prob / detect_delay: the planner's case signal (D7); the defaults
+    (1, 0) are the true counts of Round 11 and step 1.
     """
     from multiday_game import daily_event_mask, initial_willingness
 
     graph, communities, initial, groups, _controls, _sim = world
     rng = np.random.default_rng
     (sis_seed, _decision, imitation_seed, _recommendation, _revision, willingness_seed, _shuffle,
-     random_ne_seed, _follower, _switch, intro_seed, flip_seed) = np.random.SeedSequence(seed).spawn(12)
+     random_ne_seed, _follower, _switch, intro_seed, flip_seed, detect_seed) = np.random.SeedSequence(seed).spawn(13)
     n_people = graph.number_of_nodes()
     sis_draw_rng = rng(sis_seed)
     draws = dict(infection_draws_by_day=sis_draw_rng.random((days, n_people)),
@@ -190,11 +194,13 @@ def community_policy_trajectory(world, days, seed, v, intro_rate, flip_prob, pol
                  introductions_by_day=daily_event_mask(n_people, days, intro_rate / n_people, rng(intro_seed)),
                  type_flips_by_day=daily_event_mask(n_people, days, flip_prob, rng(flip_seed)))
     willingness = initial_willingness(n_people, "v3", rng(willingness_seed))
+    signal = CaseSignal(communities, community_link_matrix(graph, communities),
+                        rng(detect_seed).random((days + 1, n_people)), detect_prob, detect_delay)
     return run_rl_trajectory(graph, communities, initial, NO_TABLE, days, BETA, GAMMA, L_DAY, C, v,
                              rng(random_ne_seed), rng(sis_seed), **draws, belief="b1",
                              mechanism="community_rotation", strategies=willingness,
                              imitation_rng=rng(imitation_seed), cohort_groups=groups["even"],
-                             community_rule=policy)
+                             community_rule=policy, case_signal=signal)
 
 
 def community_rewards(payoffs, communities, n_communities=8):

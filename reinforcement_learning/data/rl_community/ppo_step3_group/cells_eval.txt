@@ -1,0 +1,8 @@
+--v 0.0475 --intro-rate 0 --start-rule e1_m1_n2.20 --tag ent0b60sige1grp
+--v 0.0475 --intro-rate 0.025 --start-rule e1_m1_n2.20 --tag ent0b60sige1grp
+--v 0.0475 --intro-rate 0.05 --start-rule e1_m1_n2.20 --tag ent0b60sige1grp
+--v 0.0475 --intro-rate 0.1 --start-rule e1_m1_n2.20 --tag ent0b60sige1grp
+--v 0.0475 --intro-rate 0 --tag ent0b60siggrp
+--v 0.0475 --intro-rate 0.025 --tag ent0b60siggrp
+--v 0.0475 --intro-rate 0.05 --tag ent0b60siggrp
+--v 0.0475 --intro-rate 0.1 --tag ent0b60siggrp

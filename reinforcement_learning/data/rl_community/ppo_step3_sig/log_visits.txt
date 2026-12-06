@@ -1,0 +1,6 @@
+visits start 18:01
+[community_ppo_visits_v07125_lam0100_eps010_ent0b60sig_d120.csv] 1000 runs replayed = saved eval rows (rotating_path), 960000 community-days, rotating share 0.3346, 161s
+[community_ppo_visits_v04750_lam0100_eps010_ent0b60sig_d120.csv] 1000 runs replayed = saved eval rows (rotating_path), 960000 community-days, rotating share 0.2700, 164s
+[community_ppo_visits_v04750_lam0100_eps010_ent0b60sig_p050_lag2_d120.csv] 1000 runs replayed = saved eval rows (rotating_path), 960000 community-days, rotating share 0.1113, 171s
+[community_ppo_visits_v07125_lam0100_eps010_ent0b60sig_p050_lag2_d120.csv] 1000 runs replayed = saved eval rows (rotating_path), 960000 community-days, rotating share 0.1132, 174s
+visits chain end 18:04

@@ -1,0 +1,51 @@
+## Runs (update 333): keep = row O = 0 of the greedy map rotates somewhere (N grid x follow 0.45 ... 0.95, T 0)
+
+GAE1  lam0     seed0: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.07 0.26 0.48 | rot first20/last20 0.173/0.132 | kl 0.0001 (0.57x lam0.8 cell mean) | EV last50 0.53
+GAE1  lam0     seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.01 0.01 | rot first20/last20 0.174/0.125 | kl 0.0001 (0.54x lam0.8 cell mean) | EV last50 0.53
+GAE1  lam0     seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.06 | rot first20/last20 0.203/0.126 | kl 0.0001 (0.67x lam0.8 cell mean) | EV last50 0.53
+GAE1  lam0     seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.07 0.12 0.14 | rot first20/last20 0.194/0.129 | kl 0.0001 (0.79x lam0.8 cell mean) | EV last50 0.54
+GAE1  lam0.025 seed0: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.02 0.13 0.29 | rot first20/last20 0.260/0.181 | kl 0.0001 (0.66x lam0.8 cell mean) | EV last50 0.36
+GAE1  lam0.025 seed1: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.09 0.41 0.68 | rot first20/last20 0.225/0.179 | kl 0.0001 (0.70x lam0.8 cell mean) | EV last50 0.36
+GAE1  lam0.025 seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.03 | rot first20/last20 0.246/0.177 | kl 0.0001 (0.98x lam0.8 cell mean) | EV last50 0.36
+GAE1  lam0.025 seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.02 | rot first20/last20 0.285/0.172 | kl 0.0001 (0.55x lam0.8 cell mean) | EV last50 0.36
+GAE1  lam0.05  seed0: KEEP at N [2.5, 3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.11 0.78 0.97 0.99 | rot first20/last20 0.299/0.228 | kl 0.0001 (1.09x lam0.8 cell mean) | EV last50 0.28
+GAE1  lam0.05  seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.15 0.25 | rot first20/last20 0.257/0.218 | kl 0.0001 (0.88x lam0.8 cell mean) | EV last50 0.26
+GAE1  lam0.05  seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.02 0.03 | rot first20/last20 0.281/0.211 | kl 0.0001 (0.46x lam0.8 cell mean) | EV last50 0.26
+GAE1  lam0.05  seed3: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.11 0.51 0.75 | rot first20/last20 0.281/0.226 | kl 0.0002 (1.32x lam0.8 cell mean) | EV last50 0.27
+GAE1  lam0.1   seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.04 0.11 | rot first20/last20 0.406/0.269 | kl 0.0001 (0.51x lam0.8 cell mean) | EV last50 0.16
+GAE1  lam0.1   seed1: KEEP at N [2.0, 2.5, 3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.15 0.87 0.99 1.00 | rot first20/last20 0.369/0.300 | kl 0.0002 (1.09x lam0.8 cell mean) | EV last50 0.18
+GAE1  lam0.1   seed2: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.07 0.28 0.45 | rot first20/last20 0.331/0.280 | kl 0.0001 (0.93x lam0.8 cell mean) | EV last50 0.17
+GAE1  lam0.1   seed3: KEEP at N [2.5, 3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.03 0.44 0.89 0.96 | rot first20/last20 0.376/0.286 | kl 0.0002 (1.34x lam0.8 cell mean) | EV last50 0.17
+
+GAE.8 lam0     seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.10 | rot first20/last20 0.123/0.130 | kl 0.0001 (0.86x lam0.8 cell mean) | EV last50 0.94
+GAE.8 lam0     seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.05 | rot first20/last20 0.117/0.125 | kl 0.0001 (0.85x lam0.8 cell mean) | EV last50 0.93
+GAE.8 lam0     seed2: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.22 0.44 | rot first20/last20 0.127/0.126 | kl 0.0001 (0.95x lam0.8 cell mean) | EV last50 0.94
+GAE.8 lam0     seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.19 0.40 | rot first20/last20 0.112/0.128 | kl 0.0001 (1.34x lam0.8 cell mean) | EV last50 0.94
+GAE.8 lam0.025 seed0: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.32 0.69 | rot first20/last20 0.174/0.168 | kl 0.0001 (0.98x lam0.8 cell mean) | EV last50 0.91
+GAE.8 lam0.025 seed1: KEEP at N [3.0, 3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.03 0.20 0.58 0.76 | rot first20/last20 0.168/0.174 | kl 0.0002 (1.08x lam0.8 cell mean) | EV last50 0.90
+GAE.8 lam0.025 seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.05 0.09 | rot first20/last20 0.164/0.179 | kl 0.0001 (0.89x lam0.8 cell mean) | EV last50 0.90
+GAE.8 lam0.025 seed3: KEEP at N [3.5] | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.08 0.39 0.68 | rot first20/last20 0.150/0.174 | kl 0.0002 (1.06x lam0.8 cell mean) | EV last50 0.91
+GAE.8 lam0.05  seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.04 0.07 | rot first20/last20 0.221/0.210 | kl 0.0001 (0.68x lam0.8 cell mean) | EV last50 0.87
+GAE.8 lam0.05  seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.03 0.13 0.29 | rot first20/last20 0.181/0.207 | kl 0.0002 (1.25x lam0.8 cell mean) | EV last50 0.87
+GAE.8 lam0.05  seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.04 | rot first20/last20 0.211/0.207 | kl 0.0001 (0.89x lam0.8 cell mean) | EV last50 0.87
+GAE.8 lam0.05  seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.01 0.01 0.03 0.11 0.34 | rot first20/last20 0.215/0.206 | kl 0.0002 (1.17x lam0.8 cell mean) | EV last50 0.86
+GAE.8 lam0.1   seed0: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.05 | rot first20/last20 0.284/0.245 | kl 0.0001 (0.82x lam0.8 cell mean) | EV last50 0.79
+GAE.8 lam0.1   seed1: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.02 0.04 | rot first20/last20 0.258/0.268 | kl 0.0001 (0.74x lam0.8 cell mean) | EV last50 0.79
+GAE.8 lam0.1   seed2: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.06 0.24 0.39 | rot first20/last20 0.288/0.268 | kl 0.0002 (1.01x lam0.8 cell mean) | EV last50 0.79
+GAE.8 lam0.1   seed3: LOSE at N - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 | rot first20/last20 0.266/0.249 | kl 0.0002 (1.43x lam0.8 cell mean) | EV last50 0.79
+
+## Counts (16 runs per arm)
+
+GAE1: keep 8/16
+GAE.8: keep 4/16
+GAE1 keeps that pass the inertia guard: 8/8
+GAE1 vs lam_GAE 0.8 E1 start: 8/16 vs 4/16 -> partial
+
+## Eval, world-paired (mean [95% CI], worlds ahead / 20); setting I, 0.50 v_dom
+
+| lam | pick used | pick - E1 rule | pick - lam_GAE 0.8 E1-start pick | pick - m1 | rot pick / GAE.8 pick / E1 / m1 |
+|---|---|---|---|---|---|
+| 0 | seed3 sample | -327 [-455, -199], 1/20 | +53 [-39, +147], 12/20 | -28 [-108, +51], 9/20 | 0.126 / 0.124 / 0.131 / 0.121 |
+| 0.025 | seed1 sample | -285 [-410, -156], 5/20 | +72 [-19, +169], 13/20 | +57 [-75, +192], 9/20 | 0.174 / 0.177 / 0.186 / 0.170 |
+| 0.05 | seed0 greedy | -99 [-204, +3], 10/20 | +237 [+105, +365], 18/20 | +260 [+134, +374], 16/20 | 0.223 / 0.204 / 0.231 / 0.208 |
+| 0.1 | seed1 greedy | -57 [-170, +51], 9/20 | +232 [+113, +349], 14/20 | +301 [+162, +447], 16/20 | 0.297 / 0.265 / 0.307 / 0.270 |

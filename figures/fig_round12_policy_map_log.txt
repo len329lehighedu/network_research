@@ -1,0 +1,83 @@
+Setting I: 8 cells complete (47 policies, 20 x 25 validation, 20 x 50 eval); 8000 rule_never rows in the E3 eval files = saved rows; PPO pairs = rule_never pairs in 8/8 cells
+
+(a) setting I, v / v_dom 0.75, lambda 0.1: community_ppo_v07125_lam0100_eps010_ent0b60sig_lr0.003_seed1 (sample); picks on validation rule_e1_m2_n2.64, rule_e3_m0.5_c1.25, best m rule_cases_m2 (= expected); 1000 eval runs, 960000 community-days, rotating share = eval rows; greedy grid = saved greedy_map at 48 points
+  window O 0-6, N 0-4 holds 98.76% of community-days; rare cells (< 0.1%) hold 1.351%
+  share of community-days where the PPO's eval decision differs from: cases_m1 4.15% | cases_m2 14.60% | e1_m2_n2.64 22.63% | e3_m0.5_c1.25 20.30%
+  P(rotate) at follow 0.7, T 0 (rows O, columns N):  N =  0.00  0.50  1.00  1.50  2.00  2.50  3.00  3.50  4.00
+    O 6:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 5:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 4:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 3:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 2:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 1:  1.00  0.99  0.98  0.94  0.88  0.79  0.66  0.53  0.42
+    O 0:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  visit share % per (O, N bin of 0.25), columns N from 0:
+    O 6:   0.07   0.08   0.08   0.08   0.07   0.05   0.04   0.03   0.02   0.01   0.01   0.00   0.00   0.00   0.00   0.00
+    O 5:   0.11   0.13   0.16   0.18   0.19   0.14   0.10   0.07   0.06   0.03   0.02   0.01   0.01   0.00   0.00   0.00
+    O 4:   0.18   0.20   0.28   0.33   0.39   0.31   0.24   0.18   0.16   0.08   0.06   0.04   0.03   0.01   0.01   0.01
+    O 3:   0.28   0.31   0.40   0.54   0.69   0.63   0.55   0.47   0.44   0.23   0.16   0.10   0.08   0.04   0.02   0.02
+    O 2:   0.48   0.45   0.59   0.80   1.11   1.10   1.07   0.98   0.94   0.61   0.42   0.29   0.21   0.12   0.07   0.05
+    O 1:   0.93   0.82   0.99   1.30   1.86   1.92   2.03   1.97   2.03   1.37   1.07   0.77   0.60   0.31   0.21   0.14
+    O 0:   9.61   4.14   3.94   4.43   5.47   5.27   5.37   5.28   5.47   3.85   2.97   2.23   1.83   0.97   0.66   0.44
+Setting II: 8 cells complete (47 policies, 20 x 25 validation, 20 x 50 eval); 8000 rule_never rows in the E3 eval files = saved rows; PPO pairs = rule_never pairs in 8/8 cells
+
+(b) setting II, v / v_dom 0.75, lambda 0.1: community_ppo_v07125_lam0100_eps010_ent0b60sig_p050_lag2_lr0.003_seed2 (sample); picks on validation rule_e1_m2_n2.20, rule_e3_m1_c0.50, best m rule_cases_m2 (= expected); 1000 eval runs, 960000 community-days, rotating share = eval rows; greedy grid = saved greedy_map at 48 points
+  window O 0-6, N 0-4 holds 99.99% of community-days; rare cells (< 0.1%) hold 0.929%
+  share of community-days where the PPO's eval decision differs from: cases_m1 14.82% | cases_m2 5.19% | e1_m2_n2.20 7.05% | e3_m1_c0.50 4.16%
+  P(rotate) at follow 0.7, T 0 (rows O, columns N):  N =  0.00  0.50  1.00  1.50  2.00  2.50  3.00  3.50  4.00
+    O 6:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  0.99  0.96
+    O 5:  1.00  1.00  1.00  1.00  1.00  1.00  0.97  0.87  0.64
+    O 4:  1.00  1.00  1.00  1.00  0.99  0.91  0.61  0.23  0.07
+    O 3:  1.00  1.00  1.00  0.95  0.62  0.17  0.03  0.01  0.00
+    O 2:  1.00  0.99  0.72  0.08  0.01  0.00  0.00  0.00  0.00
+    O 1:  0.96  0.07  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+    O 0:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  visit share % per (O, N bin of 0.25), columns N from 0:
+    O 6:   0.01   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 5:   0.04   0.03   0.02   0.01   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 4:   0.16   0.12   0.09   0.06   0.04   0.02   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 3:   0.45   0.41   0.35   0.27   0.20   0.10   0.05   0.02   0.02   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 2:   1.21   1.17   1.11   0.93   0.76   0.41   0.22   0.13   0.07   0.03   0.01   0.01   0.00   0.00   0.00   0.00
+    O 1:   2.84   2.91   3.00   2.80   2.49   1.49   0.92   0.54   0.31   0.13   0.06   0.03   0.01   0.01   0.00   0.00
+    O 0:  17.05  10.97  10.95  10.41   9.53   6.01   3.87   2.35   1.50   0.62   0.31   0.15   0.08   0.03   0.01   0.01
+
+(c) setting I, v / v_dom 0.50, lambda 0.1: community_ppo_v04750_lam0100_eps010_ent0b60sig_lr0.003_seed1 (greedy); picks on validation rule_e1_m1_n2.20, rule_e3_m0.5_c0.50, best m rule_cases_m1 (= expected); 1000 eval runs, 960000 community-days, rotating share = eval rows; greedy grid = saved greedy_map at 48 points
+  window O 0-6, N 0-4 holds 99.75% of community-days; rare cells (< 0.1%) hold 1.235%
+  share of community-days where the PPO's eval decision differs from: cases_m1 0.00% | e1_m1_n2.20 5.34% | e3_m0.5_c0.50 8.22%
+  P(rotate) at follow 0.7, T 0 (rows O, columns N):  N =  0.00  0.50  1.00  1.50  2.00  2.50  3.00  3.50  4.00
+    O 6:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 5:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 4:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 3:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 2:  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00
+    O 1:  1.00  1.00  1.00  1.00  1.00  1.00  0.99  0.99  0.99
+    O 0:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  visit share % per (O, N bin of 0.25), columns N from 0:
+    O 6:   0.07   0.04   0.03   0.02   0.02   0.01   0.01   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 5:   0.17   0.12   0.08   0.06   0.05   0.03   0.02   0.01   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 4:   0.31   0.26   0.22   0.17   0.15   0.08   0.06   0.05   0.03   0.01   0.01   0.01   0.00   0.00   0.00   0.00
+    O 3:   0.49   0.47   0.46   0.43   0.40   0.26   0.18   0.14   0.13   0.05   0.03   0.02   0.02   0.01   0.00   0.00
+    O 2:   0.88   0.77   0.84   0.92   0.91   0.64   0.48   0.36   0.28   0.17   0.11   0.07   0.05   0.03   0.01   0.01
+    O 1:   1.81   1.48   1.62   1.88   2.11   1.71   1.32   1.02   0.84   0.49   0.34   0.22   0.16   0.07   0.05   0.02
+    O 0:  19.52   7.92   7.11   7.38   8.05   6.40   5.06   3.89   3.07   1.67   1.11   0.71   0.52   0.23   0.17   0.09
+
+(d) setting II, v / v_dom 0.50, lambda 0.1: community_ppo_v04750_lam0100_eps010_ent0b60sig_p050_lag2_lr0.003_seed1 (greedy); picks on validation rule_e1_m1_n1.56, rule_e3_m0.5_c0.50, best m rule_cases_m1 (= expected); 1000 eval runs, 960000 community-days, rotating share = eval rows; greedy grid = saved greedy_map at 48 points
+  window O 0-6, N 0-4 holds 100.00% of community-days; rare cells (< 0.1%) hold 0.746%
+  share of community-days where the PPO's eval decision differs from: cases_m1 8.13% | e1_m1_n1.56 11.56% | e3_m0.5_c0.50 5.68%
+  P(rotate) at follow 0.7, T 0 (rows O, columns N):  N =  0.00  0.50  1.00  1.50  2.00  2.50  3.00  3.50  4.00
+    O 6:  1.00  1.00  1.00  1.00  1.00  1.00  0.99  0.93  0.68
+    O 5:  1.00  1.00  1.00  1.00  1.00  0.99  0.88  0.43  0.11
+    O 4:  1.00  1.00  1.00  1.00  0.98  0.75  0.17  0.02  0.00
+    O 3:  1.00  1.00  1.00  0.95  0.37  0.03  0.00  0.00  0.00
+    O 2:  1.00  1.00  0.82  0.04  0.00  0.00  0.00  0.00  0.00
+    O 1:  1.00  0.21  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+    O 0:  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  visit share % per (O, N bin of 0.25), columns N from 0:
+    O 6:   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 5:   0.02   0.01   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 4:   0.11   0.06   0.03   0.02   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 3:   0.45   0.26   0.14   0.10   0.06   0.02   0.01   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+    O 2:   1.43   0.93   0.65   0.45   0.30   0.14   0.08   0.03   0.02   0.01   0.00   0.00   0.00   0.00   0.00   0.00
+    O 1:   4.03   3.03   2.38   1.78   1.29   0.67   0.37   0.19   0.10   0.03   0.02   0.01   0.00   0.00   0.00   0.00
+    O 0:  29.20  15.97  12.35   9.30   6.66   3.48   1.86   1.00   0.55   0.20   0.10   0.04   0.02   0.01   0.00   0.00
+Saved figures/sub_fig/fig_round12_policy_map.png

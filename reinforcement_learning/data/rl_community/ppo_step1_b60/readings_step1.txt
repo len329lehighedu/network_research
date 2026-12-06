@@ -1,0 +1,60 @@
+# Report 12, step 1: PPO from the neutral start vs the best rule (eval, world-paired)
+
+Setting C: entropy 0, lambda_GAE 0.8, lr 3e-3, 333 updates x 60 episodes, seeds 0-3; run and mode picked on validation.
+
+| v/v_dom | lambda | best rule | PPO played | PPO - best rule | PPO - m1 | PPO - pure Nash | decided like the best rule | rotating share (PPO / best rule) | Followers on day 120 (PPO / best rule) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.50 | 0 | cases_m1 | seed 2 sample, map m1 | -11 [-43, +23], 9/20 | -11 [-43, +23], 9/20 | +1692 [+1485, +1896], 20/20 | 100.0% | 0.121 / 0.121 | 0.44 / 0.44 |
+| 0.50 | 0.025 | cases_m1 | seed 3 sample, map m1 | -32 [-82, +19], 7/20 | -32 [-82, +19], 7/20 | +1643 [+1509, +1774], 20/20 | 100.0% | 0.171 / 0.170 | 0.35 / 0.36 |
+| 0.50 | 0.05 | cases_m1 | seed 2 sample, map m1 | -43 [-111, +24], 10/20 | -43 [-111, +24], 10/20 | +1527 [+1342, +1707], 20/20 | 99.8% | 0.208 / 0.208 | 0.30 / 0.30 |
+| 0.50 | 0.1 | cases_m1 | seed 0 sample, map m1 | -2 [-63, +59], 9/20 | -2 [-63, +59], 9/20 | +1142 [+944, +1333], 20/20 | 99.7% | 0.269 / 0.270 | 0.23 / 0.23 |
+| 0.75 | 0 | cases_m2 | seed 2 greedy, map m2 | +6 [-8, +22], 9/20 | -3 [-261, +260], 10/20 | +2423 [+2142, +2691], 20/20 | 100.0% | 0.127 / 0.127 | 0.41 / 0.41 |
+| 0.75 | 0.025 | cases_m2 | seed 0 sample, map m1 | -172 [-440, +111], 7/20 | +59 [-143, +261], 10/20 | +2040 [+1857, +2238], 20/20 | 88.7% | 0.255 / 0.148 | 0.28 / 0.38 |
+| 0.75 | 0.05 | cases_m1 | seed 0 greedy, map m1 | +0 [+0, +0], 0/20 | +0 [+0, +0], 0/20 | +1760 [+1594, +1935], 20/20 | 100.0% | 0.319 / 0.319 | 0.22 / 0.22 |
+| 0.75 | 0.1 | cases_m2 | seed 0 sample, map m1 | -98 [-256, +58], 7/20 | +77 [-57, +215], 11/20 | +1409 [+1271, +1538], 20/20 | 82.6% | 0.362 / 0.195 | 0.18 / 0.32 |
+
+D3: the CI of PPO - best rule contains 0 or lies above it in 8/8 cells.
+
+Sampled picks (the chosen network's own probabilities):
+| 0.50 | 0 | seed 2 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.99-1.00 / 1.00-1.00 (follow low -> high at 1 case: 1.00 1.00 1.00 1.00 1.00 0.99)
+| 0.50 | 0.025 | seed 3 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.99-1.00 / 1.00-1.00 (follow low -> high at 1 case: 1.00 1.00 1.00 1.00 0.99 0.99)
+| 0.50 | 0.05 | seed 2 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.98-0.99 / 1.00-1.00 (follow low -> high at 1 case: 0.99 0.99 0.99 0.99 0.99 0.98)
+| 0.50 | 0.1 | seed 0 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.98-0.99 / 1.00-1.00 (follow low -> high at 1 case: 0.99 0.99 0.99 0.99 0.99 0.98)
+| 0.75 | 0.025 | seed 0 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.77-0.83 / 0.98-0.98 (follow low -> high at 1 case: 0.83 0.82 0.82 0.80 0.79 0.77)
+| 0.75 | 0.1 | seed 0 sampled: P(rotate) over the six follow rates at 0 / 1 / 2 0.00-0.00 / 0.92-0.96 / 1.00-1.00 (follow low -> high at 1 case: 0.96 0.96 0.95 0.94 0.93 0.92)
+
+## Greedy maps of all trained networks (setting C, 4 seeds per cell)
+
+| 0.50 | 0 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.50 | 0.025 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.50 | 0.05 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.50 | 0.1 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.75 | 0 | s0 m1 | s1 m1 | s2 m2 | s3 m1 |
+| 0.75 | 0.025 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.75 | 0.05 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+| 0.75 | 0.1 | s0 m1 | s1 m1 | s2 m1 | s3 m1 |
+
+All 32 networks: m1 31, m2 1
+
+## The path: first attempt with Round 11's budget (1,000 updates x 20 episodes) vs setting C
+
+| v/v_dom | lambda | best rule | first attempt: PPO - best rule | setting C: PPO - best rule | setting C - first attempt | runs where C = best rule (same payoff) |
+|---|---|---|---|---|---|---|
+| 0.50 | 0 | cases_m1 | -22 [-64, +19], 9/20 | -11 [-43, +23], 9/20 | +12 [-20, +44], 11/20 | 764 / 1000 |
+| 0.50 | 0.025 | cases_m1 | +8 [-4, +21], 13/20 | -32 [-82, +19], 7/20 | -40 [-86, +7], 7/20 | 651 / 1000 |
+| 0.50 | 0.05 | cases_m1 | -5 [-16, +7], 6/20 | -43 [-111, +24], 10/20 | -38 [-103, +27], 8/20 | 118 / 1000 |
+| 0.50 | 0.1 | cases_m1 | -0 [-9, +8], 5/20 | -2 [-63, +59], 9/20 | -1 [-59, +56], 8/20 | 123 / 1000 |
+| 0.75 | 0 | cases_m2 | -35 [-305, +229], 10/20 | +6 [-8, +22], 9/20 | +40 [-223, +312], 10/20 | 906 / 1000 |
+| 0.75 | 0.025 | cases_m2 | -116 [-287, +77], 6/20 | -172 [-440, +111], 7/20 | -56 [-257, +122], 11/20 | 0 / 1000 |
+| 0.75 | 0.05 | cases_m1 | -1 [-6, +4], 13/20 | +0 [+0, +0], 0/20 | +1 [-4, +6], 7/20 | 1000 / 1000 |
+| 0.75 | 0.1 | cases_m2 | -178 [-346, -8], 8/20 | -98 [-256, +58], 7/20 | +80 [-47, +212], 11/20 | 0 / 1000 |
+
+First attempt: D3 holds in 7/8 cells.
+
+## Start check: setting C started AT m2 (0.75 v_dom, the cells where Round 11 ran its start check)
+
+| v/v_dom | lambda | greedy maps at the end (seeds 0-3) | pick | start m2 - m2 | start m2 - neutral start |
+|---|---|---|---|---|---|
+| 0.75 | 0 | m1; m1; m2; m1 in part (1 case: RRR...) | seed 3 sample | +45 [-245, +300], 11/20 | +39 [-250, +295], 11/20 |
+| 0.75 | 0.025 | m1 in part (1 case: ...RRR); m1 in part (1 case: .RRRRR); m1; m1 in part (1 case: .....R) | seed 2 sample | -71 [-325, +195], 8/20 | +100 [-45, +244], 11/20 |
+| 0.75 | 0.1 | m1; m1; m1; m1 | seed 1 sample | -117 [-249, +7], 9/20 | -20 [-174, +134], 9/20 |

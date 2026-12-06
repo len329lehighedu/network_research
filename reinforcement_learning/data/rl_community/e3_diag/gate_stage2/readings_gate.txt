@@ -1,0 +1,1 @@
+S2-3 gate: 16 files, 7200 rule rows, 0 differing cells (every stage 1 column) -> PASS []

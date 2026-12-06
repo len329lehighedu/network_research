@@ -1,0 +1,16 @@
+signal_v04750_lam0000_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.223, mean true 0.223
+signal_v04750_lam0000_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.163, mean true 0.307
+signal_v04750_lam0025_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.293, mean true 0.293
+signal_v04750_lam0025_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.191, mean true 0.361
+signal_v04750_lam0050_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.358, mean true 0.358
+signal_v04750_lam0050_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.217, mean true 0.415
+signal_v04750_lam0100_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.466, mean true 0.466
+signal_v04750_lam0100_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.255, mean true 0.492
+signal_v07125_lam0000_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.472, mean true 0.472
+signal_v07125_lam0000_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.249, mean true 0.485
+signal_v07125_lam0025_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.579, mean true 0.579
+signal_v07125_lam0025_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.282, mean true 0.567
+signal_v07125_lam0050_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.591, mean true 0.591
+signal_v07125_lam0050_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.325, mean true 0.637
+signal_v07125_lam0100_eps010_I.npz: (40, 120, 8) community-days x 8, mean O 0.686, mean true 0.686
+signal_v07125_lam0100_eps010_II.npz: (40, 120, 8) community-days x 8, mean O 0.368, mean true 0.725

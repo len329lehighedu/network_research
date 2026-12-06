@@ -31,6 +31,15 @@ and rule_always - rotation_even on eval.
 
 Run from the repository root:
     PYTHONPATH=.:game:network_sis .venv/bin/python reinforcement_learning/summarize_community_rules.py
+
+Round 12, steps 2-3 (--signal): the rules with the planner's case signal, in
+setting I (true counts, files _signal) and setting II (half of the infection
+episodes detected, seen 2 days late, files _p050_lag2_signal). Same protocol:
+pick on validation among every rule (always, never, first T, min cases m, and
+D8's E1 own-or-neighbor and E2 trend rules), judge on eval. It also checks the
+batch against Round 11 (gate R1: setting I reproduces every step 2 row; gate
+R2: in setting II every row that does not read cases is unchanged) and
+compares the two settings on the same runs (what imperfect surveillance costs).
 """
 
 import argparse
@@ -43,7 +52,8 @@ from pathlib import Path
 import numpy as np
 
 from network_communities import paired_world_mean_ci
-from reinforcement_learning.rl_recommender import (RULE_EXPOSURE, RULE_FIRST_DAYS, RULE_FOLLOW_THRESHOLDS,
+from reinforcement_learning.rl_recommender import (RULE_E1_MIN_CASES, RULE_E1_NEIGHBOR, RULE_E2_MIN_CASES,
+                                                   RULE_EXPOSURE, RULE_FIRST_DAYS, RULE_FOLLOW_THRESHOLDS,
                                                    RULE_HYSTERESIS, RULE_MIN_CASES)
 
 V_DOM = 0.095        # 200-person network, initial prevalence 0.05
@@ -55,6 +65,15 @@ FOLLOW_RULES = [f"rule_follow_f{f:.2f}" for f in RULE_FOLLOW_THRESHOLDS]
 HYST_RULES = [f"rule_hyst_on{a}_off{b}" for a, b in RULE_HYSTERESIS]
 EXPO_RULES = [f"rule_expo_e{e}" for e in RULE_EXPOSURE]
 BASE_RULES = ["rule_cases_m1", "rule_cases_m2"]
+# Round 12 (D7, D8): file suffix and (detect_prob, detect_delay) of each setting.
+SIGNAL_SETTINGS = {"I": ("_signal", (1.0, 0)), "II": ("_p050_lag2_signal", (0.5, 2))}
+E2_RULES = [f"rule_e2_m{m}" for m in RULE_E2_MIN_CASES]
+EXPECTED_WORLDS, EXPECTED_RUNS = 20, {"validation": 25, "eval": 50}
+
+
+def e1_rules(setting_key):
+    """E1 row names of one setting, in grid order (m outer, n_star inner), as compare_world_once names them."""
+    return [f"rule_e1_m{m}_n{n:.2f}" for m in RULE_E1_MIN_CASES for n in RULE_E1_NEIGHBOR[setting_key]]
 
 
 def load(input_dir, days, suffix=""):
@@ -119,7 +138,13 @@ def main():
     parser.add_argument("--rl", action="store_true", help="Summarize the step 3 RL against the tuned rules.")
     parser.add_argument("--rl-init", action="store_true",
                         help="Summarize the step 3 start check (RL started at m1, m2 and neutral).")
+    parser.add_argument("--signal", action="store_true",
+                        help="Round 12 steps 2-3: rules with the case signal, settings I and II (_signal files).")
+    parser.add_argument("--round11-dir", type=Path, default=Path("reinforcement_learning/data/rl_community"),
+                        help="--signal: where the Round 11 step 2 files are (for gates R1 / R2)")
     args = parser.parse_args()
+    if args.signal:
+        return signal_main(args)
     if args.extra:
         return extra_main(args)
     if args.rl:
@@ -395,6 +420,153 @@ def rl_init_main(args):
     print("\nStart also chosen on validation (highest validation payoff of the chosen runs), on eval:")
     for cell, chosen, best, text in picks:
         print(f"  v/v_dom {cell[0] / V_DOM:.2f}, lambda {cell[1]:g}: start {chosen}, RL - {best.removeprefix('rule_')} {text}")
+
+
+
+def match_round11(new_cell, old_cell, policies):
+    """(mismatches, compared): rows of `policies` in a Round 12 cell that differ from the Round 11 step 2 rows.
+
+    Rows are matched by (policy, world, run): the same seeds in both batches,
+    so a row that does not read the case signal (or reads it at p 1 / delay 0)
+    must come out identical, payoff to the last digit and rotation path
+    character for character. Any mismatch means the batch did not play the
+    runs Round 11 played (gates R1 / R2).
+    """
+    mismatches = compared = 0
+    for policy in policies:
+        for world, old_rows in old_cell[policy].items():
+            new_by_run = {int(r["run"]): r for r in new_cell[policy][world]}
+            for old in old_rows:
+                new = new_by_run.get(int(old["run"]))
+                compared += 1
+                # Fill `...`: same, a bool: True when `new` exists (not None),
+                # its group_payoff equals old's as floats, and its rotating_path
+                # equals old's as strings (use .get("rotating_path", "") on both:
+                # rows that are not rules have no path).
+                same = (new is not None and float(new["group_payoff"]) == float(old["group_payoff"]) and new.get("rotating_path", "") == old.get("rotating_path", ""))
+                mismatches += not same
+    return mismatches, compared
+
+
+def paired_across(first_cell, first, second_cell, second):
+    """(mean, (low, high), k): `first` in one batch minus `second` in another, on eval, paired by world.
+
+    Settings I and II play the same worlds with the same seeds (only the
+    planner's view differs), so the world means of the two batches can be
+    differenced world by world, exactly like two rows of one file.
+    """
+    if sorted(first_cell[first]) != sorted(second_cell[second]):
+        raise ValueError("the two batches do not cover the same worlds")
+    a, b = world_means(first_cell, first), world_means(second_cell, second)
+    # Fill `...`: the paired world bootstrap of a minus b (the same one call
+    # as in paired() above); it returns (mean, (low, high)).
+    mean, interval = paired_world_mean_ci(a,b)
+    return mean, interval, int((a > b).sum())
+
+
+def signal_main(args):
+    """Round 12, steps 2-3: tuned rules with the planner's case signal, settings I and II.
+
+    1. Data checks: every cell has 20 worlds per split, 25 / 50 runs per world
+       and every expected policy; gate R1 (setting I = Round 11, every row of
+       the step 2 file) and gate R2 (setting II = Round 11 on every row that
+       does not read cases: everything except rule_cases_*).
+    2. Per setting and cell, on VALIDATION: best T, best m, best E1, best E2,
+       best extended (E1 or E2) and best rule overall. On EVAL, paired over
+       worlds: best m, best extended and best rule minus pure Nash
+       (rule_never), and best extended minus best m: what neighbor cases and
+       the trend add to a rule (Wayne's step 3 question for rules).
+    3. Setting II minus setting I on eval, each setting with its own picks:
+       best rule and best m (the cost of imperfect surveillance to the main
+       result). Pure Nash is the same in both (gate R2), so these are also the
+       differences of the gains over pure Nash.
+    """
+    step2 = load(args.round11_dir, args.days)
+    data, picks = {}, {}
+    print(f"# Round 12 steps 2-3: rules with the planner's case signal, {args.days} days, V3 "
+          "(selection on validation, judgement on eval)\n")
+    print("## Data checks\n")
+    for label, (suffix, key) in SIGNAL_SETTINGS.items():
+        data[label] = load(args.input_dir, args.days, suffix)
+        e1 = e1_rules(key)
+        expected = set(step2_policy_names(step2)) | set(e1) | set(E2_RULES)
+        for split in ("validation", "eval"):
+            cells = sorted(data[label][split])
+            bad = []
+            for cell in cells:
+                cell_data = data[label][split][cell]
+                worlds = sorted(cell_data["rule_never"])
+                runs = {len(cell_data["rule_never"][w]) for w in worlds}
+                if len(worlds) != EXPECTED_WORLDS or runs != {EXPECTED_RUNS[split]} or set(cell_data) != expected:
+                    bad.append(f"{cell}: {len(worlds)} worlds, runs {sorted(runs)}, "
+                               f"missing {sorted(expected - set(cell_data))[:3]}, extra {sorted(set(cell_data) - expected)[:3]}")
+            print(f"- setting {label}, {split}: {len(cells)} cells" + (" OK" if not bad else " PROBLEMS: " + "; ".join(bad)))
+        # Gates R1 / R2 against the Round 11 step 2 files of the same cells, both splits.
+        mismatches = compared = 0
+        for split in ("validation", "eval"):
+            for cell in sorted(set(data[label][split]) & set(step2[split])):
+                old_cell = step2[split][cell]
+                policies = [p for p in old_cell if label == "I" or not p.startswith("rule_cases_")]
+                miss, comp = match_round11(data[label][split][cell], old_cell, policies)
+                mismatches, compared = mismatches + miss, compared + comp
+        gate = "R1 (every step 2 row)" if label == "I" else "R2 (rows that do not read cases)"
+        print(f"- setting {label}, gate {gate}: {mismatches} mismatches in {compared} rows "
+              + ("PASS" if mismatches == 0 and compared > 0 else "FAIL"))
+    print()
+
+    for label, (suffix, key) in SIGNAL_SETTINGS.items():
+        e1 = e1_rules(key)
+        candidates = ALL_RULES + e1 + E2_RULES
+        cells = sorted(set(data[label]["validation"]) & set(data[label]["eval"]))
+        print(f"## Setting {label} ({'true counts' if label == 'I' else 'half of the episodes detected, 2-day delay'}), "
+              f"{len(cells)} cells\n")
+        print("| v/v_dom | lambda | best T | best m | best E1 | best E2 | best rule | best m - NE | best ext - NE "
+              "| best rule - NE | best ext - best m | best rule - best m |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for cell in cells:
+            val, ev = data[label]["validation"][cell], data[label]["eval"][cell]
+            scores = {p: run_mean(val, p) for p in candidates}
+            pick = dict(T=pick_best(scores, T_RULES), m=pick_best(scores, M_RULES), e1=pick_best(scores, e1),
+                        e2=pick_best(scores, E2_RULES), ext=pick_best(scores, e1 + E2_RULES),
+                        best=pick_best(scores, candidates), scores=scores)
+            picks[label, cell] = pick
+            worlds = len(ev["rule_never"])
+            cols = [fmt(*paired(ev, pick[k], "rule_never"), worlds=worlds) for k in ("m", "ext", "best")]
+            cols += [fmt(*paired(ev, pick[k], pick["m"]), worlds=worlds) for k in ("ext", "best")]
+            names = [pick[k].removeprefix("rule_").removeprefix("first_").removeprefix("cases_")
+                     for k in ("T", "m", "e1", "e2", "best")]
+            print(f"| {cell[0] / V_DOM:.2f} | {cell[1]:g} | " + " | ".join(names) + " | " + " | ".join(cols) + " |")
+        print()
+
+    shared = sorted(set(cell for (label, cell) in picks if label == "I") & set(cell for (label, cell) in picks if label == "II"))
+    print("## Setting II minus setting I on eval (same runs; each setting with its own validation picks)\n")
+    print("| v/v_dom | lambda | best rule I / II | best rule: II - I | best m I / II | best m: II - I "
+          "| gain over NE, best rule: I / II |")
+    print("|---|---|---|---|---|---|---|")
+    for cell in shared:
+        one, two = picks["I", cell], picks["II", cell]
+        ev1, ev2 = data["I"]["eval"][cell], data["II"]["eval"][cell]
+        worlds = len(ev1["rule_never"])
+        gains = [paired(ev, p["best"], "rule_never")[0] for ev, p in ((ev1, one), (ev2, two))]
+        print(f"| {cell[0] / V_DOM:.2f} | {cell[1]:g} | {one['best'].removeprefix('rule_')} / {two['best'].removeprefix('rule_')} "
+              f"| {fmt(*paired_across(ev2, two['best'], ev1, one['best']), worlds=worlds)} "
+              f"| {one['m'].removeprefix('rule_cases_')} / {two['m'].removeprefix('rule_cases_')} "
+              f"| {fmt(*paired_across(ev2, two['m'], ev1, one['m']), worlds=worlds)} | {gains[0]:+.0f} / {gains[1]:+.0f} |")
+
+    print("\nValidation mean payoff minus pure Nash, top 8 rules per cell (the numbers the selection used):")
+    for (label, cell), pick in sorted(picks.items()):
+        scores = pick["scores"]
+        ranked = sorted(scores, key=lambda p: -scores[p])[:8]
+        print(f"  setting {label}, v/v_dom {cell[0] / V_DOM:.2f}, lambda {cell[1]:g}: "
+              + ", ".join(f"{p.removeprefix('rule_')} {scores[p] - scores['rule_never']:+.0f}" for p in ranked))
+
+
+def step2_policy_names(step2):
+    """Every policy of the Round 11 step 2 files (any cell): the rows a _signal file must contain besides E1 / E2."""
+    for split in step2.values():
+        for cell_data in split.values():
+            return list(cell_data)
+    raise SystemExit("No Round 11 step 2 files found: they are needed for the checks.")
 
 
 if __name__ == "__main__":

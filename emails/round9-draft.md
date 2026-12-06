@@ -1,6 +1,6 @@
 Subject: Results for steps 1–4 (pure Nash benchmark, self-deciders, Figure 5)
 
-Dear Professor Wayne,
+Dear Professor,
 
 Thank you for your feedback. Here are the results for steps 1–4. Each 200-person cell gives the mean over 20 worlds (50 paired runs each), the 95% CI over worlds, and the number of worlds in which the first policy is ahead.
 

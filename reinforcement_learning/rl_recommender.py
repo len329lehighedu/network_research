@@ -37,6 +37,7 @@ from network_game import count_attending_neighbors, extra_cost_with_contact_valu
 from reinforcement_learning.bandit_toy import grad_log_softmax, softmax_policy
 
 
+
 def draw_profile_from_levels(groups, levels, rng):
     """Return an attendance profile (string of A/H) with levels[j] attendees in community j.
 
@@ -665,13 +666,42 @@ class CommunityRotationRule:
                     information the other rules and the planned RL do not see,
                     so it measures the value of that information, not the
                     room for the RL.
+    Round 12, step 3 (D8; they need a case_signal, see run_rl_trajectory,
+    which passes the planner's own count O as community_counts plus
+    neighbor = N and trend = T):
+      "own_or_neighbor"  param = (m, n_star): rotate when the community sees
+                    at least m cases OR its neighbor cases N reach n_star
+                    (Wayne's "own or neighbor cases >= m", with N in its own
+                    units: expected contacts with infected people in other
+                    communities). n_star = inf is min_cases m.
+      "trend_lower" param = m: min_cases m, with the threshold one lower while
+                    the count rises: rotate when O >= m, or O = m - 1 and the
+                    2-day trend T >= 1. With m = 1 this is min_cases 1 (T >= 1
+                    is impossible at O = 0, since T = 0 - O(d - 2) <= 0).
+    Round 12, D10 (E3, read from the greedy maps of the setting II PPO):
+      "own_raised"  param = (m, c): rotate when O >= m + c * N. Neighbor cases
+                    RAISE the own-case bar, the opposite of own_or_neighbor:
+                    a community rotates for a LOCAL outbreak, not for one that
+                    is already everywhere around it. Ties rotate. c = 0 is
+                    min_cases ceil(m).
     The rules use no random numbers. Every call is recorded in `decisions`
     (one boolean row per day), for the rotating share and the plots.
     community_follow (yesterday's share of each community whose action equaled
     their signal) is used only by follow_cases (and later by the RL).
     """
 
-    KINDS = ("always", "never", "first_days", "min_cases", "follow_cases", "hysteresis", "exposure")
+    KINDS = ("always", "never", "first_days", "min_cases", "follow_cases", "hysteresis", "exposure",
+             "own_or_neighbor", "trend_lower", "own_raised")
+    # own_raised compares O with m + c * N. N is a multiple of 1/25 (integer
+    # edges x integer cases / 25) and the grid's m, c are multiples of 1/4, so
+    # m + c * N is a multiple of 1/100: O - (m + c * N) is either exactly 0 (a
+    # tie, which rotates) or at least 0.01 away from 0. N arrives as
+    # np.round(links @ shares, 9), a float that can sit one ulp away from k / 25,
+    # so a tie can come out a hair above O and stop the rotation. The test
+    # subtracts this tolerance on the bar side: far below 0.01, far above float
+    # error. (On the D10 grid with N = round(k / 25, 9), O 0-19, k 0-400, a plain
+    # comparison already agrees with the exact one; the tolerance keeps it so.)
+    TIE_TOL = 1e-9
 
     def __init__(self, kind, param=None):
         if kind not in self.KINDS:
@@ -681,10 +711,15 @@ class CommunityRotationRule:
         self.kind, self.param = kind, param
         # run_rl_trajectory passes exposure=... only to rules that ask for it.
         self.needs_exposure = kind == "exposure"
+        # Round 12: rules that read neighbor cases N and trend T (step 3 kinds)
+        # set this; run_rl_trajectory then passes neighbor=..., trend=...
+        self.needs_signal = kind in ("own_or_neighbor", "trend_lower", "own_raised")
         self.rotating = None          # hysteresis memory: who rotated yesterday
         self.decisions = []
 
-    def __call__(self, day, community_counts, community_follow, exposure=None):
+    def __call__(self, day, community_counts, community_follow, exposure=None, neighbor=None, trend=None):
+        if self.needs_signal and (neighbor is None or trend is None):
+            raise ValueError(f"kind {self.kind!r} reads neighbor cases and trend: run it with a case_signal.")
         counts = np.asarray(community_counts)
         follow = np.asarray(community_follow)
         if self.kind == "always":
@@ -711,6 +746,30 @@ class CommunityRotationRule:
             # m_off; elsewhere it starts only if counts >= m_on.
             rotate = np.where(self.rotating, counts >= m_off, counts >= m_on)
             self.rotating = rotate.copy()
+        elif self.kind == "own_or_neighbor":
+            m, n_star = self.param
+            neighbor = np.asarray(neighbor, dtype=float)
+            # counts and neighbor have shape (n_communities,).
+            # Fill `...`: rotate, bool (n_communities,): True where the
+            # community's own count is at least m OR its neighbor cases are at
+            # least n_star (two comparisons joined by the elementwise |).
+            rotate = (counts >= m) | (neighbor >= n_star)
+        elif self.kind == "trend_lower":
+            m = self.param
+            trend = np.asarray(trend)
+            # Fill `...`: rotate, bool (n_communities,): True where counts >= m,
+            # OR where the count is exactly one below m (counts == m - 1) AND
+            # the trend is rising (trend >= 1). Use & inside, | between.
+            rotate = (counts >= m) | ((counts == m - 1) & (trend >= 1))
+        elif self.kind == "own_raised":
+            m, c = self.param
+            neighbor = np.asarray(neighbor, dtype=float)
+            # counts and neighbor have shape (n_communities,).
+            # Fill `...`: rotate, bool (n_communities,): True where the own
+            # count reaches the raised bar m + c * neighbor, ties included.
+            # One comparison; subtract self.TIE_TOL on the bar side so that an
+            # exact tie computed as 1.0000000000000002 still rotates.
+            rotate = counts - (m + c * neighbor) >= -self.TIE_TOL
         else:
             rotate = (counts >= 1) | (np.asarray(exposure) >= self.param)
         rotate = np.asarray(rotate, dtype=bool)
@@ -1406,7 +1465,7 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
                       label_expiry=None, case_price_scale=1.0, switch_prob=0.0, switch_rng=None,
                       switch_days=None, switch_target="random", cohort_groups=None, cohort_alternate=True,
                       rotation_days=None, switch_policy=None, introductions_by_day=None, type_flips_by_day=None,
-                      community_rule=None):
+                      community_rule=None, case_signal=None):
     """Play a scenario-lottery table on the simulator for `days` days, any network size.
 
     Round 11: introductions_by_day and type_flips_by_day are None or boolean
@@ -1534,6 +1593,17 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
     With strategies, a fifth output is returned: the strategy array used on
     each day 0..days (the last row is after the final update), as the
     willingness history of run_fixed_rotation_trajectory.
+
+    case_signal (Round 12, step 2; "community_rotation" only): None keeps
+    Round 11's signal (the true infected count per community). Otherwise a
+    case_signal.CaseSignal built for THIS run: every morning, before the rule
+    is asked, observe(day, infected) is called with the start-of-day state, and
+    the rule gets the planner's own signal O (D7) as its case count. A rule (or
+    policy) with needs_signal = True also gets neighbor=N (D5) and trend=T (D6).
+    With detect_prob 1 and delay 0, O is the true count, so every Round 11 row
+    is reproduced (gate R1). Only the planner's view changes: infections,
+    payoffs, the follow rate, the pure Nash repair (people respond to the true
+    risk, as in every round) and the exposure rule (step 2b) are untouched.
     """
     from multiday_game import actions_from_strategies, random_type_flips, run_one_day, update_willingness
 
@@ -1561,6 +1631,8 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             raise ValueError(f"mechanism {mechanism!r} is a V3 mechanism and needs cohort_groups.")
         from multiday_game import fixed_rotation_actions
         cohort_schedule = fixed_rotation_actions(cohort_groups, days)
+    if case_signal is not None and mechanism != "community_rotation":
+        raise ValueError("case_signal is only read by mechanism 'community_rotation'.")
     if mechanism == "community_rotation":
         if community_rule is None:
             raise ValueError("mechanism 'community_rotation' needs community_rule.")
@@ -1674,9 +1746,30 @@ def run_rl_trajectory(graph, groups, initial_infected, table, days, beta, gamma,
             else:
                 community_follow = np.ones(n_communities)
             extra = {}
+            if case_signal is not None:
+                # Round 12, step 2. The planner's own view replaces the true
+                # count. observe must run EVERY morning, in order (it updates
+                # the detection flags even while the delay hides that morning),
+                # so it is called here, before anything can skip a day.
+                # Fill `...`: one call to case_signal.observe for this morning:
+                # today's day and the START-of-day infected state (the same
+                # array the true counts above are computed from). It returns
+                # (own, neighbor, trend).
+                own, neighbor, trend = case_signal.observe(day, infected)
+                # Fill `...`: what the rule sees as the case count from now on.
+                community_counts = own
+                if getattr(community_rule, "needs_signal", False):
+                    extra["neighbor"], extra["trend"] = neighbor, trend
             if getattr(community_rule, "needs_exposure", False):
                 # Edges from each community to people infected this morning in other communities.
                 extra["exposure"] = np.bincount(cross_source[infected[cross_target]], minlength=n_communities)
+            if getattr(community_rule, "needs_true_total", False):
+                # Round 12, step 3 (D9): the PPO critic's privileged input, the
+                # TRUE number of infected people this morning (start of day,
+                # the array the true counts above come from), whatever the
+                # planner's signal shows. Only the step 3 learner asks for it,
+                # and it reaches only its critic (training), never a decision.
+                extra["true_total"] = int(infected.sum())
             rotating_communities = np.asarray(community_rule(day, community_counts, community_follow, **extra),
                                               dtype=bool)
             if rotating_communities.all():
@@ -1853,7 +1946,8 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
                        rl_mechanism="lottery", behavior="v1", include_random_ne=False, include_follower_ne=False,
                        include_social_ne=False, include_social_price=False, include_switch_grid=False,
                        include_switch_schedule=False, include_cohort=False, include_rotation_hybrid=False,
-                       intro_rate=0.0, flip_prob=0.0, include_community_rules=False, include_extra_rules=False):
+                       intro_rate=0.0, flip_prob=0.0, include_community_rules=False, include_extra_rules=False,
+                       detect_prob=1.0, detect_delay=0, include_signal_rules=False, include_e3_rules=False):
     """Run RL, rotation (one per group split) and no recommendation on the same seed: {policy: summary}.
 
     rl_table=None (Round 11) skips the "rl" row (the Round 9 learned lottery),
@@ -1874,6 +1968,17 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     RULE_EXPOSURE), plus rule_never, rule_cases_m1 and rule_cases_m2 when
     include_community_rules is off, so a step 2b file pairs with itself and
     with the step 2 file of the same seed. Same fresh eighth stream per row.
+    include_signal_rules (Round 12, step 3, D8; V3 only): the extended rules
+    "rule_e1_m{m}_n{n_star:.2f}" (own_or_neighbor) and "rule_e2_m{m}"
+    (trend_lower), with the n_star grid of the setting (detect_prob,
+    detect_delay) from RULE_E1_NEIGHBOR, plus rule_never, rule_cases_m1 and
+    rule_cases_m2 when include_community_rules is off (pairing checks).
+    include_e3_rules (Round 12, D10 stage 2; V3, setting II only): the E3 rows
+    "rule_e3_m{m:g}_c{c:.2f}" (own_raised, rotate iff O >= m + c * N) for m in
+    RULE_E3_MIN_CASES and c in RULE_E3_RAISE, plus rule_never, rule_cases_m1
+    and rule_cases_m2 when no other rule family is on (pairing with the
+    _signal file of the same seed). Same fresh eighth stream per row, so the
+    order of the rows does not change any row.
 
     Round 11, step 1 (outside events, see daily_event_mask in game/multiday_game.py):
     intro_rate = expected number of people infected from OUTSIDE the network
@@ -1885,6 +1990,15 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     every policy, like the SIS draws. The draws are made even at rate 0, and
     the first ten streams are untouched, so intro_rate = flip_prob = 0
     reproduces every earlier row exactly.
+
+    Round 12, step 2 (D7): every community-rule row sees the planner's case
+    signal through its own case_signal.CaseSignal (built fresh per row):
+    detected cases with probability detect_prob per infection episode, seen
+    detect_delay days late. The detection coins are a (days + 1) x N uniform
+    matrix from a NEW thirteenth stream, drawn even at detect_prob 1 and shared
+    by every rule row. The defaults (1, 0) give the true counts, so every
+    Round 11 row is reproduced (gate R1). Rows that are not community rules do
+    not read cases, so they never change with these two settings.
 
     Paired like compare_policies_once in game/multiday_game.py: the same
     spawn(7) streams in the same order, the same SIS draws for every policy,
@@ -1957,14 +2071,14 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
 
     params = dict(beta=beta, gamma=gamma, L_day=L_day, c=c, v=v)
     n_people = graph.number_of_nodes()
-    # spawn(12) returns the same first children as spawn(7), ..., spawn(10)
-    # (child i has spawn key (i,)), so the Report 7-10 rows are reproduced
+    # spawn(13) returns the same first children as spawn(7), ..., spawn(12)
+    # (child i has spawn key (i,)), so the Report 7-11 rows are reproduced
     # exactly. The tenth child is the p-rule's switch stream (Round 10); the
     # eleventh and twelfth are the outside introductions and the type flips
-    # (Round 11).
+    # (Round 11); the thirteenth is the detection coins (Round 12, D7).
     (sis_seed, decision_seed, _imitation_seed, recommendation_seed, revision_seed,
      willingness_seed, _shuffle_seed, random_ne_seed, follower_ne_seed,
-     switch_seed, intro_seed, flip_seed) = np.random.SeedSequence(seed).spawn(12)
+     switch_seed, intro_seed, flip_seed, detect_seed) = np.random.SeedSequence(seed).spawn(13)
     rng = np.random.default_rng
 
     if behavior not in ("v1", "v3"):
@@ -1983,6 +2097,9 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     # expected outside cases per day / N.
     shared_draws["introductions_by_day"] = daily_event_mask(n_people, days, intro_rate / n_people, rng(intro_seed))
     shared_draws["type_flips_by_day"] = daily_event_mask(n_people, days, flip_prob, rng(flip_seed))
+    # Round 12 (D7): detection coins U13, row t for the morning of day t. Only
+    # the community-rule rows below read them.
+    detect_uniforms = rng(detect_seed).random((days + 1, n_people))
 
     results = {}
     states, payoffs, actions = run_no_recommendation_trajectory(
@@ -2106,9 +2223,9 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
             summary["rotation_days"] = days if T is None else T
             results[f"rot_then_ne_T{'all' if T is None else T}"] = summary
 
-    if (include_community_rules or include_extra_rules) and not v3:
-        raise ValueError("include_community_rules / include_extra_rules need behavior 'v3' "
-                         "(rotation days ask for sacrifices).")
+    if (include_community_rules or include_extra_rules or include_signal_rules or include_e3_rules) and not v3:
+        raise ValueError("include_community_rules / include_extra_rules / include_signal_rules / include_e3_rules "
+                         "need behavior 'v3' (rotation days ask for sacrifices).")
     rules = []
     if include_community_rules:
         rules += [("rule_always", CommunityRotationRule("always")), ("rule_never", CommunityRotationRule("never"))]
@@ -2124,13 +2241,56 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
         rules += [(f"rule_follow_f{f:.2f}", CommunityRotationRule("follow_cases", f)) for f in RULE_FOLLOW_THRESHOLDS]
         rules += [(f"rule_hyst_on{a}_off{b}", CommunityRotationRule("hysteresis", (a, b))) for a, b in RULE_HYSTERESIS]
         rules += [(f"rule_expo_e{e}", CommunityRotationRule("exposure", e)) for e in RULE_EXPOSURE]
+    if include_signal_rules:
+        # Round 12, step 3 (D8). The n_star grid belongs to a setting (it is
+        # the N quantiles of THAT signal), so only D8's two settings are allowed.
+        setting = (float(detect_prob), int(detect_delay))
+        if setting not in RULE_E1_NEIGHBOR:
+            raise ValueError(f"no D8 n_star grid for (detect_prob, detect_delay) = {setting}; "
+                             f"known: {sorted(RULE_E1_NEIGHBOR)}")
+        if not include_community_rules:
+            rules += [("rule_never", CommunityRotationRule("never")),
+                      ("rule_cases_m1", CommunityRotationRule("min_cases", 1)),
+                      ("rule_cases_m2", CommunityRotationRule("min_cases", 2))]
+        # Fill `...`: the E1 rows, a list of (name, rule) pairs, one for every
+        # (m, n_star) with m in RULE_E1_MIN_CASES (outer loop) and n_star in
+        # RULE_E1_NEIGHBOR[setting] (inner loop). Name f"rule_e1_m{m}_n{n_star:.2f}",
+        # rule CommunityRotationRule("own_or_neighbor", (m, n_star)). One list
+        # comprehension with two `for` clauses, like the hysteresis line above.
+        # E1 rows: one per (m, n_star), m outer, n_star inner (12 rows).
+        rules += [(f"rule_e1_m{m}_n{n_star:.2f}", CommunityRotationRule("own_or_neighbor", (m, n_star)))
+                  for m in RULE_E1_MIN_CASES for n_star in RULE_E1_NEIGHBOR[setting]]
+        rules += [(f"rule_e2_m{m}", CommunityRotationRule("trend_lower", m)) for m in RULE_E2_MIN_CASES]
+    if include_e3_rules:
+        # Round 12, D10 stage 2. The E3 grid was read from the setting II PPO
+        # maps, so it is played in setting II only.
+        if (float(detect_prob), int(detect_delay)) != RULE_E3_SETTING:
+            raise ValueError(f"E3 rows are defined for setting II {RULE_E3_SETTING} only, "
+                             f"got ({detect_prob}, {detect_delay}).")
+        if not (include_community_rules or include_extra_rules or include_signal_rules):
+            rules += [("rule_never", CommunityRotationRule("never")),
+                      ("rule_cases_m1", CommunityRotationRule("min_cases", 1)),
+                      ("rule_cases_m2", CommunityRotationRule("min_cases", 2))]
+        # Fill `...`: the E3 rows, a list of (name, rule) pairs, one for every
+        # (m, c) with m in RULE_E3_MIN_CASES (outer loop) and c in RULE_E3_RAISE
+        # (inner loop). Name f"rule_e3_m{m:g}_c{c:.2f}" (the stage 1 names, so the
+        # rows merge with the stage 1 validation files), rule
+        # CommunityRotationRule("own_raised", (m, c)). Same shape as the E1 line.
+        rules += [(f"rule_e3_m{m:g}_c{c:.2f}", CommunityRotationRule("own_raised", (m, c)))
+                  for m in RULE_E3_MIN_CASES for c in RULE_E3_RAISE]
+    if (detect_prob != 1.0 or detect_delay != 0) and not rules:
+        raise ValueError("detect_prob / detect_delay only change community-rule rows; ask for some.")
+    if rules:
+        from reinforcement_learning.case_signal import CaseSignal, community_link_matrix
+        links = community_link_matrix(graph, communities)   # fixed per world, the same for every row
     for name, rule in rules:
         rule_args = (graph, communities, initial_infected, rl_table, days, beta, gamma, L_day, c, v,
                      rng(random_ne_seed), rng(sis_seed))
         states, payoffs, recommendations, actions, strategy_history = run_rl_trajectory(
             *rule_args, **shared_draws, belief=rl_belief, mechanism="community_rotation",
             strategies=willingness, imitation_rng=rng(_imitation_seed),
-            cohort_groups=rotation_groups["even"], community_rule=rule)
+            cohort_groups=rotation_groups["even"], community_rule=rule,
+            case_signal=CaseSignal(communities, links, detect_uniforms, detect_prob, detect_delay))
         summary = summarize_trajectory(graph, states, payoffs, actions, recommendations, strategy_history)
         decisions = np.array(rule.decisions)          # (days, n_communities)
         summary.update(rule_kind=rule.kind, rule_param=rule.param,
@@ -2243,6 +2403,21 @@ RULE_MIN_CASES = (1, 2, 3, 5, 8)
 RULE_FOLLOW_THRESHOLDS = (0.5, 0.55, 0.65, 0.75)
 RULE_HYSTERESIS = ((2, 1), (3, 1), (5, 1), (3, 2))
 RULE_EXPOSURE = (1, 2, 3)
+# Round 12, step 3 (D8). E1 "own_or_neighbor" (m, n_star): m from RULE_E1_MIN_CASES;
+# n_star = the 75/90/95/99th percentiles of N on case-free community-days
+# (O = 0) under m1, validation worlds 0-19 x 2 runs x 8 cells, measured per
+# setting, keyed by (detect_prob, detect_delay): setting I = (1.0, 0),
+# setting II = (0.5, 2). E2 "trend_lower" m from RULE_E2_MIN_CASES.
+RULE_E1_MIN_CASES = (1, 2, 3)
+RULE_E1_NEIGHBOR = {(1.0, 0): (1.44, 2.20, 2.64, 3.48), (0.5, 2): (0.80, 1.28, 1.56, 2.20)}
+RULE_E2_MIN_CASES = (2, 3)
+# Round 12, D10. E3 "own_raised" (m, c): rotate iff O >= m + c * N, setting II
+# only. The grid was read from the greedy maps of the setting II PPO networks
+# (N_cap(O) about (O - m) / c, m 0.5-0.7, c 1-1.3) before any E3 payoff was
+# computed; stage 2 keeps it as run in stage 1 (c = 0 is m1 / m2 already).
+RULE_E3_SETTING = (0.5, 2)
+RULE_E3_MIN_CASES = (0.5, 1, 1.5)
+RULE_E3_RAISE = (0.5, 0.75, 1, 1.25, 1.5)
 
 # A one-cell table for mechanisms that ignore the table (run_rl_trajectory looks
 # a cell up every day); same dummy as switch_policy_rl.DUMMY_TABLE.

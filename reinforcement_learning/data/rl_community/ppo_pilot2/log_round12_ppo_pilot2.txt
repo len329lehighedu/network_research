@@ -1,0 +1,40 @@
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 0/300 | batch payoff 932.16 | rotating 0.502 | entropy 0.692 | kl 0.0011 | clip 0.000 | EV 0.000 | greedy map 0:...... 1:...... 2:...... 3:...... 4:...... 6:...... | 3s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 0/300 | batch payoff 932.16 | rotating 0.502 | entropy 0.692 | kl 0.0008 | clip 0.000 | EV 0.000 | greedy map 0:...... 1:...... 2:...... 3:...... 4:...... 6:...... | 3s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 0/300 | batch payoff 932.16 | rotating 0.502 | entropy 0.689 | kl 0.0038 | clip 0.004 | EV 0.000 | greedy map 0:...... 1:...... 2:...... 3:...... 4:...... 6:...... | 3s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 0/300 | batch payoff 693.84 | rotating 0.102 | entropy 0.344 | kl 0.0010 | clip 0.019 | EV 0.000 | greedy map 0:...... 1:...... 2:...... 3:...... 4:...... 6:...... | 4s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 50/300 | batch payoff 2808.75 | rotating 0.397 | entropy 0.256 | kl 0.0001 | clip 0.000 | EV 0.503 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 166s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 50/300 | batch payoff 2886.43 | rotating 0.398 | entropy 0.414 | kl 0.0004 | clip 0.000 | EV 0.483 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 167s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 50/300 | batch payoff 3339.81 | rotating 0.378 | entropy 0.189 | kl 0.0001 | clip 0.000 | EV 0.796 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 168s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 50/300 | batch payoff 2707.00 | rotating 0.253 | entropy 0.280 | kl 0.0000 | clip 0.000 | EV 0.526 | greedy map 0:...... 1:RR.... 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 173s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 100/300 | batch payoff 3210.30 | rotating 0.366 | entropy 0.070 | kl 0.0002 | clip 0.004 | EV 0.548 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 333s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 100/300 | batch payoff 2431.55 | rotating 0.374 | entropy 0.169 | kl 0.0001 | clip 0.000 | EV 0.551 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 334s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 100/300 | batch payoff 3740.10 | rotating 0.318 | entropy 0.130 | kl 0.0005 | clip 0.007 | EV 0.797 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 335s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 100/300 | batch payoff 2484.98 | rotating 0.310 | entropy 0.214 | kl 0.0002 | clip 0.000 | EV 0.551 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 345s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 150/300 | batch payoff 2482.84 | rotating 0.395 | entropy 0.044 | kl 0.0000 | clip 0.001 | EV 0.518 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 499s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 150/300 | batch payoff 3072.70 | rotating 0.348 | entropy 0.121 | kl 0.0005 | clip 0.004 | EV 0.540 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 500s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 150/300 | batch payoff 2634.84 | rotating 0.325 | entropy 0.178 | kl 0.0001 | clip 0.000 | EV 0.815 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 502s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 150/300 | batch payoff 2174.03 | rotating 0.359 | entropy 0.162 | kl 0.0003 | clip 0.002 | EV 0.507 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 511s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 200/300 | batch payoff 3395.20 | rotating 0.368 | entropy 0.020 | kl 0.0000 | clip 0.001 | EV 0.495 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 663s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 200/300 | batch payoff 3164.59 | rotating 0.366 | entropy 0.078 | kl 0.0001 | clip 0.000 | EV 0.522 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 665s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 200/300 | batch payoff 2632.38 | rotating 0.370 | entropy 0.129 | kl 0.0002 | clip 0.004 | EV 0.788 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 668s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 200/300 | batch payoff 3098.23 | rotating 0.359 | entropy 0.104 | kl 0.0002 | clip 0.004 | EV 0.502 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 676s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 250/300 | batch payoff 3234.00 | rotating 0.378 | entropy 0.013 | kl 0.0000 | clip 0.001 | EV 0.564 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 827s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 250/300 | batch payoff 3503.12 | rotating 0.370 | entropy 0.033 | kl 0.0001 | clip 0.002 | EV 0.549 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 829s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 250/300 | batch payoff 3575.69 | rotating 0.357 | entropy 0.067 | kl 0.0000 | clip 0.000 | EV 0.771 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 833s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 250/300 | batch payoff 3125.18 | rotating 0.372 | entropy 0.057 | kl 0.0000 | clip 0.000 | EV 0.525 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 839s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] update 299/300 | batch payoff 1918.34 | rotating 0.395 | entropy 0.028 | kl 0.0001 | clip 0.001 | EV 0.502 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 986s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] update 299/300 | batch payoff 2237.42 | rotating 0.388 | entropy 0.030 | kl 0.0000 | clip 0.001 | EV 0.508 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 988s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] update 299/300 | batch payoff 1719.18 | rotating 0.393 | entropy 0.050 | kl 0.0001 | clip 0.002 | EV 0.796 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 992s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] update 299/300 | batch payoff 1557.14 | rotating 0.405 | entropy 0.042 | kl 0.0000 | clip 0.000 | EV 0.498 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 997s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] validation greedy: payoff 3208.6, Followers at the end 0.19, rotating share 0.371
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] validation greedy: payoff 3208.6, Followers at the end 0.19, rotating share 0.371
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] validation greedy: payoff 3208.6, Followers at the end 0.19, rotating share 0.371
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] validation greedy: payoff 3208.6, Followers at the end 0.19, rotating share 0.371
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] validation sample: payoff 3210.4, Followers at the end 0.18, rotating share 0.368
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.01_seed0] done in 1147s
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] validation sample: payoff 3169.3, Followers at the end 0.18, rotating share 0.370
+[community_ppo_v07125_lam0100_eps010_ent0_lr0.003_seed0] done in 1149s
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] validation sample: payoff 3373.3, Followers at the end 0.19, rotating share 0.361
+[community_ppo_v07125_lam0100_eps010_ent0gae08_lr0.003_seed0] done in 1153s
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] validation sample: payoff 3284.6, Followers at the end 0.18, rotating share 0.365
+[community_ppo_v07125_lam0100_eps010_ent0p01_lr0.003_seed0] done in 1157s

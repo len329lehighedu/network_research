@@ -1,0 +1,52 @@
+## Runs (update 333): row O = 0 of the greedy map over N (follow 0.45 ... 0.95, T 0)
+
+I 0.50 lam0     e1_m1_n2.20 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.03 0.10 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.123/0.130
+I 0.50 lam0     e1_m1_n2.20 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.01 0.05 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.117/0.125
+I 0.50 lam0     e1_m1_n2.20 seed2: KEEP | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.22 0.44 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.127/0.126
+I 0.50 lam0     e1_m1_n2.20 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.19 0.40 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.112/0.128
+I 0.50 lam0.025 e1_m1_n2.20 seed0: KEEP | O0 rotates at N (f 0.7) >= 3.5 | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.04 0.32 0.69 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.174/0.168
+I 0.50 lam0.025 e1_m1_n2.20 seed1: KEEP | O0 rotates at N (f 0.7) >= 3.0 | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.03 0.20 0.58 0.76 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.168/0.174
+I 0.50 lam0.025 e1_m1_n2.20 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.05 0.09 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.164/0.179
+I 0.50 lam0.025 e1_m1_n2.20 seed3: KEEP | O0 rotates at N (f 0.7) >= 3.5 | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.02 0.08 0.39 0.68 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.150/0.174
+II 0.50 lam0.025 e1_m1_n1.56 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.01 0.01 0.01 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.120/0.119
+II 0.50 lam0.025 e1_m1_n1.56 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.02 0.03 0.04 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.128/0.111
+II 0.50 lam0.025 e1_m1_n1.56 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.124/0.115
+II 0.50 lam0.025 e1_m1_n1.56 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.01 0.01 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.107/0.121
+I 0.50 lam0.05  e1_m1_n2.20 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.04 0.07 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.221/0.210
+I 0.50 lam0.05  e1_m1_n2.20 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.03 0.13 0.29 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.181/0.207
+I 0.50 lam0.05  e1_m1_n2.20 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.04 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.211/0.207
+I 0.50 lam0.05  e1_m1_n2.20 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.01 0.01 0.03 0.11 0.34 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.215/0.206
+I 0.50 lam0.1   e1_m1_n2.20 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.02 0.05 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.284/0.245
+I 0.50 lam0.1   e1_m1_n2.20 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.01 0.02 0.04 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.258/0.268
+I 0.50 lam0.1   e1_m1_n2.20 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.01 0.06 0.24 0.39 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.288/0.268
+I 0.50 lam0.1   e1_m1_n2.20 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 (start 0.11 0.11 0.33 0.72 0.85 0.88) | rot first20/last20 0.266/0.249
+II 0.50 lam0.1   e1_m1_n1.56 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.187/0.107
+II 0.50 lam0.1   e1_m1_n1.56 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.153/0.101
+II 0.50 lam0.1   e1_m1_n1.56 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.172/0.128
+II 0.50 lam0.1   e1_m1_n1.56 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.14 0.81 0.88 0.89 0.89) | rot first20/last20 0.167/0.094
+I 0.75 lam0.1   e1_m2_n2.64 seed0: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.01 (start 0.11 0.11 0.16 0.39 0.73 0.85) | rot first20/last20 0.230/0.352
+I 0.75 lam0.1   e1_m2_n2.64 seed1: LOSE | O0 rotates at N (f 0.7) >= - | O1 all False | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.01 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.11 0.16 0.39 0.73 0.85) | rot first20/last20 0.246/0.258
+I 0.75 lam0.1   e1_m2_n2.64 seed2: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.00 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.11 0.16 0.39 0.73 0.85) | rot first20/last20 0.247/0.335
+I 0.75 lam0.1   e1_m2_n2.64 seed3: LOSE | O0 rotates at N (f 0.7) >= - | O1 all True | P(O0) N=(0.0, 1.0, 2.0, 2.5, 3.0, 3.5): 0.01 0.00 0.00 0.00 0.00 0.00 (start 0.11 0.11 0.16 0.39 0.73 0.85) | rot first20/last20 0.242/0.334
+
+## Cells (fixed reading: >= 3/4 keep = holds E1, >= 3/4 lose = drifts back, else mixed)
+
+I 0.50 lam0 e1_m1_n2.20: keep 1/4 -> drifts back
+I 0.50 lam0.025 e1_m1_n2.20: keep 3/4 -> holds E1
+I 0.50 lam0.05 e1_m1_n2.20: keep 0/4 -> drifts back
+I 0.50 lam0.1 e1_m1_n2.20: keep 0/4 -> drifts back
+I 0.75 lam0.1 e1_m2_n2.64: keep 0/4 -> drifts back
+II 0.50 lam0.025 e1_m1_n1.56: keep 0/4 -> drifts back
+II 0.50 lam0.1 e1_m1_n1.56: keep 0/4 -> drifts back
+
+## Eval, world-paired (mean [95% CI], worlds ahead / 20)
+
+| set | v/v_dom | lam | start rule | used | pick - start E1 | pick - best rule | pick - neutral PPO | rot pick / E1 / neutral |
+|---|---|---|---|---|---|---|---|---|
+| I | 0.50 | 0 | e1_m1_n2.20 | seed0 sample | -379 [-519, -252], 1/20 | -379 [-519, -252], 1/20 (e1_m1_n2.20) | -54 [-101, -4], 6/20 | 0.124/0.131/0.122 |
+| I | 0.50 | 0.025 | e1_m1_n2.20 | seed3 sample | -358 [-516, -204], 4/20 | -358 [-516, -204], 4/20 (e1_m1_n2.20) | -15 [-185, +151], 9/20 | 0.177/0.186/0.170 |
+| I | 0.50 | 0.05 | e1_m1_n2.20 | seed2 sample | -336 [-483, -183], 2/20 | -336 [-483, -183], 2/20 (e1_m1_n2.20) | +25 [-63, +112], 12/20 | 0.204/0.231/0.205 |
+| I | 0.50 | 0.1 | e1_m1_n2.20 | seed2 sample | -289 [-417, -160], 4/20 | -289 [-417, -160], 4/20 (e1_m1_n2.20) | +69 [-33, +169], 13/20 | 0.265/0.307/0.270 |
+| I | 0.75 | 0.1 | e1_m2_n2.64 | seed1 sample | -360 [-555, -169], 5/20 | -360 [-555, -169], 5/20 (e1_m2_n2.64) | -73 [-243, +109], 6/20 | 0.263/0.289/0.335 |
+| II | 0.50 | 0.025 | e1_m1_n1.56 | seed3 greedy | -70 [-223, +88], 9/20 | -70 [-223, +88], 9/20 (e1_m1_n1.56) | +162 [+9, +320], 13/20 | 0.118/0.150/0.084 |
+| II | 0.50 | 0.1 | e1_m1_n1.56 | seed2 sample | -143 [-300, +15], 9/20 | -143 [-300, +15], 9/20 (e1_m1_n1.56) | +62 [-43, +181], 10/20 | 0.124/0.219/0.111 |

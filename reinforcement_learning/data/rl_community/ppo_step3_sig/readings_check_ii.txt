@@ -1,0 +1,22 @@
+
+## setting I
+0.50/0: eval PPO-m1 -27 [-57, +4], 5/20 | PPO-m2 +374 [+189, +561], 15/20 | val best seed-mode minus best rule (e1_m1_n2.20, val gain +1915): -327 -305 -302 -436 | threshold rises with N: 1/4
+0.50/0.025: eval PPO-m1 +0 [+0, +0], 0/20 | PPO-m2 +491 [+360, +617], 19/20 | val best seed-mode minus best rule (e1_m1_n2.20, val gain +2113): -253 -253 -253 -435 | threshold rises with N: 0/4
+0.50/0.05: eval PPO-m1 -2 [-70, +68], 9/20 | PPO-m2 +428 [+281, +581], 18/20 | val best seed-mode minus best rule (e1_m1_n2.20, val gain +1901): -293 -430 -592 -573 | threshold rises with N: 0/4
+0.50/0.1: eval PPO-m1 +0 [+0, +0], 0/20 | PPO-m2 +195 [+85, +290], 16/20 | val best seed-mode minus best rule (e1_m1_n2.20, val gain +1661): -744 -354 -559 -439 | threshold rises with N: 1/4
+0.75/0: eval PPO-m1 -30 [-267, +208], 10/20 | PPO-m2 -22 [-238, +207], 9/20 | val best seed-mode minus best rule (cases_m2, val gain +2496): -186 -448 +87 -68 | threshold rises with N: 0/4
+0.75/0.025: eval PPO-m1 +233 [+72, +395], 14/20 | PPO-m2 +3 [-210, +223], 7/20 | val best seed-mode minus best rule (e1_m2_n2.64, val gain +2079): -244 -156 -0 +146 | threshold rises with N: 0/4
+0.75/0.05: eval PPO-m1 +36 [-142, +208], 11/20 | PPO-m2 -95 [-272, +72], 10/20 | val best seed-mode minus best rule (e1_m1_n2.64, val gain +1901): -85 +164 +263 -56 | threshold rises with N: 0/4
+0.75/0.1: eval PPO-m1 +70 [-98, +231], 12/20 | PPO-m2 -104 [-243, +27], 6/20 | val best seed-mode minus best rule (e1_m2_n2.64, val gain +1690): -308 -175 -216 -300 | threshold rises with N: 0/4
+networks with m1 at N=0 but not at N=1 (follow 0.6): 2/32
+
+## setting II
+0.50/0: eval PPO-m1 +23 [+1, +46], 13/20 | PPO-m2 +548 [+373, +727], 18/20 | val best seed-mode minus best rule (e1_m1_n1.28, val gain +1136): -347 -63 -59 -246 | threshold rises with N: 2/4
+0.50/0.025: eval PPO-m1 -203 [-363, -52], 6/20 | PPO-m2 +322 [+172, +477], 17/20 | val best seed-mode minus best rule (e1_m1_n1.56, val gain +1150): -465 -191 -169 -232 | threshold rises with N: 3/4
+0.50/0.05: eval PPO-m1 -17 [-129, +88], 10/20 | PPO-m2 +312 [+206, +414], 19/20 | val best seed-mode minus best rule (e1_m1_n1.56, val gain +910): -130 -82 -111 -212 | threshold rises with N: 2/4
+0.50/0.1: eval PPO-m1 -99 [-241, +43], 8/20 | PPO-m2 +98 [-41, +240], 11/20 | val best seed-mode minus best rule (e1_m1_n1.56, val gain +848): -232 -113 -119 -210 | threshold rises with N: 4/4
+0.75/0: eval PPO-m1 +60 [-217, +346], 10/20 | PPO-m2 +467 [+236, +681], 18/20 | val best seed-mode minus best rule (cases_m1, val gain +1798): -166 -39 -113 -223 | threshold rises with N: 2/4
+0.75/0.025: eval PPO-m1 +285 [-39, +605], 12/20 | PPO-m2 +629 [+416, +866], 19/20 | val best seed-mode minus best rule (e2_m2, val gain +1590): +159 -52 -80 -65 | threshold rises with N: 3/4
+0.75/0.05: eval PPO-m1 +166 [-37, +368], 12/20 | PPO-m2 +390 [+191, +580], 16/20 | val best seed-mode minus best rule (cases_m2, val gain +1362): -100 -38 -4 +59 | threshold rises with N: 3/4
+0.75/0.1: eval PPO-m1 +163 [-24, +332], 14/20 | PPO-m2 +191 [+59, +334], 15/20 | val best seed-mode minus best rule (cases_m2, val gain +1087): +96 +142 +197 +115 | threshold rises with N: 4/4
+networks with m1 at N=0 but not at N=1 (follow 0.6): 23/32

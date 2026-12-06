@@ -1,6 +1,6 @@
 Subject: Results for steps 1–4 (outside cases, 120 days, community rules, RL)
 
-Dear Professor Wayne,
+Dear Professor,
 
 Thank you for your guidance. Here is what I found:
 (1) The rule "rotate a community while it has at least m cases" beats pure Nash by 1,100–2,400 over 120 days in every setting, far more than any other rule.

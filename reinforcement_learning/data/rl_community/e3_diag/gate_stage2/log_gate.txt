@@ -1,0 +1,17 @@
+[community_rules_validation_v04750_lam0000_eps010_w00_d120_p050_lag2_e3] 25 runs in 97s | never 4771.8, m1 4980.8, best rule_e3_m1.5_c0.75 5366.2
+[community_rules_validation_v04750_lam0025_eps010_w00_d120_p050_lag2_e3] 25 runs in 97s | never 3187.6, m1 4113.6, best rule_e3_m1_c1.50 4359.8
+[community_rules_validation_v04750_lam0025_eps010_w19_d120_p050_lag2_e3] 25 runs in 98s | never 2626.1, m1 3651.0, best rule_e3_m0.5_c0.50 3902.7
+[community_rules_validation_v04750_lam0000_eps010_w19_d120_p050_lag2_e3] 25 runs in 98s | never 4018.3, m1 4514.3, best rule_e3_m0.5_c0.50 5494.5
+[community_rules_validation_v04750_lam0050_eps010_w00_d120_p050_lag2_e3] 25 runs in 100s | never 2019.4, m1 3192.6, best rule_e3_m1.5_c0.75 3228.7
+[community_rules_validation_v04750_lam0100_eps010_w00_d120_p050_lag2_e3] 25 runs in 99s | never 545.3, m1 1450.8, best rule_e3_m0.5_c1.25 1899.5
+[community_rules_validation_v04750_lam0050_eps010_w19_d120_p050_lag2_e3] 25 runs in 101s | never 2105.4, m1 2185.3, best rule_e3_m0.5_c0.50 2559.7
+[community_rules_validation_v04750_lam0100_eps010_w19_d120_p050_lag2_e3] 25 runs in 101s | never 859.0, m1 1120.1, best rule_cases_m2 1773.6
+[community_rules_validation_v07125_lam0000_eps010_w00_d120_p050_lag2_e3] 25 runs in 101s | never 4791.2, m1 6405.2, best rule_e3_m1_c0.75 7332.1
+[community_rules_validation_v07125_lam0025_eps010_w00_d120_p050_lag2_e3] 25 runs in 101s | never 4055.1, m1 5201.8, best rule_e3_m0.5_c0.75 5712.7
+[community_rules_validation_v07125_lam0000_eps010_w19_d120_p050_lag2_e3] 25 runs in 102s | never 3630.5, m1 5043.2, best rule_e3_m0.5_c1.50 6745.5
+[community_rules_validation_v07125_lam0025_eps010_w19_d120_p050_lag2_e3] 25 runs in 102s | never 2924.3, m1 4016.1, best rule_e3_m1_c1.50 5233.8
+[community_rules_validation_v07125_lam0050_eps010_w00_d120_p050_lag2_e3] 25 runs in 101s | never 2616.5, m1 4499.3, best rule_cases_m1 4499.3
+[community_rules_validation_v07125_lam0100_eps010_w00_d120_p050_lag2_e3] 25 runs in 101s | never 1076.8, m1 2577.9, best rule_e3_m1_c1.25 2913.6
+[community_rules_validation_v07125_lam0050_eps010_w19_d120_p050_lag2_e3] 25 runs in 101s | never 2495.8, m1 2761.6, best rule_e3_m1_c1.25 4543.9
+[community_rules_validation_v07125_lam0100_eps010_w19_d120_p050_lag2_e3] 25 runs in 101s | never 1763.9, m1 2293.3, best rule_e3_m1.5_c0.75 3284.1
+gate end 10:33

@@ -1,0 +1,33 @@
+[readout_v04750_lam0100_eps010_seed0] warm-up done: EV first / last 10 updates 0.555 / 0.783
+[readout_v04750_lam0050_eps010_seed0] warm-up done: EV first / last 10 updates 0.599 / 0.869
+[readout_v04750_lam0025_eps010_seed0] warm-up done: EV first / last 10 updates 0.594 / 0.907
+[readout_v04750_lam0000_eps010_seed0] warm-up done: EV first / last 10 updates 0.560 / 0.943
+[readout_v04750_lam0100_eps010_seed0] done in 631s | E1-N decisions rotate 24530 / stay 9556 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.61 | one update dP(O0 N3.0) +0.0067
+[readout_v04750_lam0050_eps010_seed0] done in 638s | E1-N decisions rotate 19501 / stay 7554 | lambda_GAE 0.8 gap A(rot) - A(stay) +2.52 | one update dP(O0 N3.0) -0.0103
+[readout_v04750_lam0025_eps010_seed0] done in 646s | E1-N decisions rotate 15452 / stay 6187 | lambda_GAE 0.8 gap A(rot) - A(stay) +2.39 | one update dP(O0 N3.0) -0.0263
+[readout_v04750_lam0000_eps010_seed0] done in 659s | E1-N decisions rotate 11388 / stay 4569 | lambda_GAE 0.8 gap A(rot) - A(stay) +1.94 | one update dP(O0 N3.0) +0.0057
+[readout_v04750_lam0000_eps010_seed1] warm-up done: EV first / last 10 updates 0.589 / 0.943
+[readout_v04750_lam0050_eps010_seed1] warm-up done: EV first / last 10 updates 0.599 / 0.867
+[readout_v04750_lam0025_eps010_seed1] warm-up done: EV first / last 10 updates 0.600 / 0.906
+[readout_v04750_lam0100_eps010_seed1] warm-up done: EV first / last 10 updates 0.561 / 0.782
+[readout_v04750_lam0000_eps010_seed1] done in 642s | E1-N decisions rotate 12351 / stay 4968 | lambda_GAE 0.8 gap A(rot) - A(stay) +1.88 | one update dP(O0 N3.0) -0.0183
+[readout_v04750_lam0050_eps010_seed1] done in 628s | E1-N decisions rotate 19226 / stay 7623 | lambda_GAE 0.8 gap A(rot) - A(stay) -0.54 | one update dP(O0 N3.0) +0.0035
+[readout_v04750_lam0100_eps010_seed1] done in 618s | E1-N decisions rotate 24854 / stay 9519 | lambda_GAE 0.8 gap A(rot) - A(stay) +1.24 | one update dP(O0 N3.0) -0.0208
+[readout_v04750_lam0025_eps010_seed1] done in 640s | E1-N decisions rotate 14980 / stay 5925 | lambda_GAE 0.8 gap A(rot) - A(stay) +2.50 | one update dP(O0 N3.0) -0.0006
+[readout_v04750_lam0100_eps010_seed2] warm-up done: EV first / last 10 updates 0.558 / 0.798
+[readout_v04750_lam0050_eps010_seed2] warm-up done: EV first / last 10 updates 0.582 / 0.874
+[readout_v04750_lam0025_eps010_seed2] warm-up done: EV first / last 10 updates 0.606 / 0.911
+[readout_v04750_lam0000_eps010_seed2] warm-up done: EV first / last 10 updates 0.603 / 0.948
+[readout_v04750_lam0100_eps010_seed2] done in 616s | E1-N decisions rotate 25493 / stay 9915 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.58 | one update dP(O0 N3.0) -0.0225
+[readout_v04750_lam0050_eps010_seed2] done in 627s | E1-N decisions rotate 19991 / stay 7993 | lambda_GAE 0.8 gap A(rot) - A(stay) -1.22 | one update dP(O0 N3.0) -0.0201
+[readout_v04750_lam0025_eps010_seed2] done in 634s | E1-N decisions rotate 16082 / stay 6363 | lambda_GAE 0.8 gap A(rot) - A(stay) +1.34 | one update dP(O0 N3.0) -0.0157
+[readout_v04750_lam0000_eps010_seed2] done in 641s | E1-N decisions rotate 10889 / stay 4213 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.56 | one update dP(O0 N3.0) +0.0264
+[readout_v04750_lam0100_eps010_seed3] warm-up done: EV first / last 10 updates 0.565 / 0.789
+[readout_v04750_lam0000_eps010_seed3] warm-up done: EV first / last 10 updates 0.581 / 0.946
+[readout_v04750_lam0050_eps010_seed3] warm-up done: EV first / last 10 updates 0.595 / 0.873
+[readout_v04750_lam0025_eps010_seed3] warm-up done: EV first / last 10 updates 0.578 / 0.911
+[readout_v04750_lam0100_eps010_seed3] done in 614s | E1-N decisions rotate 25560 / stay 9939 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.78 | one update dP(O0 N3.0) +0.0065
+[readout_v04750_lam0050_eps010_seed3] done in 625s | E1-N decisions rotate 18906 / stay 7609 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.29 | one update dP(O0 N3.0) -0.0145
+[readout_v04750_lam0000_eps010_seed3] done in 640s | E1-N decisions rotate 11186 / stay 4377 | lambda_GAE 0.8 gap A(rot) - A(stay) +2.86 | one update dP(O0 N3.0) -0.0234
+[readout_v04750_lam0025_eps010_seed3] done in 633s | E1-N decisions rotate 15374 / stay 6223 | lambda_GAE 0.8 gap A(rot) - A(stay) +0.79 | one update dP(O0 N3.0) -0.0032
+chain end 11:43

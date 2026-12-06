@@ -8,7 +8,7 @@ step 2 is settled. In the paper the lookahead is called the best recommender tha
 
 **Step 1, followers under V3 (10 people).** Under the daily CE the share of followers stays near its starting 0.5; under fixed rotation it falls to about 0.2 by day 14. Daily CE − fixed rotation on day 14: +0.28 [0.27, 0.29] at v = 0, +0.19 at 0.14, +0.42 at 0.28. Following the CE is a best response, so followers earn as much as self-deciders; following the rotation often is not.
 
-**Step 2, RL against the lookahead gap (10 people).** Evaluated exactly, the RL at v = 0.14 from node 4 is +0.75 over the daily CE on the full state (simulated +1.50 [0.30, 2.77]), and −0.17 in the count model, below the lookahead bound (+0.09). The gain is a full-state effect of a rule that sees only the count: from node 0 the same table loses 0.92. On 10 people RL approximates the daily CE and does not beat it. Settled by Wayne (2026-11-23).
+**Step 2, RL against the lookahead gap (10 people).** Evaluated exactly, the RL at v = 0.14 from node 4 is +0.75 over the daily CE on the full state (simulated +1.50 [0.30, 2.77]), and −0.17 in the count model, below the lookahead bound (+0.09). The gain is a full-state effect of a rule that sees only the count: from node 0 the same table loses 0.92. On 10 people RL approximates the daily CE and does not beat it. Settled by the professor (2026-11-23).
 
 **Step 3, v as a share of v_dom.**
 
@@ -23,7 +23,7 @@ step 2 is settled. In the paper the lookahead is called the best recommender tha
 
 Same model and runs as Report 7: the 10-person network of two five-person cliques joined by edge (4, 5), initial case node 4 (bridge) or node 0 (within group), 14 days, β = 0.04, γ = 0.20, infection cost 10 per person-day, home cost 0.05, simulation seed 123, bootstrap seed 456 with 2,000 draws. No new simulation runs were needed for steps 1 and 2; everything below is computed from saved files or exactly.
 
-Decisions for step 3, taken without asking Wayne: v_dom = β(L/γ)π(1−π) = 2π(1−π) is evaluated at the initial prevalence (π = 0.1 on 10 people, so v_dom = 0.18; π = 0.05 on 200 people, so v_dom = 0.095); and the 200-person RL is made obedient under the analog of the last-same-phase belief. A person only sees their own signal, so "same phase" means the most recent day on which they received the same signal (A or H). The person believes each neighbor repeats what that neighbor actually did on that day. If the person has not received that signal before, they believe neighbors follow their recommendations, the same fallback the rotation belief uses.
+Decisions for step 3, taken without asking the professor: v_dom = β(L/γ)π(1−π) = 2π(1−π) is evaluated at the initial prevalence (π = 0.1 on 10 people, so v_dom = 0.18; π = 0.05 on 200 people, so v_dom = 0.095); and the 200-person RL is made obedient under the analog of the last-same-phase belief. A person only sees their own signal, so "same phase" means the most recent day on which they received the same signal (A or H). The person believes each neighbor repeats what that neighbor actually did on that day. If the person has not received that signal before, they believe neighbors follow their recommendations, the same fallback the rotation belief uses.
 
 ## Step 2: RL against the lookahead gap
 
@@ -454,4 +454,4 @@ Outputs: `reinforcement_learning/data/rl_community/rl_community_v3_repaired_b1_v
 
 ## Step 4: outline
 
-Waiting for Wayne's comments.
+Waiting for the professor's comments.

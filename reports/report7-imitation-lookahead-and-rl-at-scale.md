@@ -1,6 +1,6 @@
 # Report 7 — Imitation, exact lookahead, and RL at scale
 
-**Communication log:** Reply to the Report 6 results email (pasted in chat on 2026-11-20, not yet in the PDF). The report follows Wayne's next steps 1–4. The one-page outline (step 4) is at the end.
+**Communication log:** Reply to the Report 6 results email (pasted in chat on 2026-11-20, not yet in the PDF). The report follows the professor's next steps 1–4. The one-page outline (step 4) is at the end.
 
 ## Inputs
 

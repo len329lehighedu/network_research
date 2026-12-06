@@ -1,3 +1,0 @@
-policy,v,target,lr,seed_id,mode,val_payoff,val_followers_end,val_mean_q
-switch_rl_contacts_v04750_lr0.01_seed0_greedy,0.0475,contacts,0.01,0,greedy,333.52225999999985,0.0021800000000000005,0.1
-switch_rl_contacts_v04750_lr0.01_seed0_sample,0.0475,contacts,0.01,0,sample,309.95850999999976,0.0,0.4685047619047619

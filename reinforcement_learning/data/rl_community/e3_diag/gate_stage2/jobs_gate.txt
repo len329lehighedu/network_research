@@ -1,0 +1,16 @@
+--v 0.0475 --intro-rate 0 --world 0
+--v 0.0475 --intro-rate 0 --world 19
+--v 0.0475 --intro-rate 0.025 --world 0
+--v 0.0475 --intro-rate 0.025 --world 19
+--v 0.0475 --intro-rate 0.05 --world 0
+--v 0.0475 --intro-rate 0.05 --world 19
+--v 0.0475 --intro-rate 0.1 --world 0
+--v 0.0475 --intro-rate 0.1 --world 19
+--v 0.07125 --intro-rate 0 --world 0
+--v 0.07125 --intro-rate 0 --world 19
+--v 0.07125 --intro-rate 0.025 --world 0
+--v 0.07125 --intro-rate 0.025 --world 19
+--v 0.07125 --intro-rate 0.05 --world 0
+--v 0.07125 --intro-rate 0.05 --world 19
+--v 0.07125 --intro-rate 0.1 --world 0
+--v 0.07125 --intro-rate 0.1 --world 19

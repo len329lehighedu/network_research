@@ -1,0 +1,140 @@
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 0 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 1 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 2 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 3 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 4 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 5 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 6 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 7 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 8 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 9 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 10 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 11 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 12 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 13 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 14 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 15 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 16 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 17 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 18 --runs 50
+--v 0.0475 --lam 0 --m 1 --n-star 2.20 --world 19 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 0 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 1 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 2 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 3 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 4 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 5 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 6 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 7 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 8 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 9 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 10 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 11 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 12 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 13 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 14 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 15 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 16 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 17 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 18 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 2.20 --world 19 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 0 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 1 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 2 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 3 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 4 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 5 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 6 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 7 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 8 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 9 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 10 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 11 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 12 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 13 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 14 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 15 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 16 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 17 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 18 --runs 50
+--v 0.0475 --lam 0.05 --m 1 --n-star 2.20 --world 19 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 0 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 1 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 2 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 3 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 4 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 5 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 6 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 7 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 8 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 9 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 10 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 11 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 12 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 13 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 14 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 15 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 16 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 17 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 18 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 2.20 --world 19 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 0 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 1 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 2 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 3 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 4 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 5 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 6 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 7 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 8 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 9 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 10 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 11 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 12 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 13 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 14 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 15 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 16 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 17 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 18 --runs 50
+--v 0.07125 --lam 0.1 --m 2 --n-star 2.64 --world 19 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 0 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 1 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 2 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 3 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 4 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 5 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 6 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 7 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 8 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 9 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 10 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 11 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 12 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 13 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 14 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 15 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 16 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 17 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 18 --runs 50
+--v 0.0475 --lam 0.025 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 19 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 0 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 1 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 2 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 3 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 4 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 5 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 6 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 7 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 8 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 9 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 10 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 11 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 12 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 13 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 14 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 15 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 16 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 17 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 18 --runs 50
+--v 0.0475 --lam 0.1 --m 1 --n-star 1.56 --detect-prob 0.5 --detect-delay 2 --world 19 --runs 50

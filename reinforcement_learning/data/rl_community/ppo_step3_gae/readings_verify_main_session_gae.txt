@@ -1,0 +1,41 @@
+MAP_NEIGHBOR (0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5) MAP_FOLLOW (0.45, 0.525, 0.6, 0.7, 0.825, 0.95)
+## keep counts, P(O0, f .7, N 3.0/3.5), inertia guard (run mean approx_kl / mean of the GAE.8 cell)
+GAE1  lam0     s0: KEEP P 0.26/0.48 kl x0.57
+GAE1  lam0     s1: lose P 0.01/0.01 kl x0.54
+GAE1  lam0     s2: lose P 0.03/0.06 kl x0.67
+GAE1  lam0     s3: lose P 0.12/0.14 kl x0.79
+GAE.8 lam0     s0: lose P 0.03/0.10 kl x0.86
+GAE.8 lam0     s1: lose P 0.01/0.05 kl x0.85
+GAE.8 lam0     s2: KEEP P 0.22/0.44 kl x0.95
+GAE.8 lam0     s3: lose P 0.19/0.40 kl x1.34
+GAE1  lam0.025 s0: KEEP P 0.13/0.29 kl x0.66
+GAE1  lam0.025 s1: KEEP P 0.41/0.68 kl x0.70
+GAE1  lam0.025 s2: lose P 0.03/0.03 kl x0.98
+GAE1  lam0.025 s3: lose P 0.01/0.02 kl x0.55
+GAE.8 lam0.025 s0: KEEP P 0.32/0.69 kl x0.98
+GAE.8 lam0.025 s1: KEEP P 0.58/0.76 kl x1.08
+GAE.8 lam0.025 s2: lose P 0.05/0.09 kl x0.89
+GAE.8 lam0.025 s3: KEEP P 0.39/0.68 kl x1.06
+GAE1  lam0.05  s0: KEEP P 0.97/0.99 kl x1.09
+GAE1  lam0.05  s1: lose P 0.15/0.25 kl x0.88
+GAE1  lam0.05  s2: lose P 0.02/0.03 kl x0.46
+GAE1  lam0.05  s3: KEEP P 0.51/0.75 kl x1.32
+GAE.8 lam0.05  s0: lose P 0.04/0.07 kl x0.68
+GAE.8 lam0.05  s1: lose P 0.13/0.29 kl x1.25
+GAE.8 lam0.05  s2: lose P 0.02/0.04 kl x0.89
+GAE.8 lam0.05  s3: lose P 0.11/0.34 kl x1.17
+GAE1  lam0.1   s0: lose P 0.04/0.11 kl x0.51
+GAE1  lam0.1   s1: KEEP P 0.99/1.00 kl x1.09
+GAE1  lam0.1   s2: KEEP P 0.28/0.45 kl x0.93
+GAE1  lam0.1   s3: KEEP P 0.89/0.96 kl x1.34
+GAE.8 lam0.1   s0: lose P 0.02/0.05 kl x0.82
+GAE.8 lam0.1   s1: lose P 0.02/0.04 kl x0.74
+GAE.8 lam0.1   s2: lose P 0.24/0.39 kl x1.01
+GAE.8 lam0.1   s3: lose P 0.00/0.01 kl x1.43
+{'GAE1': '8/16', 'GAE1 guard': '8/16', 'GAE.8': '4/16', 'GAE.8 guard': '4/16'}
+
+## eval: pick (re-derived from val files) - E1 rule, - GAE.8 E1-start pick, - m1 (world-paired)
+- lam 0 pick seed3 sample: -E1 -327 [-455, -199], 1/20 | -GAE.8 +53 [-39, +147], 12/20 | -m1 -28 [-108, +51], 9/20 | rot 0.126 / 0.124 / 0.131 / 0.121
+- lam 0.025 pick seed1 sample: -E1 -285 [-410, -156], 5/20 | -GAE.8 +72 [-19, +169], 13/20 | -m1 +57 [-75, +192], 9/20 | rot 0.174 / 0.177 / 0.186 / 0.170
+- lam 0.05 pick seed0 greedy: -E1 -99 [-204, +3], 10/20 | -GAE.8 +237 [+105, +365], 18/20 | -m1 +260 [+134, +374], 16/20 | rot 0.223 / 0.204 / 0.231 / 0.208
+- lam 0.1 pick seed1 greedy: -E1 -57 [-170, +51], 9/20 | -GAE.8 +232 [+113, +349], 14/20 | -m1 +301 [+162, +447], 16/20 | rot 0.297 / 0.265 / 0.307 / 0.270

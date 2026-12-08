@@ -249,7 +249,7 @@ def main():
     fig.legend(handles=handles, frameon=False, fontsize=8.5, ncol=2, loc="upper center",
                bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.95))
-    save(fig, "sub_fig/fig_community_rl_paths")
+    save(fig, "round11/fig_community_rl_paths")
 
     # Every plotted number at a few days, for the caption and the cross-check
     # against the report tables (day 120 of panel 2 = "minus pure Nash" entries;

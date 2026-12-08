@@ -51,14 +51,122 @@ def make_community_network(seed: int):
     return graph, community_ids
 
 
+# Round 13, step 2 (D13-3): a second network to test E3 on.
+# 10 communities of 20 people (still 200 people) placed on a ring. Inside a
+# community every pair is linked with one probability, as in
+# make_community_network. Between two communities the link probability falls
+# with their distance around the ring, so a community is tied mostly to its two
+# neighbors and hardly at all to the community opposite. Each person keeps, on
+# average, the same contacts as on the 8 x 25 network (6 inside, 2 outside), so
+# only the number of communities and the pattern of links between them change.
+# This also makes neighbor cases N a local signal (on 8 x 25 every pair of
+# communities is linked, so N is close to a network-wide count).
+RING_N_COMMUNITIES = 10
+RING_COMMUNITY_SIZE = 20
+RING_WITHIN_DEGREE = 6.0    # 8 x 25 network: P_IN * 24 = 0.25 * 24 = 6
+RING_BETWEEN_DEGREE = 2.0   # 8 x 25 network: P_OUT * 175 = 2
+RING_DECAY = 0.3            # each extra step around the ring multiplies the between-link probability by 0.3
+
+
+def ring_distance(a, b, n_communities):
+    """Number of steps between communities a and b around a ring of n_communities (0 when a == b)."""
+    gap = abs(a - b)
+    # Fill `...`: going the other way around the ring takes n_communities - gap
+    # steps; the distance is the shorter of the two ways.
+    # (Hint: on a ring of 10, communities 0 and 9 are 1 step apart, 2 and 8 are 4.)
+    return min(gap, n_communities - gap)
+
+
+def ring_edge_probabilities(n_communities, community_size, within_degree, between_degree, decay):
+    """Edge probability by ring distance: entry 0 inside a community, entry d between communities d steps apart.
+
+    Between communities d steps apart (d = 1 .. n_communities // 2) the
+    probability is p(d) = p1 * decay ** (d - 1). p1 is set so that a person's
+    expected number of contacts outside their own community is between_degree:
+
+        sum over d of  n_at(d) * community_size * p(d)  =  between_degree,
+
+    where n_at(d) is the number of communities d steps away: 2 (one on each
+    side), or 1 for the community exactly opposite when n_communities is even.
+    decay = 1 spreads the outside contacts evenly over all other communities
+    (like the 8 x 25 network); decay = 0 links only ring neighbors.
+    """
+    max_distance = n_communities // 2
+    distances = np.arange(1, max_distance + 1)
+    # One community on each side, except the single one exactly opposite.
+    n_at = np.where(2 * distances == n_communities, 1, 2)
+    shape = decay ** (distances - 1.0)
+
+    # Fill `...`: p1 such that sum(n_at * community_size * p1 * shape) == between_degree.
+    # (Hint: p1 is a common factor, so take it out of the sum and divide.)
+    p1 = between_degree / (community_size * np.sum(n_at * shape))
+
+    probabilities = np.empty(max_distance + 1)
+    # Inside a community each person has community_size - 1 possible partners.
+    probabilities[0] = within_degree / (community_size - 1)
+    probabilities[1:] = p1 * shape
+    return probabilities
+
+
+def make_ring_community_network(seed: int, n_communities=RING_N_COMMUNITIES, community_size=RING_COMMUNITY_SIZE,
+                                within_degree=RING_WITHIN_DEGREE, between_degree=RING_BETWEEN_DEGREE,
+                                decay=RING_DECAY):
+    """Return a ring-of-communities graph and each person's community ID.
+
+    Same interface and same draw order as make_community_network (one
+    rng.random() per pair u < v), so it can take that function's place in
+    build_community_world with the graph stream unchanged.
+    """
+    rng = np.random.default_rng(seed)
+    n_people = n_communities * community_size
+    graph = nx.Graph()
+    graph.add_nodes_from(range(n_people))
+
+    # Person 0-19 in community 0, 20-39 in community 1, ...
+    community_ids = np.repeat(np.arange(n_communities), community_size)
+    probabilities = ring_edge_probabilities(n_communities, community_size, within_degree, between_degree, decay)
+
+    for u in range(n_people):
+        for v in range(u + 1, n_people):
+            # Distance 0 (same community) picks the inside probability.
+            distance = ring_distance(community_ids[u], community_ids[v], n_communities)
+            if rng.random() < probabilities[distance]:
+                graph.add_edge(u, v)
+
+    return graph, community_ids
+
+
+# Round 13, explore 1: a CONTROL network for step 2. The ring (decay 0.3)
+# differs from 8 x 25 in two ways at once: (a) 10 communities of 20 instead
+# of 8 of 25, (b) local outside links instead of links to every community.
+# This network keeps (a) and removes (b): the ring generator with decay 1, so
+# every pair of communities gets the same outside-link probability,
+# 2 / (20 * 9) = 1/90 per pair of people (about 400 / 90 = 4.4 edges per
+# community pair; 8 x 25 has about 7.1, the ring 14.1 for adjacent pairs).
+# Same draw order as the ring, so from the same seed the edges INSIDE
+# communities are exactly the ring graph's; only the outside edges differ.
+UNIFORM_DECAY = 1.0
+
+
+def make_uniform_community_network(seed: int):
+    """10 x 20 communities with outside links spread evenly over all community pairs (ring generator, decay 1)."""
+    return make_ring_community_network(seed, decay=UNIFORM_DECAY)
+
+
 # keep each community together
 def split_whole_communities(community_ids, seed: int):
-    """Keep each community together in one of two 100-person groups."""
+    """Keep each community together in one of two groups (half of the communities each).
+
+    Round 13: the number of communities is read from community_ids, so the
+    same function serves the 8 x 25 and the 10 x 20 ring network. On 8 x 25
+    it draws exactly what it drew before (permutation(8)[:4]).
+    """
     rng = np.random.default_rng(seed)
     groups = np.ones(len(community_ids), dtype=int)
+    n_communities = int(community_ids.max()) + 1
 
-    # Randomly choose four entire communities for group 0.
-    chosen_communities = rng.permutation(N_COMMUNITIES)[:4]
+    # Randomly choose half of the communities, whole, for group 0.
+    chosen_communities = rng.permutation(n_communities)[:n_communities // 2]
 
     for community in chosen_communities:
         # Select every person in this community and assign them to group 0.
@@ -81,19 +189,33 @@ def split_people_randomly(community_ids, seed: int):
 
 # split each community evenly between the groups
 def split_each_community_evenly(community_ids, seed: int):
-    """Split each community 12/13 while keeping both groups at 100 people."""
+    """Split each community in half (12/13 when its size is odd) while keeping both groups equal.
+
+    This is the split every community rule rotates on: when a community
+    rotates, its group-0 and group-1 members take turns at home. Round 13: the
+    number and size of communities are read from community_ids. On 8 x 25 the
+    draws are exactly as before: permutation(8)[:4] picks the four communities
+    that give 13 members to group 0, then one permutation per community.
+    """
     rng = np.random.default_rng(seed)
     groups = np.ones(len(community_ids), dtype=int)
+    n_communities = int(community_ids.max()) + 1
 
-    # Randomly choose four communities that give 13 members to group 0.
-    extra_group_zero = set(rng.permutation(N_COMMUNITIES)[:4])
+    # Randomly choose half of the communities; when community sizes are odd,
+    # these give the one extra member to group 0, so the two groups stay equal.
+    extra_group_zero = set(rng.permutation(n_communities)[:n_communities // 2])
 
-    for community in range(N_COMMUNITIES):
+    for community in range(n_communities):
         # Find the person IDs belonging to this community.
         member_ids = np.flatnonzero(community_ids == community)
+        size = len(member_ids)
 
-        # The other four communities give 12 members to group 0.
-        number_group_zero = 13 if community in extra_group_zero else 12
+        # Fill `...`: how many of this community's members go to group 0.
+        # Half of the community, rounded down, plus one more only when the size
+        # is odd AND the community is in extra_group_zero.
+        # (Hint: size 25 gives 13 or 12, as before; size 20 gives 10 for every community.
+        # size // 2 and size % 2 are the two pieces.)
+        number_group_zero = size // 2 + (size % 2 if community in extra_group_zero else 0)
 
         # Randomly select this community's members for group 0.
         selected_people = rng.permutation(member_ids)[:number_group_zero]
@@ -145,16 +267,40 @@ COMMUNITY_SCENARIOS = [
     for switch_days in (1, 7)
 ]
 
-def build_community_world(world_sequence: np.random.SeedSequence):
-    """Build one network, three group splits, and their matched controls."""
+# Round 13, step 2: which network a world is built on. "default" is the 8 x 25
+# network of Rounds 8-12; "ring10" is the 10 x 20 ring of D13-3; "uniform10"
+# (explore 1) is the 10 x 20 control with outside links spread evenly. Each
+# takes one graph seed and returns (graph, community_ids).
+NETWORKS = {
+    "default": make_community_network,
+    "ring10": make_ring_community_network,
+    "uniform10": make_uniform_community_network,
+}
+
+
+def build_community_world(world_sequence: np.random.SeedSequence, network: str = "default"):
+    """Build one network, three group splits, and their matched controls.
+
+    network picks the graph generator (NETWORKS). Every other draw is the same:
+    the same 9 streams in the same roles, so a "ring10" world and a "default"
+    world built from the same SeedSequence share their initial infected people
+    and their epidemic seeds, and differ only in the graph and the splits.
+    With network="default" the world is exactly the one of Rounds 8-12.
+    A "uniform10" world and a "ring10" world from the same SeedSequence also
+    share the splits (same community ids) and every inside-community edge;
+    they differ only in the outside edges and the matched controls.
+    """
+    if network not in NETWORKS:
+        raise ValueError(f"network must be one of {sorted(NETWORKS)}, got {network!r}")
     streams = world_sequence.spawn(9)
 
     # Use separate streams for the graph and initial infections.
     graph_seed = int(streams[0].generate_state(1)[0])
     infection_seed = int(streams[1].generate_state(1)[0])
 
-    graph, community_ids = make_community_network(graph_seed)
-    initial = make_initial_state(N, INITIAL_INFECTED, infection_seed)
+    graph, community_ids = NETWORKS[network](graph_seed)
+    # Both networks have N = 200 people, so INITIAL_INFECTED (10) is the same 5%.
+    initial = make_initial_state(len(community_ids), INITIAL_INFECTED, infection_seed)
 
     groups = {}
     controls = {}

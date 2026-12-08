@@ -1,0 +1,6 @@
+own: keep 7/16, lowest N where kept: [np.float64(2.5), np.float64(2.5), np.float64(3.0), np.float64(3.5), np.float64(3.5), np.float64(3.5), np.float64(3.5)]  (map_neighbor [np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5), np.float64(2.0), np.float64(2.5), np.float64(3.0), np.float64(3.5)])
+group: keep 1/16, lowest N where kept: [np.float64(3.0)]  (map_neighbor [np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5), np.float64(2.0), np.float64(2.5), np.float64(3.0), np.float64(3.5)])
+lam0000: own - e1_m1_n2.20 -277 [-415, -141] | own - cases_m1  +21 [ -97, +147] | grp - e1_m1_n2.20 -274 [-434, -132] | grp - cases_m1  +24 [ -91, +146]
+lam0025: own - e1_m1_n2.20 -319 [-490, -155] | own - cases_m1  +23 [ -13,  +68] | grp - e1_m1_n2.20 -310 [-546,  -96] | grp - cases_m1  +33 [-112, +176]
+lam0050: own - e1_m1_n2.20 -226 [-352, -100] | own - cases_m1 +133 [  +9, +272] | grp - e1_m1_n2.20 -359 [-526, -200] | grp - cases_m1   -0 [-143, +142]
+lam0100: own - e1_m1_n2.20 -240 [-409,  -68] | own - cases_m1 +118 [ +32, +210] | grp - e1_m1_n2.20 -329 [-489, -176] | grp - cases_m1  +29 [ -73, +138]

@@ -72,7 +72,7 @@ def main():
                                Line2D([], [], color=COLORS["rotation_even"], linewidth=1.6, label="Rotation, even")],
                       frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.06, 1.0))
     fig.tight_layout()
-    save(fig, "sub_fig/fig_switch_grid_v3")
+    save(fig, "round10/fig_switch_grid_v3")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,185 @@
+start 2026-12-07 11:25 mode after, -P 4, git 2010043
+waiting for the ring batch's chain end (reinforcement_learning/data/rl_community/ring10/log_r13_ring10.txt) 2026-12-07 11:25
+ring batch ended; continue 2026-12-07 11:25
+states start 2026-12-07 11:25
+states_v07125_lam0100_setI_w02.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w03.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w00.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w01.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w05.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w06.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w07.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w04.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+--- 11:26 stopped by Claude: the wait matched 'waiting for the step 1 chain end' in the ring log; 8 states files (setting I, lambda 0.1, worlds 0-7) are complete and kept (gate PASS); relaunch below
+start 2026-12-07 11:25 mode after, -P 4, git 2010043
+waiting for the ring batch's chain end (reinforcement_learning/data/rl_community/ring10/log_r13_ring10.txt) 2026-12-07 11:25
+ring batch ended; continue 2026-12-07 11:38
+states start 2026-12-07 11:38
+states_v07125_lam0100_setI_w01.csv exists; skipping.
+states_v07125_lam0100_setI_w02.csv exists; skipping.
+states_v07125_lam0100_setI_w00.csv exists; skipping.
+states_v07125_lam0100_setI_w03.csv exists; skipping.
+states_v07125_lam0100_setI_w07.csv exists; skipping.
+states_v07125_lam0100_setI_w04.csv exists; skipping.
+states_v07125_lam0100_setI_w06.csv exists; skipping.
+states_v07125_lam0100_setI_w05.csv exists; skipping.
+states_v07125_lam0100_setI_w08.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w09.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w10.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w11.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w12.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w15.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w14.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w13.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w16.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w17.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w18.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setI_w19.csv: 25 runs, 200 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w00.csv: 25 runs, 185 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w01.csv: 25 runs, 188 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w02.csv: 25 runs, 186 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w03.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w04.csv: 25 runs, 188 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w05.csv: 25 runs, 194 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w06.csv: 25 runs, 191 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w07.csv: 25 runs, 187 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w08.csv: 25 runs, 168 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w10.csv: 25 runs, 188 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w09.csv: 25 runs, 186 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w11.csv: 25 runs, 194 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w12.csv: 25 runs, 190 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w13.csv: 25 runs, 195 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w14.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w15.csv: 25 runs, 179 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w16.csv: 25 runs, 184 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w17.csv: 25 runs, 191 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w18.csv: 25 runs, 191 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setI_w19.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w00.csv: 25 runs, 199 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w01.csv: 25 runs, 196 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w03.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w02.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w04.csv: 25 runs, 195 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w05.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w06.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w07.csv: 25 runs, 196 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w08.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w09.csv: 25 runs, 192 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w10.csv: 25 runs, 194 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w11.csv: 25 runs, 198 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w12.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w13.csv: 25 runs, 196 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w15.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w14.csv: 25 runs, 196 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w16.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w18.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w17.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0100_setII_w19.csv: 25 runs, 197 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w00.csv: 25 runs, 177 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w01.csv: 25 runs, 168 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w02.csv: 25 runs, 180 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w03.csv: 25 runs, 180 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w04.csv: 25 runs, 171 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w05.csv: 25 runs, 182 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w07.csv: 25 runs, 179 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w06.csv: 25 runs, 177 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w08.csv: 25 runs, 169 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w09.csv: 25 runs, 181 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w10.csv: 25 runs, 170 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w11.csv: 25 runs, 188 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w12.csv: 25 runs, 174 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w13.csv: 25 runs, 193 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w14.csv: 25 runs, 181 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w15.csv: 25 runs, 180 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w16.csv: 25 runs, 183 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w17.csv: 25 runs, 171 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w18.csv: 25 runs, 190 states, gate PASS (base = saved E3 rows)
+states_v07125_lam0000_setII_w19.csv: 25 runs, 192 states, gate PASS (base = saved E3 rows)
+states done 2026-12-07 11:40: 80 files, every base run = its saved E3 row
+cell v07125_lam0100_setI, setting I, intro_rate 0.100, runs_with_states 500, n_states 3984, q1 1.240, q2 1.960, low 1371, middle 1287, high 1326, share_o1 0.656, share_e3_waits 0.823
+cell v07125_lam0000_setI, setting I, intro_rate 0.000, runs_with_states 500, n_states 3774, q1 1.280, q2 2.040, low 1311, middle 1233, high 1230, share_o1 0.681, share_e3_waits 0.685
+cell v07125_lam0100_setII, setting II, intro_rate 0.100, runs_with_states 500, n_states 3914, q1 0.480, q2 1.000, low 1313, middle 1321, high 1280, share_o1 0.780, share_e3_waits 0.727
+cell v07125_lam0000_setII, setting II, intro_rate 0.000, runs_with_states 500, n_states 3586, q1 0.520, q2 1.000, low 1232, middle 1174, high 1180, share_o1 0.784, share_e3_waits 0.460
+effects start 2026-12-07 11:40
+effects_v07125_lam0100_setI_w01.csv: 25 runs, 197 states
+effects_v07125_lam0100_setI_w02.csv: 25 runs, 198 states
+effects_v07125_lam0100_setI_w00.csv: 25 runs, 198 states
+effects_v07125_lam0100_setI_w03.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w05.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w04.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w07.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w06.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w08.csv: 25 runs, 197 states
+effects_v07125_lam0100_setI_w10.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w09.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w11.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w12.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w13.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w15.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w14.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w16.csv: 25 runs, 199 states
+effects_v07125_lam0100_setI_w18.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w17.csv: 25 runs, 200 states
+effects_v07125_lam0100_setI_w19.csv: 25 runs, 200 states
+effects_v07125_lam0000_setI_w00.csv: 25 runs, 185 states
+effects_v07125_lam0000_setI_w02.csv: 25 runs, 186 states
+effects_v07125_lam0000_setI_w01.csv: 25 runs, 188 states
+effects_v07125_lam0000_setI_w03.csv: 25 runs, 198 states
+effects_v07125_lam0000_setI_w04.csv: 25 runs, 188 states
+effects_v07125_lam0000_setI_w06.csv: 25 runs, 191 states
+effects_v07125_lam0000_setI_w05.csv: 25 runs, 194 states
+effects_v07125_lam0000_setI_w07.csv: 25 runs, 187 states
+effects_v07125_lam0000_setI_w08.csv: 25 runs, 168 states
+effects_v07125_lam0000_setI_w09.csv: 25 runs, 186 states
+effects_v07125_lam0000_setI_w10.csv: 25 runs, 188 states
+effects_v07125_lam0000_setI_w11.csv: 25 runs, 194 states
+effects_v07125_lam0000_setI_w12.csv: 25 runs, 190 states
+effects_v07125_lam0000_setI_w13.csv: 25 runs, 195 states
+effects_v07125_lam0000_setI_w14.csv: 25 runs, 193 states
+effects_v07125_lam0000_setI_w15.csv: 25 runs, 179 states
+effects_v07125_lam0000_setI_w16.csv: 25 runs, 184 states
+effects_v07125_lam0000_setI_w17.csv: 25 runs, 191 states
+effects_v07125_lam0000_setI_w18.csv: 25 runs, 191 states
+effects_v07125_lam0000_setI_w19.csv: 25 runs, 198 states
+effects_v07125_lam0100_setII_w00.csv: 25 runs, 199 states
+effects_v07125_lam0100_setII_w02.csv: 25 runs, 193 states
+effects_v07125_lam0100_setII_w01.csv: 25 runs, 196 states
+effects_v07125_lam0100_setII_w03.csv: 25 runs, 198 states
+effects_v07125_lam0100_setII_w04.csv: 25 runs, 195 states
+effects_v07125_lam0100_setII_w05.csv: 25 runs, 197 states
+effects_v07125_lam0100_setII_w06.csv: 25 runs, 197 states
+effects_v07125_lam0100_setII_w07.csv: 25 runs, 196 states
+effects_v07125_lam0100_setII_w08.csv: 25 runs, 193 states
+effects_v07125_lam0100_setII_w09.csv: 25 runs, 192 states
+effects_v07125_lam0100_setII_w10.csv: 25 runs, 194 states
+effects_v07125_lam0100_setII_w11.csv: 25 runs, 198 states
+effects_v07125_lam0100_setII_w12.csv: 25 runs, 197 states
+effects_v07125_lam0100_setII_w13.csv: 25 runs, 196 states
+effects_v07125_lam0100_setII_w14.csv: 25 runs, 196 states
+effects_v07125_lam0100_setII_w15.csv: 25 runs, 193 states
+effects_v07125_lam0100_setII_w16.csv: 25 runs, 197 states
+effects_v07125_lam0100_setII_w17.csv: 25 runs, 197 states
+effects_v07125_lam0100_setII_w18.csv: 25 runs, 193 states
+effects_v07125_lam0100_setII_w19.csv: 25 runs, 197 states
+effects_v07125_lam0000_setII_w00.csv: 25 runs, 177 states
+effects_v07125_lam0000_setII_w01.csv: 25 runs, 168 states
+effects_v07125_lam0000_setII_w02.csv: 25 runs, 180 states
+effects_v07125_lam0000_setII_w03.csv: 25 runs, 180 states
+effects_v07125_lam0000_setII_w04.csv: 25 runs, 171 states
+effects_v07125_lam0000_setII_w05.csv: 25 runs, 182 states
+effects_v07125_lam0000_setII_w06.csv: 25 runs, 177 states
+effects_v07125_lam0000_setII_w07.csv: 25 runs, 179 states
+effects_v07125_lam0000_setII_w08.csv: 25 runs, 169 states
+effects_v07125_lam0000_setII_w09.csv: 25 runs, 181 states
+effects_v07125_lam0000_setII_w10.csv: 25 runs, 170 states
+effects_v07125_lam0000_setII_w11.csv: 25 runs, 188 states
+effects_v07125_lam0000_setII_w12.csv: 25 runs, 174 states
+effects_v07125_lam0000_setII_w14.csv: 25 runs, 181 states
+effects_v07125_lam0000_setII_w13.csv: 25 runs, 193 states
+effects_v07125_lam0000_setII_w15.csv: 25 runs, 180 states
+effects_v07125_lam0000_setII_w16.csv: 25 runs, 183 states
+effects_v07125_lam0000_setII_w17.csv: 25 runs, 171 states
+effects_v07125_lam0000_setII_w18.csv: 25 runs, 190 states
+effects_v07125_lam0000_setII_w19.csv: 25 runs, 192 states
+hashes unchanged
+chain end 2026-12-07 11:53: 80 states + 80 effects files (expect 80 + 80)

@@ -1,0 +1,18 @@
+PASS  A default: 40 worlds = frozen code  differ: []
+PASS  A ring10: 40 worlds = frozen code  differ: []
+PASS  A3 NETWORKS keys  ['default', 'ring10', 'uniform10']
+PASS  B1 decay 1 probabilities  [0.3157895 0.0111111 0.0111111 0.0111111 0.0111111 0.0111111]
+PASS  B2 wrapper = ring generator with decay 1  
+PASS  B3a inside edges per community ~60  mean 60.04
+PASS  B3b outside edges per graph ~200  mean 200.6
+PASS  B3c pairs at ring distance 1 ~4.44  mean 4.402 (tol 0.187)
+PASS  B3c pairs at ring distance 2 ~4.44  mean 4.543 (tol 0.187)
+PASS  B3c pairs at ring distance 3 ~4.44  mean 4.473 (tol 0.187)
+PASS  B3c pairs at ring distance 4 ~4.44  mean 4.423 (tol 0.187)
+PASS  B3c pairs at ring distance 5 ~4.44  mean 4.440 (tol 0.265)
+PASS  B3d 45 pair means consistent with one probability  chi2 51.5 on 45 df
+PASS  B3e ring (for contrast) adjacent >> opposite  adjacent 12.6, opposite 0.2 per pair
+PASS  B4 coupling: inside edges = ring's; nesting by distance  bad seeds []
+PASS  B5 uniform10 world = ring10 world except outside edges / controls  bad []
+PASS  B6 10 communities of 20  
+ALL PASS

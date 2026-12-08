@@ -1,0 +1,29 @@
+## (A) Ring, 0.75 v_dom: E3 pick - best earlier rule (no E3), run means on validation and on eval
+| setting | lam | best earlier rule | E3 pick | validation | eval |
+|---|---|---|---|---|---|
+| I | 0 | cases_m2 | e3_m0.5_c1.25 | +668 | +208 |
+| I | 0.025 | cases_m1 | e3_m0.5_c1.25 | +443 | +89 |
+| I | 0.05 | cases_m2 | e3_m0.5_c1.25 | +387 | +347 |
+| I | 0.1 | cases_m1 | e3_m0.5_c1.50 | +248 | +4 |
+| II | 0 | cases_m1 | e3_m0.5_c1.00 | +246 | -124 |
+| II | 0.025 | cases_m1 | e3_m0.5_c1.50 | +193 | -254 |
+| II | 0.05 | cases_m1 | e3_m0.5_c1.50 | +382 | -137 |
+| II | 0.1 | cases_m1 | e3_m0.5_c1.00 | +167 | -44 |
+
+## (B) Ring, 0.75 v_dom: PPO pick - best rule, eval, world-paired (mean [95% CI])
+| setting | lam | best rule without E3 | PPO - it | best rule with E3 | PPO - it | PPO - m1 |
+|---|---|---|---|---|---|---|
+| I | 0 | cases_m2 | +267 [+52, +504] | e3_m0.5_c1.25 | +59 [-142, +284] | +92 [-114, +302] |
+| I | 0.025 | cases_m1 | -61 [-306, +178] | e3_m0.5_c1.25 | -151 [-322, +19] | -61 [-307, +173] |
+| I | 0.05 | cases_m2 | +281 [+30, +532] | e3_m0.5_c1.25 | -66 [-274, +138] | +51 [-138, +235] |
+| I | 0.1 | cases_m1 | -66 [-230, +84] | e3_m0.5_c1.50 | -69 [-299, +165] | -66 [-234, +85] |
+| II | 0 | cases_m1 | -52 [-293, +219] | e3_m0.5_c1.00 | +72 [-216, +343] | -52 [-294, +211] |
+| II | 0.025 | cases_m1 | -49 [-280, +183] | e3_m0.5_c1.50 | +206 [-38, +421] | -49 [-281, +182] |
+| II | 0.05 | cases_m1 | -90 [-243, +53] | e3_m0.5_c1.50 | +47 [-119, +223] | -90 [-245, +53] |
+| II | 0.1 | cases_m1 | -29 [-165, +96] | e3_m0.5_c1.00 | +15 [-182, +218] | -29 [-165, +97] |
+Ring, best rule without E3: CI above 0 in 2 of 8 cells; beats (and PPO - m1 mean > 0) in 2 of 8
+Ring, best rule with E3: CI above 0 in 0 of 8 cells; beats (and PPO - m1 mean > 0) in 0 of 8
+
+## (C) 8x25, 0.75 v_dom, Report 12 published values (PPO - best rule; with E3 = minus 3c E3 - PPO)
+8x25, best rule without E3: CI above 0 in 3 of 8 cells (Round 12: setting II lambda 0.025 / 0.05 / 0.1)
+8x25, best rule with E3 (= E3 in all 8 cells): CI above 0 in 0 of 8 cells

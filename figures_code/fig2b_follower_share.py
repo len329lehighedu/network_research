@@ -79,7 +79,7 @@ def main():
     fig.suptitle("V3 (imitation): share who keep following, start 0.5; 10 people, 2000 runs x 2 starts",
                  fontsize=10)
     fig.tight_layout()
-    save(fig, "fig2b_follower_share")
+    save(fig, "round07/fig2b_follower_share")
 
 
 if __name__ == "__main__":

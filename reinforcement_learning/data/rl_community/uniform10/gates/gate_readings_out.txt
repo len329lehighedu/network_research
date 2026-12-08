@@ -1,0 +1,18 @@
+Readings scripts gate, 2026-12-07 (explore 1 session; run while the 2f chain ran, saved data only)
+
+1. uniform10_readings.py --network ring10 vs ring10/readings_ring10.txt: SAME (byte for byte; 29 s).
+   uniform10_readings.py with no uniform10 data: gate lines 0 of 0 cells, "gate failed: nothing is read.", exit 1.
+2. Text path: gate_readings_fake_text.py copies the ring CSVs to a scratch tree relabelled as uniform10 (network
+   column, file names, E1 names mapped grid position to grid position) and derives the expected output by string
+   edits of readings_ring10.txt (E1 names, the ring's counts next to 8 x 25's, 'on uniform10', the fixed
+   interpretation line for 'fails'). The scratch copy of the script printed exactly that: SAME.
+3. Verdict thresholds on hand-made CIs (0.75 cells, 0.50 cells ignored): 5 above / 0 below -> holds; 5 above /
+   1 below -> partial; 3 above -> partial; 2 above -> fails; each verdict has its interpretation text.
+4. three_networks.py --gate (8 x 25 and ring, 39 s): ALL PASS, output in gate_three_networks_out.txt
+   (S1 = main_session_what_n_adds.txt 33 lines; S2 = main_session_e3_vs_m1_behaviour.txt 17 lines; validation
+   picks = the typed picks; never sizes 615 / 602; summary counts = DECISIONS 'Explore 1 reading').
+5. three_networks.py full run on a scratch tree whose uniform10 folder holds the relabelled ring data
+   (gate_readings_fake_full.py; other data symlinked): exit 0, ALL PASS, the uniform10 column of the summary = the
+   ring column in every row (FAILS, 1 of 4 -> like the ring, 3 of 8 -> absent, never 602), S2 rows = ring rows,
+   S1 means = ring means. One S1 CI tag differs (II 0.50 lambda 0.025, E3 - best m: ring [-310, +0], uniform10
+   ends below 0): the shared seed-5 rng gives the appended rows other draws, as designed; borderline only.

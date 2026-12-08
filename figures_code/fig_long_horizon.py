@@ -126,7 +126,7 @@ def main():
                                Line2D([], [], color=COLOR["rl"], linewidth=1.2, linestyle="--", label="RL")],
                       frameon=False, fontsize=8, loc="upper right")
     fig.tight_layout()
-    save(fig, "sub_fig/fig_long_horizon_v3")
+    save(fig, "round10/fig_long_horizon_v3")
 
 
 if __name__ == "__main__":

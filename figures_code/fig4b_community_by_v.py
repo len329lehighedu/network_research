@@ -58,7 +58,7 @@ def main():
     fig.suptitle("200 people, RL minus other policies; dots = worlds, 95% bootstrap intervals by world",
                  fontsize=10)
     fig.tight_layout()
-    save(fig, "fig4b_community_by_v")
+    save(fig, "round07/fig4b_community_by_v")
 
 
 if __name__ == "__main__":

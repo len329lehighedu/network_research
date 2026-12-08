@@ -48,8 +48,8 @@ def dot_ci(ax, x, mean, lower, upper, color, label=None, marker="o"):
 
 
 def save(fig, name):
-    """Write figures/<name>.png and close the figure."""
-    FIGURES.mkdir(exist_ok=True)
+    """Write figures/<name>.png and close the figure (name may hold a folder, e.g. round13/fig_policy_map)."""
+    (FIGURES / name).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved figures/{name}.png")

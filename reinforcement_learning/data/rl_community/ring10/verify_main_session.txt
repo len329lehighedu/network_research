@@ -1,0 +1,20 @@
+I  v04750 lam0000: old rule_e1_m1_n4.30       E3 rule_e3_m0.5_c1.00   E3-old  -289 [ -492,   -84] below  | E3-m1  -207 [ -393,   -20]
+I  v04750 lam0025: old rule_e1_m1_n4.30       E3 rule_e3_m0.5_c0.50   E3-old  -160 [ -289,   -22] below  | E3-m1  -120 [ -253,    +7]
+I  v04750 lam0050: old rule_cases_m1          E3 rule_e3_m0.5_c0.50   E3-old  -100 [ -277,   +76] covers | E3-m1  -100 [ -275,   +82]
+I  v04750 lam0100: old rule_e1_m1_n4.30       E3 rule_e3_m0.5_c0.50   E3-old  -124 [ -265,   +12] covers | E3-m1  -106 [ -254,   +31]
+I  v07125 lam0000: old rule_cases_m2          E3 rule_e3_m0.5_c1.25   E3-old  +208 [  -44,  +463] covers | E3-m1   +33 [ -208,  +290]
+I  v07125 lam0025: old rule_cases_m1          E3 rule_e3_m0.5_c1.25   E3-old   +89 [ -136,  +345] covers | E3-m1   +89 [ -128,  +346]
+I  v07125 lam0050: old rule_cases_m2          E3 rule_e3_m0.5_c1.25   E3-old  +347 [ +104,  +570] above  | E3-m1  +116 [ -120,  +382]
+I  v07125 lam0100: old rule_cases_m1          E3 rule_e3_m0.5_c1.50   E3-old    +4 [ -241,  +244] covers | E3-m1    +4 [ -240,  +247]
+II v04750 lam0000: old rule_e1_m1_n1.70       E3 rule_e3_m0.5_c0.50   E3-old   -88 [ -298,  +138] covers | E3-m1  -139 [ -288,    +2]
+II v04750 lam0025: old rule_e1_m1_n2.80       E3 rule_e3_m0.5_c0.50   E3-old  -154 [ -312,   +18] covers | E3-m1  -160 [ -308,    -2]
+II v04750 lam0050: old rule_e1_m1_n2.80       E3 rule_e3_m0.5_c0.75   E3-old   -65 [ -196,   +76] covers | E3-m1  -108 [ -232,   +28]
+II v04750 lam0100: old rule_e1_m1_n2.80       E3 rule_e3_m0.5_c0.75   E3-old  -120 [ -194,   -48] below  | E3-m1   -98 [ -193,    +2]
+II v07125 lam0000: old rule_cases_m1          E3 rule_e3_m0.5_c1.00   E3-old  -124 [ -353,  +119] covers | E3-m1  -124 [ -359,  +117]
+II v07125 lam0025: old rule_cases_m1          E3 rule_e3_m0.5_c1.50   E3-old  -254 [ -524,   +12] covers | E3-m1  -254 [ -514,    +7]
+II v07125 lam0050: old rule_cases_m1          E3 rule_e3_m0.5_c1.50   E3-old  -137 [ -347,   +62] covers | E3-m1  -137 [ -351,   +62]
+II v07125 lam0100: old rule_cases_m1          E3 rule_e3_m0.5_c1.00   E3-old   -44 [ -222,  +131] covers | E3-m1   -44 [ -223,  +127]
+('I', '04750') above/covers/below = 0 2 2
+('I', '07125') above/covers/below = 1 3 0
+('II', '04750') above/covers/below = 0 3 1
+('II', '07125') above/covers/below = 0 4 0

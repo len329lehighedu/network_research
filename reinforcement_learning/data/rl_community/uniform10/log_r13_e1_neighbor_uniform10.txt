@@ -1,0 +1,3 @@
+git 2010043, started 2026-12-07 13:46
+[uniform10 setting I] 384000 community-days (320 runs x 120 days x 10 communities), 311799 case-free (0.81); n_star p75/90/95/99 = 1.10 / 1.75 / 2.15 / 2.85 | reinforcement_learning/data/rl_community/uniform10/e1_neighbor_signal_uniform10_setI.npz (53s)
+[uniform10 setting II] 384000 community-days (320 runs x 120 days x 10 communities), 333023 case-free (0.87); n_star p75/90/95/99 = 0.60 / 1.00 / 1.20 / 1.70 | reinforcement_learning/data/rl_community/uniform10/e1_neighbor_signal_uniform10_setII.npz (54s)

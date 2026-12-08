@@ -65,7 +65,7 @@ Random streams: each new policy draws from its own stream. The p-rule's switch u
 
 ## Step 1: rotation and pure Nash over 42 days
 
-![Long horizon](../figures/sub_fig/fig_long_horizon_v3.png)
+![Long horizon](../figures/round10/fig_long_horizon_v3.png)
 
 Cumulative group payoff, policy minus pure Nash:
 
@@ -172,7 +172,7 @@ Each day: draw and repair the pure Nash profile as in step 1. Then each person t
   - Rotation reaches the same all-Self-decider state with lower prevalence (3.1 against 3.7 on day 21 at 0.5 v_dom, 5.7 against 6.1 at 0.75), and stays ahead.
 - The p-rule's lead does fade. With p = 1 it is +111 / +116 / +92 after days 14 / 21 / 42 at 0.75 v_dom, and +14 / −28 / −143 at 0.5 v_dom (see the split above).
 
-![p-rule](../figures/sub_fig/fig_switch_grid_v3.png)
+![p-rule](../figures/round10/fig_switch_grid_v3.png)
 
 <details>
 <summary>Reproduce the step 2 runs and figure</summary>

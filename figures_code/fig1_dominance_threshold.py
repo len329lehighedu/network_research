@@ -83,7 +83,7 @@ def main():
     ax_b.legend(frameon=False, fontsize=8, loc="upper left")
 
     fig.tight_layout()
-    save(fig, "fig1_dominance_threshold")
+    save(fig, "round07/fig1_dominance_threshold")
 
 
 if __name__ == "__main__":

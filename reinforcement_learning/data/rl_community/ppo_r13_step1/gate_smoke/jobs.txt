@@ -1,0 +1,6 @@
+own0_l0 --intro-rate 0 --seed-id 0 --reward own --tag ent0b60sige1 --entropy-coef 0
+own0_l1 --intro-rate 0.1 --seed-id 1 --reward own --tag ent0b60sige1 --entropy-coef 0
+grp0_l0 --intro-rate 0 --seed-id 0 --reward group --tag ent0b60sige1grp --entropy-coef 0
+grp0_l1 --intro-rate 0.1 --seed-id 1 --reward group --tag ent0b60sige1grp --entropy-coef 0
+own3_l0 --intro-rate 0 --seed-id 0 --reward own --tag ent003b60sige1 --entropy-coef 0.003
+grp3_l0 --intro-rate 0 --seed-id 0 --reward group --tag ent003b60sige1grp --entropy-coef 0.003

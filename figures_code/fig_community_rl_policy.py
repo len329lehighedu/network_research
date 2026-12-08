@@ -194,7 +194,7 @@ def main():
         plt.close(fig)
         print(f"\nSmoke run: saved {out}, not figures/")
     else:
-        save(fig, "sub_fig/fig_community_rl_policy")
+        save(fig, "round11/fig_community_rl_policy")
 
     # Every cell that has a visits file: how far the RL is from m1 and from the
     # best rule, for the report (only the two cells above are drawn).

@@ -1,0 +1,18 @@
+I  v04750 lam0000: best rule_e1_m1_n4.30     PPO-best   -61 [ -118,    -5] | PPO-m1   +20 [  -16,   +61] beats=False
+I  v04750 lam0025: best rule_e1_m1_n4.30     PPO-best  -105 [ -210,    -5] | PPO-m1   -65 [ -190,   +55] beats=False
+I  v04750 lam0050: best rule_cases_m1        PPO-best    +0 [   +0,    +0] | PPO-m1    +0 [   +0,    +0] beats=False
+I  v04750 lam0100: best rule_e1_m1_n4.30     PPO-best   -13 [ -143,  +114] | PPO-m1    +4 [ -147,  +146] beats=False
+I  v07125 lam0000: best rule_e3_m0.5_c1.25   PPO-best   +59 [ -144,  +282] | PPO-m1   +92 [ -116,  +304] beats=False
+I  v07125 lam0025: best rule_e3_m0.5_c1.25   PPO-best  -151 [ -322,   +22] | PPO-m1   -61 [ -299,  +172] beats=False
+I  v07125 lam0050: best rule_e3_m0.5_c1.25   PPO-best   -66 [ -270,  +140] | PPO-m1   +51 [ -136,  +235] beats=False
+I  v07125 lam0100: best rule_e3_m0.5_c1.50   PPO-best   -69 [ -298,  +166] | PPO-m1   -66 [ -234,   +89] beats=False
+II v04750 lam0000: best rule_e1_m1_n1.70     PPO-best   -93 [ -241,   +68] | PPO-m1  -144 [ -274,   -12] beats=False
+II v04750 lam0025: best rule_e1_m1_n2.80     PPO-best  -113 [ -213,   -15] | PPO-m1  -120 [ -220,   -25] beats=False
+II v04750 lam0050: best rule_e1_m1_n2.80     PPO-best   -75 [ -168,   +14] | PPO-m1  -118 [ -222,   -26] beats=False
+II v04750 lam0100: best rule_e1_m1_n2.80     PPO-best  -105 [ -226,   +19] | PPO-m1   -83 [ -206,   +40] beats=False
+II v07125 lam0000: best rule_e3_m0.5_c1.00   PPO-best   +72 [ -214,  +345] | PPO-m1   -52 [ -289,  +205] beats=False
+II v07125 lam0025: best rule_e3_m0.5_c1.50   PPO-best  +206 [  -41,  +417] | PPO-m1   -49 [ -284,  +180] beats=False
+II v07125 lam0050: best rule_e3_m0.5_c1.50   PPO-best   +47 [ -117,  +229] | PPO-m1   -90 [ -248,   +54] beats=False
+II v07125 lam0100: best rule_e3_m0.5_c1.00   PPO-best   +15 [ -178,  +213] | PPO-m1   -29 [ -167,   +98] beats=False
+setting I, 0.75 v_dom: beats in 0 of 4 cells
+setting II, 0.75 v_dom: beats in 0 of 4 cells

@@ -701,6 +701,8 @@ class CommunityRotationRule:
     # subtracts this tolerance on the bar side: far below 0.01, far above float
     # error. (On the D10 grid with N = round(k / 25, 9), O 0-19, k 0-400, a plain
     # comparison already agrees with the exact one; the tolerance keeps it so.)
+    # Round 13 ring (20-person communities): N is a multiple of 1/20, so
+    # m + c * N is a multiple of 1/80 = 0.0125, still far above the tolerance.
     TIE_TOL = 1e-9
 
     def __init__(self, kind, param=None):
@@ -1947,7 +1949,8 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
                        include_social_ne=False, include_social_price=False, include_switch_grid=False,
                        include_switch_schedule=False, include_cohort=False, include_rotation_hybrid=False,
                        intro_rate=0.0, flip_prob=0.0, include_community_rules=False, include_extra_rules=False,
-                       detect_prob=1.0, detect_delay=0, include_signal_rules=False, include_e3_rules=False):
+                       detect_prob=1.0, detect_delay=0, include_signal_rules=False, include_e3_rules=False,
+                       network="default"):
     """Run RL, rotation (one per group split) and no recommendation on the same seed: {policy: summary}.
 
     rl_table=None (Round 11) skips the "rl" row (the Round 9 learned lottery),
@@ -1978,7 +1981,16 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     RULE_E3_MIN_CASES and c in RULE_E3_RAISE, plus rule_never, rule_cases_m1
     and rule_cases_m2 when no other rule family is on (pairing with the
     _signal file of the same seed). Same fresh eighth stream per row, so the
-    order of the rows does not change any row.
+    order of the rows does not change any row. Round 13: E3 is allowed in
+    both D8 settings (RULE_E3_SETTINGS), since D13-4 plays it in I and II.
+    network (Round 13, step 2): the name of the network the world was built
+    on ("default" = 8 x 25, "ring10" = the 10 x 20 ring, "uniform10" = the
+    10 x 20 control with even outside links, explore 1). It only picks the
+    E1 n_star grid (RULE_E1_NEIGHBOR_BY_NETWORK, quantiles of N measured on
+    THAT network) and is checked against the number of communities, so a
+    ring world can never be played with the 8 x 25 grid by mistake. The
+    check cannot tell ring10 from uniform10 (both 10): the runners build the
+    world from the same label they pass here, so the two always agree.
 
     Round 11, step 1 (outside events, see daily_event_mask in game/multiday_game.py):
     intro_rate = expected number of people infected from OUTSIDE the network
@@ -2245,9 +2257,10 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
         # Round 12, step 3 (D8). The n_star grid belongs to a setting (it is
         # the N quantiles of THAT signal), so only D8's two settings are allowed.
         setting = (float(detect_prob), int(detect_delay))
-        if setting not in RULE_E1_NEIGHBOR:
-            raise ValueError(f"no D8 n_star grid for (detect_prob, detect_delay) = {setting}; "
-                             f"known: {sorted(RULE_E1_NEIGHBOR)}")
+        neighbor_grid = RULE_E1_NEIGHBOR_BY_NETWORK[network]
+        if setting not in neighbor_grid:
+            raise ValueError(f"no n_star grid for network {network!r} and (detect_prob, detect_delay) = {setting}; "
+                             f"known: {sorted(neighbor_grid)} (ring10: measured by the step 2d pre-pass)")
         if not include_community_rules:
             rules += [("rule_never", CommunityRotationRule("never")),
                       ("rule_cases_m1", CommunityRotationRule("min_cases", 1)),
@@ -2259,13 +2272,13 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
         # comprehension with two `for` clauses, like the hysteresis line above.
         # E1 rows: one per (m, n_star), m outer, n_star inner (12 rows).
         rules += [(f"rule_e1_m{m}_n{n_star:.2f}", CommunityRotationRule("own_or_neighbor", (m, n_star)))
-                  for m in RULE_E1_MIN_CASES for n_star in RULE_E1_NEIGHBOR[setting]]
+                  for m in RULE_E1_MIN_CASES for n_star in neighbor_grid[setting]]
         rules += [(f"rule_e2_m{m}", CommunityRotationRule("trend_lower", m)) for m in RULE_E2_MIN_CASES]
     if include_e3_rules:
         # Round 12, D10 stage 2. The E3 grid was read from the setting II PPO
-        # maps, so it is played in setting II only.
-        if (float(detect_prob), int(detect_delay)) != RULE_E3_SETTING:
-            raise ValueError(f"E3 rows are defined for setting II {RULE_E3_SETTING} only, "
+        # maps; Round 13 (D13-4) plays the same grid in setting I too.
+        if (float(detect_prob), int(detect_delay)) not in RULE_E3_SETTINGS:
+            raise ValueError(f"E3 rows are defined for the D8 settings {RULE_E3_SETTINGS} only, "
                              f"got ({detect_prob}, {detect_delay}).")
         if not (include_community_rules or include_extra_rules or include_signal_rules):
             rules += [("rule_never", CommunityRotationRule("never")),
@@ -2281,6 +2294,12 @@ def compare_world_once(graph, communities, initial_infected, rotation_groups, rl
     if (detect_prob != 1.0 or detect_delay != 0) and not rules:
         raise ValueError("detect_prob / detect_delay only change community-rule rows; ask for some.")
     if rules:
+        # Round 13: the network label must match the world (see the docstring).
+        if network not in RULE_NETWORK_COMMUNITIES:
+            raise ValueError(f"network must be one of {sorted(RULE_NETWORK_COMMUNITIES)}, got {network!r}")
+        if int(np.max(communities)) + 1 != RULE_NETWORK_COMMUNITIES[network]:
+            raise ValueError(f"network {network!r} has {RULE_NETWORK_COMMUNITIES[network]} communities, "
+                             f"this world has {int(np.max(communities)) + 1}")
         from reinforcement_learning.case_signal import CaseSignal, community_link_matrix
         links = community_link_matrix(graph, communities)   # fixed per world, the same for every row
     for name, rule in rules:
@@ -2410,12 +2429,34 @@ RULE_EXPOSURE = (1, 2, 3)
 # setting II = (0.5, 2). E2 "trend_lower" m from RULE_E2_MIN_CASES.
 RULE_E1_MIN_CASES = (1, 2, 3)
 RULE_E1_NEIGHBOR = {(1.0, 0): (1.44, 2.20, 2.64, 3.48), (0.5, 2): (0.80, 1.28, 1.56, 2.20)}
+# Round 13, step 2 (D13-4). n_star is a property of the network AND the
+# setting (quantiles of N on case-free days), so the grid is looked up by
+# network name. "default" is the D8 grid above (8 x 25). The "ring10" grid is
+# measured by the step 2d pre-pass (same definition as D8, on the ring's
+# validation worlds) and typed here by hand, with its DECISIONS line, before
+# any ring run with E1. Measured 2026-12-06 (`e1_neighbor_quantiles.py`,
+# rl_community/ring10/e1_neighbor_signal_ring10_set{I,II}.npz, 384,000
+# community-days per setting; every value is a data value, a multiple of 1/20).
+RULE_E1_NEIGHBOR_BY_NETWORK = {
+    "default": RULE_E1_NEIGHBOR,
+    "ring10": {(1.0, 0): (0.80, 1.85, 2.65, 4.30), (0.5, 2): (0.50, 1.20, 1.70, 2.80)},
+    # Round 13, explore 1 (the 10 x 20 control, even outside links): its own
+    # pre-pass, same script and definition, measured 2026-12-07
+    # (rl_community/uniform10/e1_neighbor_signal_uniform10_set{I,II}.npz,
+    # 384,000 community-days per setting; data values, multiples of 1/20).
+    "uniform10": {(1.0, 0): (1.10, 1.75, 2.15, 2.85), (0.5, 2): (0.60, 1.00, 1.20, 1.70)},
+}
+# The number of communities of each network, to catch a world played under
+# the wrong label (network_communities: N_COMMUNITIES, RING_N_COMMUNITIES).
+RULE_NETWORK_COMMUNITIES = {"default": 8, "ring10": 10, "uniform10": 10}
 RULE_E2_MIN_CASES = (2, 3)
 # Round 12, D10. E3 "own_raised" (m, c): rotate iff O >= m + c * N, setting II
 # only. The grid was read from the greedy maps of the setting II PPO networks
 # (N_cap(O) about (O - m) / c, m 0.5-0.7, c 1-1.3) before any E3 payoff was
 # computed; stage 2 keeps it as run in stage 1 (c = 0 is m1 / m2 already).
 RULE_E3_SETTING = (0.5, 2)
+# Round 13 (D13-4): E3 is played in both D8 settings (I = true counts, II).
+RULE_E3_SETTINGS = ((1.0, 0), (0.5, 2))
 RULE_E3_MIN_CASES = (0.5, 1, 1.5)
 RULE_E3_RAISE = (0.5, 0.75, 1, 1.25, 1.5)
 

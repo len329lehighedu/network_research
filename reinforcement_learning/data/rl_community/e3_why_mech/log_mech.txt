@@ -1,0 +1,166 @@
+start 2026-12-07 12:05 -P 4, git 2010043
+mech_v07125_lam0100_setI_w01.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w02.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w00.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w03.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w04.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w07.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w05.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w06.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w08.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w09.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w10.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w11.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w12.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w14.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w15.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w13.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w16.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w18.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w17.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setI_w19.csv: 25 runs, 200 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w00.csv: 25 runs, 185 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w01.csv: 25 runs, 188 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w02.csv: 25 runs, 186 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w03.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w04.csv: 25 runs, 188 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w06.csv: 25 runs, 191 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w05.csv: 25 runs, 194 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w07.csv: 25 runs, 187 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w08.csv: 25 runs, 168 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w09.csv: 25 runs, 186 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w10.csv: 25 runs, 188 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w11.csv: 25 runs, 194 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w12.csv: 25 runs, 190 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w15.csv: 25 runs, 179 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w14.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w13.csv: 25 runs, 195 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w16.csv: 25 runs, 184 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w17.csv: 25 runs, 191 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w18.csv: 25 runs, 191 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setI_w19.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w00.csv: 25 runs, 199 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w02.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w01.csv: 25 runs, 196 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w03.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w04.csv: 25 runs, 195 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w05.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w06.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w07.csv: 25 runs, 196 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w08.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w09.csv: 25 runs, 192 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w10.csv: 25 runs, 194 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w11.csv: 25 runs, 198 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w12.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w13.csv: 25 runs, 196 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w14.csv: 25 runs, 196 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w15.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w16.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w18.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w17.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0100_setII_w19.csv: 25 runs, 197 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w00.csv: 25 runs, 177 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w01.csv: 25 runs, 168 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w02.csv: 25 runs, 180 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w03.csv: 25 runs, 180 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w04.csv: 25 runs, 171 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w05.csv: 25 runs, 182 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w06.csv: 25 runs, 177 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w07.csv: 25 runs, 179 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w08.csv: 25 runs, 169 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w10.csv: 25 runs, 170 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w09.csv: 25 runs, 181 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w11.csv: 25 runs, 188 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w12.csv: 25 runs, 174 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w14.csv: 25 runs, 181 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w13.csv: 25 runs, 193 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w15.csv: 25 runs, 180 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w16.csv: 25 runs, 183 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w17.csv: 25 runs, 171 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w18.csv: 25 runs, 190 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+mech_v07125_lam0000_setII_w19.csv: 25 runs, 192 states, G1 (= step 4) G2 (replay = base) G3 (one change) PASS
+reinforcement_learning/community_rl.py: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+FAIL: a module changed during the chain
+chain end 2026-12-07 12:30: 80 mech files (expect 80)
+--- 12:33 count_candidates (selection check, IPW weights), 80 jobs -P 4
+candidates_v07125_lam0100_setI_w01.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w03.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w00.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w02.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w05.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w04.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w07.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w06.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w08.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w09.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w10.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w11.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w12.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w13.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w15.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w14.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w16.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w17.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w18.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setI_w19.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w00.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w02.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w01.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w03.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w04.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w07.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w06.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w05.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w08.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w09.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w10.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w11.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w12.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w13.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w15.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w14.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w16.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w18.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w17.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setI_w19.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w00.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w01.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w02.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w03.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w04.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w05.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w07.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w06.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w08.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w09.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w10.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w11.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w12.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w13.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w15.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w14.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w16.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w17.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w18.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0100_setII_w19.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w00.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w01.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w02.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w03.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w04.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w05.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w06.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w07.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w08.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w09.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w10.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w11.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w12.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w13.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w14.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w15.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w16.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w17.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w18.csv: 25 runs, sampled states are candidates
+candidates_v07125_lam0000_setII_w19.csv: 25 runs, sampled states are candidates

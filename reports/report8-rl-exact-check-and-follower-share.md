@@ -77,7 +77,7 @@ Simulated column: `reinforcement_learning/data/rl_scenarios_v1_v{000,014,028}_r1
 
 ## Step 1: followers under V3
 
-![Share of followers under V3](../figures/fig2b_follower_share.png)
+![Share of followers under V3](../figures/round07/fig2b_follower_share.png)
 
 Lines are the mean over 2,000 runs × 2 initial cases. Bands are 95% bootstrap intervals over runs.
 

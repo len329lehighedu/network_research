@@ -1,0 +1,38 @@
+=== setting I, lambda 0.1, 0.75 v_dom
+  8x25      E3 (0.5, 1.25) 9534 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick n/a | cut points 1.24/2.00 equal True
+            R1 low - high +0.37 [+0.14, +0.61] | R2 high N +0.06 [-0.09, +0.19] | matched N (3112 states) +0.06 [-0.09, +0.19] | means = readings True
+  ring10    E3 (0.5, 1.5) 9772 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.85/1.95 equal True
+            R1 low - high -0.01 [-0.29, +0.28] | R2 high N +0.39 [+0.20, +0.59] | matched N (3078 states) +0.36 [+0.17, +0.56] | means = readings True
+  uniform10 E3 (0.5, 1.25) 10108 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 1.00/1.55 equal True
+            R1 low - high +0.47 [+0.22, +0.72] | R2 high N +0.09 [-0.07, +0.26] | matched N (1488 states) +0.02 [-0.20, +0.24] | means = readings True
+  ring10 - 8x25 at high N, k 14-day saving +0.33 [+0.15, +0.52] | mean = readings True
+  uniform10 - 8x25 at high N, k 14-day saving +0.03 [-0.19, +0.28] | mean = readings True
+=== setting I, lambda 0, 0.75 v_dom
+  8x25      E3 (0.5, 0.75) 6209 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick n/a | cut points 1.20/1.96 equal True
+            R1 low - high +0.67 [+0.30, +1.05] | R2 high N -0.05 [-0.27, +0.15] | matched N (2011 states) -0.05 [-0.26, +0.15] | means = readings True
+  ring10    E3 (0.5, 1.25) 6020 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.90/2.05 equal True
+            R1 low - high +0.30 [+0.09, +0.52] | R2 high N +0.37 [+0.16, +0.57] | matched N (2093 states) +0.38 [+0.17, +0.59] | means = readings True
+  uniform10 E3 (1, 1.25) 6518 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 1.00/1.55 equal True
+            R1 low - high +0.24 [+0.01, +0.47] | R2 high N +0.31 [+0.11, +0.52] | matched N (975 states) +0.13 [-0.11, +0.38] | means = readings True
+  ring10 - 8x25 at high N, k 14-day saving +0.42 [+0.11, +0.74] | mean = readings True
+  uniform10 - 8x25 at high N, k 14-day saving +0.36 [+0.05, +0.68] | mean = readings True
+=== setting II, lambda 0.1, 0.75 v_dom
+  8x25      E3 (1, 0.5) 8066 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick n/a | cut points 0.48/0.96 equal True
+            R1 low - high +0.18 [-0.05, +0.42] | R2 high N +0.32 [+0.16, +0.49] | matched N (2684 states) +0.32 [+0.17, +0.49] | means = readings True
+  ring10    E3 (0.5, 1) 8121 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.25/0.95 equal True
+            R1 low - high -0.15 [-0.32, +0.04] | R2 high N +0.34 [+0.20, +0.48] | matched N (2695 states) +0.34 [+0.20, +0.48] | means = readings True
+  uniform10 E3 (0.5, 0.75) 8263 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.40/0.80 equal True
+            R1 low - high +0.08 [-0.15, +0.33] | R2 high N +0.26 [+0.06, +0.46] | matched N (1756 states) +0.27 [+0.08, +0.45] | means = readings True
+  ring10 - 8x25 at high N, k 14-day saving +0.02 [-0.21, +0.24] | mean = readings True
+  uniform10 - 8x25 at high N, k 14-day saving -0.07 [-0.33, +0.20] | mean = readings True
+=== setting II, lambda 0, 0.75 v_dom
+  8x25      E3 (0.5, 0.75) 5859 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick n/a | cut points 0.48/0.96 equal True
+            R1 low - high +0.15 [-0.11, +0.42] | R2 high N +0.32 [+0.12, +0.52] | matched N (1868 states) +0.32 [+0.12, +0.53] | means = readings True
+  ring10    E3 (0.5, 1) 5686 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.25/1.00 equal True
+            R1 low - high -0.20 [-0.53, +0.11] | R2 high N +0.55 [+0.31, +0.80] | matched N (1945 states) +0.52 [+0.29, +0.77] | means = readings True
+  uniform10 E3 (0.5, 0.5) 5641 states | rows=states True | O in 1-2, day<=106 True | e3_rotates = rule True | E3 = validation pick True | cut points 0.40/0.75 equal True
+            R1 low - high +0.16 [-0.09, +0.39] | R2 high N +0.33 [+0.17, +0.48] | matched N (1074 states) +0.47 [+0.26, +0.68] | means = readings True
+  ring10 - 8x25 at high N, k 14-day saving +0.22 [-0.09, +0.51] | mean = readings True
+  uniform10 - 8x25 at high N, k 14-day saving +0.01 [-0.23, +0.25] | mean = readings True
+
+Checks failed: 0 (expect 0)

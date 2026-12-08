@@ -1,0 +1,2 @@
+[ring10 setting I] 384000 community-days (320 runs x 120 days x 10 communities), 312687 case-free (0.81); n_star p75/90/95/99 = 0.80 / 1.85 / 2.65 / 4.30 | reinforcement_learning/data/rl_community/ring10/e1_neighbor_signal_ring10_setI.npz (53s)
+[ring10 setting II] 384000 community-days (320 runs x 120 days x 10 communities), 330042 case-free (0.86); n_star p75/90/95/99 = 0.50 / 1.20 / 1.70 / 2.80 | reinforcement_learning/data/rl_community/ring10/e1_neighbor_signal_ring10_setII.npz (54s)

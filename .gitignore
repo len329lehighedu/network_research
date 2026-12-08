@@ -9,3 +9,7 @@ game/reproduced_*.txt
 CLAUDE.md
 claude-research.md
 
+
+# Per-run data (CSV, NPZ) is backed up on Google Drive, not kept in git; see DATA_BACKUP.md
+reinforcement_learning/data/**/*.csv
+reinforcement_learning/data/**/*.npz

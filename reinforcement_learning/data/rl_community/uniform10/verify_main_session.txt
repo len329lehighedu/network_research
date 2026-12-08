@@ -1,0 +1,22 @@
+I  v04750 lam0000: old rule_e1_m1_n1.75     E3 rule_e3_m0.5_c0.50 E3-old  -595 [ -745,  -436] below  | S1 e1_m1_n1.75 - cases_m1  +371 [ +237,  +508]
+I  v04750 lam0025: old rule_e1_m1_n1.75     E3 rule_e3_m0.5_c0.75 E3-old  -628 [ -794,  -466] below  | S1 e1_m1_n1.75 - cases_m1  +540 [ +393,  +692]
+I  v04750 lam0050: old rule_e1_m1_n1.75     E3 rule_e3_m0.5_c0.75 E3-old  -510 [ -661,  -351] below  | S1 e1_m1_n1.75 - cases_m1  +347 [ +220,  +454]
+I  v04750 lam0100: old rule_e1_m1_n1.75     E3 rule_e3_m0.5_c0.50 E3-old  -678 [ -796,  -567] below  | S1 e1_m1_n1.75 - cases_m1  +438 [ +337,  +548]
+I  v07125 lam0000: old rule_e1_m1_n2.85     E3 rule_e3_m1_c1.25   E3-old  -394 [ -692,   -80] below  | S2 infected p-d E3 - m1  +21.7
+I  v07125 lam0025: old rule_e1_m1_n2.15     E3 rule_e3_m0.5_c1.50 E3-old  +186 [ -137,  +529] covers | S2 infected p-d E3 - m1  -13.6
+I  v07125 lam0050: old rule_e1_m1_n2.85     E3 rule_e3_m0.5_c1.50 E3-old   +71 [ -198,  +354] covers | S2 infected p-d E3 - m1  -12.0
+I  v07125 lam0100: old rule_e1_m2_n2.15     E3 rule_e3_m0.5_c1.25 E3-old  +263 [  +86,  +448] above  | S2 infected p-d E3 - m1  -15.9
+II v04750 lam0000: old rule_cases_m1        E3 rule_e3_m0.5_c0.50 E3-old   -51 [ -210,  +104] covers | S1 e1_m1_n1.20 - cases_m1    +5 [ -132,  +131]
+II v04750 lam0025: old rule_e1_m1_n1.20     E3 rule_e3_m0.5_c0.75 E3-old   -44 [ -219,  +122] covers | S1 e1_m1_n1.20 - cases_m1    -3 [  -98,   +92]
+II v04750 lam0050: old rule_e1_m1_n1.70     E3 rule_e3_m0.5_c0.75 E3-old   -96 [ -236,   +59] covers | S1 e1_m1_n1.70 - cases_m1   +90 [  +22,  +160]
+II v04750 lam0100: old rule_e1_m1_n1.70     E3 rule_e3_m0.5_c1.00 E3-old   -37 [ -167,   +89] covers | S1 e1_m1_n1.70 - cases_m1    +3 [  -86,  +101]
+II v07125 lam0000: old rule_cases_m1        E3 rule_e3_m0.5_c0.50 E3-old   -24 [ -280,  +209] covers | S2 infected p-d E3 - m1   +1.8
+II v07125 lam0025: old rule_cases_m1        E3 rule_e3_m0.5_c0.50 E3-old    -4 [ -226,  +220] covers | S2 infected p-d E3 - m1   -0.2
+II v07125 lam0050: old rule_cases_m1        E3 rule_e3_m0.5_c0.50 E3-old    +3 [ -170,  +175] covers | S2 infected p-d E3 - m1   -0.8
+II v07125 lam0100: old rule_e1_m1_n1.70     E3 rule_e3_m0.5_c0.75 E3-old  +151 [  -36,  +344] covers | S2 infected p-d E3 - m1   -2.7
+MAIN ('I', '04750') above/covers/below = 0 0 4
+MAIN ('I', '07125') above/covers/below = 1 2 1
+MAIN ('II', '04750') above/covers/below = 0 4 0
+MAIN ('II', '07125') above/covers/below = 0 4 0
+S1 (0.50) I above/covers/below = 4 0 0
+S1 (0.50) II above/covers/below = 1 3 0

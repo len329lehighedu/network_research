@@ -35,8 +35,15 @@ Reads only saved data:
 Also prints, per panel, the share of community-days on which the PPO's actual
 eval decisions differ from each rule's, over all states (not only the window).
 
+Round 13 (the professor's request): inside the figure only axis labels, tick
+labels, legends and panel letters. The two lines above each panel (setting, v,
+lambda, PPO seed and play, rule picks) moved to the caption
+(figures/round13/README.md); the log prints them per panel as 'caption:'. The
+figure as sent in Round 12 is figures/round12/fig_round12_policy_map.png (code
+at git 2010043); this script now writes figures/round13/fig_policy_map.png.
+
 Run from the repository root:
-    PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_round12_policy_map.py | tee figures/fig_round12_policy_map_log.txt
+    PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_round12_policy_map.py | tee figures/round13/fig_policy_map_log.txt
 """
 
 import csv
@@ -201,8 +208,12 @@ def check_against_saved_maps(params, prob):
     return checked
 
 
-def draw_panel(ax, prob, table, picks, letter, title):
-    """Shade = P(rotate); hatching = rare cells; the PPO, E1 and E3 boundaries; returns the image for a colorbar."""
+def draw_panel(ax, prob, table, picks, letter):
+    """Shade = P(rotate); hatching = rare cells; the PPO, E1 and E3 boundaries; returns the image for a colorbar.
+
+    The only text is the ticks, the axis label and the panel letter (the
+    professor's rule, Round 13); which cell, network and picks go in the caption.
+    """
     o, k, n = grid()
     extent = (-0.5 / COMMUNITY_SIZE, (K_MAX + 0.5) / COMMUNITY_SIZE, -0.5, O_MAX + 0.5)
     image = ax.imshow(prob, origin="lower", aspect="auto", extent=extent, cmap=SHADE, vmin=0, vmax=1,
@@ -225,10 +236,7 @@ def draw_panel(ax, prob, table, picks, letter, title):
     ax.set_xticks(np.arange(0, 4.01, 0.5))
     ax.grid(False)
     ax.set_ylabel("Own cases O")
-    # "a\n " sits on the first of the two title lines (same size and line spacing as the title).
-    ax.text(-0.02, 1.03, f"{letter}\n ", transform=ax.transAxes, fontweight="bold", va="bottom", ha="right",
-            fontsize=9, linespacing=1.4)
-    ax.text(0.0, 1.03, title, transform=ax.transAxes, va="bottom", ha="left", fontsize=9, linespacing=1.4)
+    ax.text(-0.1, 1.01, letter, transform=ax.transAxes, fontweight="bold", va="bottom", ha="left", fontsize=12)
     return image
 
 
@@ -258,10 +266,10 @@ def main():
         params, _ = cp.load_networks(PPO_DIR / f"{chosen_run}.npz")
         prob = ppo_probability(params)
         checked = check_against_saved_maps(params, prob)
-        title = (f"Setting {setting}, v = {cell[0] / V_DOM:.2f} $v_\\mathrm{{dom}}$, λ = {cell[1]:g}: "
-                 f"PPO {chosen_run.rsplit('_', 1)[1].replace('seed', 'seed ')}, {'sampled' if mode == 'sample' else mode} play\n"
-                 f"best {pretty(picks[0])}; best {pretty(picks[1])}")
-        image = draw_panel(ax, prob, table, picks, letter, title)
+        caption = (f"({letter}) Setting {setting}, v = {cell[0] / V_DOM:.2f} v_dom, λ = {cell[1]:g}: "
+                   f"PPO {chosen_run.rsplit('_', 1)[1].replace('seed', 'seed ')}, "
+                   f"{'sampled' if mode == 'sample' else mode} play; best {pretty(picks[0])}; best {pretty(picks[1])}")
+        image = draw_panel(ax, prob, table, picks, letter)
 
         total = table.visits.sum()
         inside = table[(table.own <= O_MAX) & (table.neighbor_k <= K_MAX)].visits.sum() / total
@@ -270,6 +278,7 @@ def main():
               f"({mode}); picks on validation {picks[0]}, {picks[1]}, best m {best_m} (= expected); "
               f"{table.runs.iloc[0]} eval runs, {total} community-days, rotating share = eval rows; "
               f"greedy grid = saved greedy_map at {checked} points")
+        print(f"  caption: {caption}")
         print(f"  window O 0-{O_MAX}, N 0-{K_MAX / COMMUNITY_SIZE:g} holds {100 * inside:.2f}% of community-days; "
               f"rare cells (< {100 * RARE:g}%) hold {100 * sum(s for *_, s in cells if s < RARE):.3f}%")
         print("  share of community-days where the PPO's eval decision differs from: "
@@ -282,19 +291,19 @@ def main():
         print("  visit share % per (O, N bin of 0.25), columns N from 0:")
         for o in range(O_MAX, -1, -1):
             print(f"    O {o}: " + " ".join(f"{100 * s:6.2f}" for oo, *_, s in cells if oo == o))
-    axes[-1].set_xlabel("Neighbor cases N (expected contacts with infected people in other communities)")
-    handles = [Line2D([], [], **LINES["ppo"], label="PPO: P(rotate) = 0.5 (its greedy boundary)"),
+    axes[-1].set_xlabel("Neighbor cases N")
+    handles = [Line2D([], [], **LINES["ppo"], label="PPO boundary, P(rotate) = 0.5"),
                Line2D([], [], **LINES["e1"], label="Best E1: rotate iff O ≥ m or N ≥ n*"),
                Line2D([], [], **LINES["e3"], label="Best E3: rotate iff O ≥ m + c·N"),
                Patch(facecolor="white", edgecolor="#777777", hatch="////", linewidth=0,
-                     label=f"State met on < {100 * RARE:g}% of community-days")]
+                     label=f"Rare state (< {100 * RARE:g}% of community-days)")]
     fig.legend(handles=handles, frameon=False, fontsize=8.5, ncol=2, loc="upper center", bbox_to_anchor=(0.45, 1.0))
     fig.tight_layout(rect=(0, 0, 0.88, 0.955), h_pad=3.0)
     # The colorbar gets its own axes right of the panels, so it never takes width from one panel only.
     top, bottom = axes[0].get_position().y1, axes[-1].get_position().y0
     bar = fig.colorbar(image, cax=fig.add_axes([0.9, bottom + 0.3 * (top - bottom), 0.02, 0.4 * (top - bottom)]))
-    bar.set_label(f"PPO P(rotate) at follow {FOLLOW:g}, trend 0")
-    save(fig, "sub_fig/fig_round12_policy_map")
+    bar.set_label("PPO P(rotate)")
+    save(fig, "round13/fig_policy_map")
 
 
 if __name__ == "__main__":

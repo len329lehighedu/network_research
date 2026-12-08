@@ -1,0 +1,28 @@
+
+=== setting I, lambda 0.1: states where E3 waits (base run = wait arm), by N tercile; mean [95% world CI]
+  -- 8x25
+    low N     (1423 states, 20 worlds): k attends on day d 0.992 [0.986, 0.997]; network infected 0.023 [0.022, 0.024]; k infected (true) 0.042 [0.041, 0.042]; others infected (true) 0.020 [0.020, 0.021]
+    middle N  (3229 states, 20 worlds): k attends on day d 0.891 [0.874, 0.907]; network infected 0.036 [0.035, 0.037]; k infected (true) 0.055 [0.055, 0.056]; others infected (true) 0.033 [0.032, 0.034]
+    high N    (3112 states, 20 worlds): k attends on day d 0.543 [0.523, 0.563]; network infected 0.046 [0.046, 0.047]; k infected (true) 0.053 [0.052, 0.054]; others infected (true) 0.045 [0.045, 0.046]
+  -- ring10
+    low N     (1056 states, 20 worlds): k attends on day d 0.889 [0.868, 0.910]; network infected 0.031 [0.030, 0.032]; k infected (true) 0.050 [0.050, 0.050]; others infected (true) 0.029 [0.027, 0.030]
+    middle N  (3094 states, 20 worlds): k attends on day d 0.823 [0.812, 0.833]; network infected 0.035 [0.035, 0.036]; k infected (true) 0.066 [0.065, 0.066]; others infected (true) 0.032 [0.031, 0.032]
+    high N    (3204 states, 20 worlds): k attends on day d 0.700 [0.684, 0.715]; network infected 0.041 [0.041, 0.042]; k infected (true) 0.067 [0.066, 0.068]; others infected (true) 0.038 [0.038, 0.039]
+  -- uniform10
+    low N     (1604 states, 20 worlds): k attends on day d 0.986 [0.982, 0.991]; network infected 0.025 [0.024, 0.026]; k infected (true) 0.050 [0.050, 0.050]; others infected (true) 0.022 [0.022, 0.023]
+    middle N  (2699 states, 20 worlds): k attends on day d 0.876 [0.859, 0.892]; network infected 0.036 [0.035, 0.037]; k infected (true) 0.062 [0.061, 0.063]; others infected (true) 0.033 [0.032, 0.034]
+    high N    (3352 states, 20 worlds): k attends on day d 0.548 [0.530, 0.565]; network infected 0.046 [0.045, 0.046]; k infected (true) 0.065 [0.064, 0.065]; others infected (true) 0.044 [0.043, 0.044]
+
+=== setting I, lambda 0.0: states where E3 waits (base run = wait arm), by N tercile; mean [95% world CI]
+  -- 8x25
+    low N     ( 715 states, 20 worlds): k attends on day d 0.994 [0.989, 0.998]; network infected 0.024 [0.023, 0.025]; k infected (true) 0.040 [0.040, 0.040]; others infected (true) 0.021 [0.020, 0.022]
+    middle N  (1356 states, 20 worlds): k attends on day d 0.927 [0.909, 0.943]; network infected 0.034 [0.033, 0.034]; k infected (true) 0.040 [0.040, 0.040]; others infected (true) 0.033 [0.032, 0.033]
+    high N    (1972 states, 20 worlds): k attends on day d 0.559 [0.535, 0.582]; network infected 0.045 [0.045, 0.046]; k infected (true) 0.053 [0.052, 0.055]; others infected (true) 0.044 [0.043, 0.045]
+  -- ring10
+    low N     ( 652 states, 20 worlds): k attends on day d 0.891 [0.867, 0.914]; network infected 0.030 [0.029, 0.031]; k infected (true) 0.050 [0.050, 0.050]; others infected (true) 0.027 [0.026, 0.029]
+    middle N  (1750 states, 20 worlds): k attends on day d 0.832 [0.810, 0.852]; network infected 0.034 [0.034, 0.035]; k infected (true) 0.065 [0.063, 0.066]; others infected (true) 0.031 [0.030, 0.032]
+    high N    (1991 states, 20 worlds): k attends on day d 0.737 [0.719, 0.755]; network infected 0.039 [0.039, 0.040]; k infected (true) 0.067 [0.065, 0.068]; others infected (true) 0.036 [0.036, 0.037]
+  -- uniform10
+    low N     (1552 states, 20 worlds): k attends on day d 0.986 [0.979, 0.991]; network infected 0.024 [0.023, 0.025]; k infected (true) 0.059 [0.058, 0.060]; others infected (true) 0.020 [0.019, 0.021]
+    middle N  (2058 states, 20 worlds): k attends on day d 0.883 [0.871, 0.895]; network infected 0.036 [0.036, 0.036]; k infected (true) 0.068 [0.066, 0.069]; others infected (true) 0.032 [0.032, 0.033]
+    high N    (2111 states, 20 worlds): k attends on day d 0.568 [0.540, 0.596]; network infected 0.045 [0.044, 0.045]; k infected (true) 0.065 [0.064, 0.066]; others infected (true) 0.043 [0.042, 0.043]

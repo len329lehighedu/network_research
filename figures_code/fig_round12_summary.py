@@ -31,8 +31,15 @@ the E3 files equal the saved rule_never rows run for run; the PPO rows pair
 with the rule_never rows (same world, run). The printed table is the master
 table of reports/round12-synthesis.md.
 
+Round 13 (the professor's request): inside the figure only axis labels, tick
+labels, legends and panel letters. The setting name above each panel and the v
+label over each half are gone: v is a top tick axis, and each panel's setting
+is in the caption (figures/round13/README.md). The figures as sent in Round 12
+are in figures/round12/ (code at git 2010043); this script now writes
+figures/round13/.
+
 Run from the repository root:
-    PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_round12_summary.py | tee figures/fig_round12_summary_log.txt
+    PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_round12_summary.py | tee figures/round13/fig_summary_log.txt
 """
 
 import csv
@@ -63,11 +70,11 @@ SETTINGS = {
     "I": {"e3_validation": E3_DIR / "e3_validation_*_d120_setI.csv",
           "e3_eval": E3_DIR / "e3_eval_*_d120_setI.csv",
           "ppo_tag": "ent0b60sig",
-          "title": "Setting I: true case counts"},
+          "caption": "Setting I: true case counts"},  # caption text, never drawn
     "II": {"e3_validation": E3_DIR / "e3_validation_*_d120_p050_lag2.csv",
            "e3_eval": DATA / "community_rules_eval_*_d120_p050_lag2_e3.csv",
            "ppo_tag": "ent0b60sig_p050_lag2",
-           "title": "Setting II: half of the cases detected, reported 2 days late"},
+           "caption": "Setting II: half of the cases detected, reported 2 days late"},  # caption text, never drawn
 }
 
 # Colors: always = rotation even and PPO = rl as in every outline figure, best
@@ -211,8 +218,12 @@ def x_positions(cells):
     return {c: vs.index(c[0]) * 4.7 + sorted({d[1] for d in cells if d[0] == c[0]}).index(c[1]) for c in cells}
 
 
-def draw_panel(ax, values, names, letter, title):
-    """One panel: a dot with its 95% CI per family and cell, offset within the cell; a dashed zero line."""
+def draw_panel(ax, values, names, letter):
+    """One panel: a dot with its 95% CI per family and cell, offset within the cell; a dashed zero line.
+
+    Text inside the panel is limited to ticks, axis labels and the panel letter
+    (the professor's rule, Round 13): v is a top tick axis, not a label over each half.
+    """
     cells = sorted(values)
     xs = x_positions(cells)
     offsets = np.linspace(-0.33, 0.33, len(names)) if len(names) > 1 else [0.0]
@@ -229,19 +240,20 @@ def draw_panel(ax, values, names, letter, title):
     ax.set_xticks([xs[c] for c in cells], [f"{c[1]:g}" for c in cells])
     ax.set_xlim(-0.6, max(xs.values()) + 0.6)
     ax.grid(axis="x", visible=False)
-    for v in sorted({c[0] for c in cells}):
-        middle = np.mean([xs[c] for c in cells if c[0] == v])
-        ax.text(middle, 1.0, f"v = {v / V_DOM:.2f} $v_\\mathrm{{dom}}$", transform=ax.get_xaxis_transform(),
-                ha="center", va="bottom", fontsize=9)
-    ax.text(-0.02, 1.08, letter, transform=ax.transAxes, fontweight="bold", va="bottom", ha="right")
-    ax.text(0.0, 1.08, title, transform=ax.transAxes, va="bottom", ha="left", fontsize=9.5)
+    vs = sorted({c[0] for c in cells})
+    top = ax.secondary_xaxis("top")
+    top.set_xticks([np.mean([xs[c] for c in cells if c[0] == v]) for v in vs], [f"{v / V_DOM:.2f}" for v in vs])
+    top.tick_params(length=0)
+    top.spines["top"].set_visible(False)
+    top.set_xlabel("$v\\,/\\,v_\\mathrm{dom}$")
+    ax.text(-0.13, 1.0, letter, transform=ax.transAxes, fontweight="bold", va="bottom", ha="left", fontsize=12)
 
 
 def figure(panels, names, ylabel, reference_label, name):
     """Two stacked panels (setting I, setting II) sharing the y axis, one legend on top."""
     fig, axes = plt.subplots(2, 1, figsize=(7.4, 8.0), sharey=True)
     for ax, letter, (setting, values) in zip(axes, "ab", panels.items()):
-        draw_panel(ax, values, names, letter, SETTINGS[setting]["title"])
+        draw_panel(ax, values, names, letter)
         ax.set_ylabel(ylabel)
     axes[-1].set_xlabel("Outside introductions λ (expected outside cases per day)")
     handles = [Line2D([], [], color=FAMILIES[n]["color"], marker=FAMILIES[n]["marker"], linewidth=1.6,
@@ -265,9 +277,9 @@ def main():
         zooms[setting] = {cell: {n: (m, ci[0], ci[1]) for n, (m, ci) in fams.items()} for cell, fams in zoom.items()}
     print()
     figure(gains, list(FAMILIES), "Group payoff minus pure Nash\n(200 people, 120 days)", "Pure Nash",
-           "sub_fig/fig_round12_gain_over_nash")
+           "round13/fig_gain_over_nash")
     figure(zooms, list(ZOOM), "Group payoff minus the best m rule\n(200 people, 120 days)", "Best m rule",
-           "sub_fig/fig_round12_minus_best_m")
+           "round13/fig_minus_best_m")
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ def main():
     fig.suptitle("200 people, v = 0, 14 days, V1; 20 worlds x 50 runs, 95% bootstrap intervals by world",
                  fontsize=10)
     fig.tight_layout()
-    save(fig, "fig4a_community_v0")
+    save(fig, "round07/fig4a_community_v0")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,360 @@
+log: 320 job lines with the base gate PASS (expect 320), 160 effects jobs with every forced-run gate PASS (expect 160); hashes unchanged; no FAIL line
+
+=== setting I, lambda 0.1 (0.75 v_dom)
+  -- 8x25: E3 pick (m 0.5, c 1.25); 9534 states (effects = states file: yes); N cut points 1.24 / 2.00
+    low N: 3193 states, 20 worlds, mean N 0.70, O = 1 in 60%, E3 waits in 45%
+      k infected person-days saved, 14 days          +0.43 [+0.26, +0.59]
+        day d new infections saved in k (exact)      +0.102 [+0.096, +0.108]
+      others' infected person-days saved, 14 days    +0.07 [-0.08, +0.22]
+      k contacts lost, days d..d+13                  +21.8 [+17.6, +25.9]
+      k Followers lost by day d+14                   +0.39 [+0.29, +0.50]
+      group payoff gained, days d..d+13              +6.8 [+2.9, +11.1]
+    middle N: 3229 states, 20 worlds, mean N 1.63, O = 1 in 61%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.42 [+0.27, +0.57]
+        day d new infections saved in k (exact)      +0.089 [+0.082, +0.095]
+      others' infected person-days saved, 14 days    -0.39 [-0.62, -0.18]
+      k contacts lost, days d..d+13                  +25.2 [+20.4, +29.9]
+      k Followers lost by day d+14                   +0.34 [+0.18, +0.48]
+      group payoff gained, days d..d+13              +0.4 [-3.9, +4.1]
+    high N: 3112 states, 20 worlds, mean N 2.63, O = 1 in 67%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.06 [-0.09, +0.19]
+        day d new infections saved in k (exact)      +0.017 [+0.012, +0.022]
+      others' infected person-days saved, 14 days    +0.13 [-0.13, +0.42]
+      k contacts lost, days d..d+13                  +7.3 [-0.9, +15.0]
+      k Followers lost by day d+14                   -0.13 [-0.28, +0.02]
+      group payoff gained, days d..d+13              +3.1 [-4.2, +11.0]
+    R1 low - high, k 14-day saving: +0.37 [+0.14, +0.61] (above 0)
+    R2 high N, k 14-day saving:     +0.06 [-0.09, +0.19] (covers 0)
+    matched N (N > 8x25's 2.00): 3112 states, k 14-day saving +0.06 [-0.09, +0.19]
+  -- ring10: E3 pick (m 0.5, c 1.5); 9772 states (effects = states file: yes); N cut points 0.85 / 1.95
+    low N: 3314 states, 20 worlds, mean N 0.36, O = 1 in 66%, E3 waits in 32%
+      k infected person-days saved, 14 days          +0.38 [+0.21, +0.55]
+        day d new infections saved in k (exact)      +0.082 [+0.077, +0.086]
+      others' infected person-days saved, 14 days    +0.09 [-0.06, +0.23]
+      k contacts lost, days d..d+13                  +16.3 [+12.5, +20.2]
+      k Followers lost by day d+14                   +0.31 [+0.22, +0.39]
+      group payoff gained, days d..d+13              +6.0 [+2.3, +9.3]
+    middle N: 3254 states, 20 worlds, mean N 1.39, O = 1 in 65%, E3 waits in 95%
+      k infected person-days saved, 14 days          +0.47 [+0.27, +0.66]
+        day d new infections saved in k (exact)      +0.076 [+0.071, +0.081]
+      others' infected person-days saved, 14 days    -0.15 [-0.29, -0.02]
+      k contacts lost, days d..d+13                  +20.9 [+17.7, +24.6]
+      k Followers lost by day d+14                   +0.13 [-0.01, +0.27]
+      group payoff gained, days d..d+13              +2.2 [-0.6, +4.8]
+    high N: 3204 states, 20 worlds, mean N 3.22, O = 1 in 66%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.39 [+0.20, +0.59]
+        day d new infections saved in k (exact)      +0.057 [+0.053, +0.062]
+      others' infected person-days saved, 14 days    +0.00 [-0.18, +0.17]
+      k contacts lost, days d..d+13                  +14.5 [+10.2, +18.6]
+      k Followers lost by day d+14                   +0.21 [+0.09, +0.32]
+      group payoff gained, days d..d+13              +4.8 [-0.4, +10.2]
+    R1 low - high, k 14-day saving: -0.01 [-0.30, +0.27] (covers 0)
+    R2 high N, k 14-day saving:     +0.39 [+0.20, +0.59] (above 0)
+    matched N (N > 8x25's 2.00): 3078 states, k 14-day saving +0.36 [+0.17, +0.56]
+  -- uniform10: E3 pick (m 0.5, c 1.25); 10108 states (effects = states file: yes); N cut points 1.00 / 1.55
+    low N: 3654 states, 20 worlds, mean N 0.59, O = 1 in 63%, E3 waits in 44%
+      k infected person-days saved, 14 days          +0.56 [+0.38, +0.73]
+        day d new infections saved in k (exact)      +0.094 [+0.089, +0.100]
+      others' infected person-days saved, 14 days    -0.08 [-0.27, +0.15]
+      k contacts lost, days d..d+13                  +20.5 [+17.1, +24.1]
+      k Followers lost by day d+14                   +0.35 [+0.29, +0.42]
+      group payoff gained, days d..d+13              +4.6 [+0.7, +8.7]
+    middle N: 3102 states, 20 worlds, mean N 1.30, O = 1 in 66%, E3 waits in 87%
+      k infected person-days saved, 14 days          +0.41 [+0.24, +0.61]
+        day d new infections saved in k (exact)      +0.081 [+0.076, +0.086]
+      others' infected person-days saved, 14 days    -0.07 [-0.26, +0.10]
+      k contacts lost, days d..d+13                  +15.7 [+11.2, +19.8]
+      k Followers lost by day d+14                   +0.38 [+0.29, +0.47]
+      group payoff gained, days d..d+13              +6.3 [+1.9, +11.0]
+    high N: 3352 states, 20 worlds, mean N 2.08, O = 1 in 71%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.09 [-0.07, +0.26]
+        day d new infections saved in k (exact)      +0.020 [+0.015, +0.024]
+      others' infected person-days saved, 14 days    -0.08 [-0.30, +0.15]
+      k contacts lost, days d..d+13                  +9.0 [+4.8, +13.2]
+      k Followers lost by day d+14                   +0.06 [-0.03, +0.17]
+      group payoff gained, days d..d+13              -1.6 [-6.1, +3.6]
+    R1 low - high, k 14-day saving: +0.47 [+0.22, +0.73] (above 0)
+    R2 high N, k 14-day saving:     +0.09 [-0.07, +0.26] (covers 0)
+    matched N (N > 8x25's 2.00): 1488 states, k 14-day saving +0.02 [-0.20, +0.24]
+    ring10 - 8x25, high N, k infected person-days saved, 14 days        +0.33 [+0.15, +0.52] (20 worlds)
+    ring10 - 8x25, high N, day d new infections saved in k (exact)      +0.041 [+0.034, +0.047] (20 worlds)
+    ring10 - 8x25, high N, others' infected person-days saved, 14 days  -0.13 [-0.43, +0.16] (20 worlds)
+    ring10 - 8x25, high N, k contacts lost, days d..d+13                +7.2 [-1.6, +15.6] (20 worlds)
+    uniform10 - 8x25, high N, k infected person-days saved, 14 days        +0.03 [-0.19, +0.28] (20 worlds)
+    uniform10 - 8x25, high N, day d new infections saved in k (exact)      +0.003 [-0.001, +0.007] (20 worlds)
+    uniform10 - 8x25, high N, others' infected person-days saved, 14 days  -0.21 [-0.58, +0.17] (20 worlds)
+    uniform10 - 8x25, high N, k contacts lost, days d..d+13                +1.7 [-8.6, +11.8] (20 worlds)
+
+=== setting I, lambda 0.0 (0.75 v_dom)
+  -- 8x25: E3 pick (m 0.5, c 0.75); 6209 states (effects = states file: yes); N cut points 1.20 / 1.96
+    low N: 2085 states, 20 worlds, mean N 0.70, O = 1 in 59%, E3 waits in 34%
+      k infected person-days saved, 14 days          +0.62 [+0.37, +0.90]
+        day d new infections saved in k (exact)      +0.090 [+0.085, +0.096]
+      others' infected person-days saved, 14 days    +0.06 [-0.19, +0.36]
+      k contacts lost, days d..d+13                  +17.2 [+13.3, +21.1]
+      k Followers lost by day d+14                   +0.27 [+0.16, +0.38]
+      group payoff gained, days d..d+13              +8.3 [+2.6, +14.6]
+    middle N: 2113 states, 20 worlds, mean N 1.59, O = 1 in 64%, E3 waits in 64%
+      k infected person-days saved, 14 days          +0.33 [+0.13, +0.52]
+        day d new infections saved in k (exact)      +0.085 [+0.078, +0.092]
+      others' infected person-days saved, 14 days    -0.36 [-0.73, +0.01]
+      k contacts lost, days d..d+13                  +21.9 [+16.8, +27.4]
+      k Followers lost by day d+14                   +0.36 [+0.24, +0.49]
+      group payoff gained, days d..d+13              -1.5 [-6.8, +3.5]
+    high N: 2011 states, 20 worlds, mean N 2.56, O = 1 in 66%, E3 waits in 98%
+      k infected person-days saved, 14 days          -0.05 [-0.27, +0.16]
+        day d new infections saved in k (exact)      +0.017 [+0.011, +0.023]
+      others' infected person-days saved, 14 days    +0.08 [-0.16, +0.34]
+      k contacts lost, days d..d+13                  +7.0 [+0.4, +12.9]
+      k Followers lost by day d+14                   +0.17 [-0.00, +0.34]
+      group payoff gained, days d..d+13              +1.4 [-3.5, +6.7]
+    R1 low - high, k 14-day saving: +0.67 [+0.30, +1.06] (above 0)
+    R2 high N, k 14-day saving:     -0.05 [-0.27, +0.16] (covers 0)
+    matched N (N > 8x25's 1.96): 2011 states, k 14-day saving -0.05 [-0.27, +0.16]
+  -- ring10: E3 pick (m 0.5, c 1.25); 6020 states (effects = states file: yes); N cut points 0.90 / 2.05
+    low N: 2048 states, 20 worlds, mean N 0.42, O = 1 in 65%, E3 waits in 32%
+      k infected person-days saved, 14 days          +0.67 [+0.50, +0.82]
+        day d new infections saved in k (exact)      +0.084 [+0.079, +0.089]
+      others' infected person-days saved, 14 days    -0.19 [-0.41, +0.00]
+      k contacts lost, days d..d+13                  +14.6 [+10.0, +19.1]
+      k Followers lost by day d+14                   +0.33 [+0.19, +0.48]
+      group payoff gained, days d..d+13              +6.6 [+2.4, +10.7]
+    middle N: 1981 states, 20 worlds, mean N 1.45, O = 1 in 63%, E3 waits in 88%
+      k infected person-days saved, 14 days          +0.35 [+0.12, +0.60]
+        day d new infections saved in k (exact)      +0.078 [+0.069, +0.088]
+      others' infected person-days saved, 14 days    +0.10 [-0.21, +0.39]
+      k contacts lost, days d..d+13                  +14.4 [+8.1, +19.7]
+      k Followers lost by day d+14                   +0.19 [+0.04, +0.34]
+      group payoff gained, days d..d+13              +7.4 [+0.7, +13.9]
+    high N: 1991 states, 20 worlds, mean N 3.31, O = 1 in 65%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.37 [+0.16, +0.56]
+        day d new infections saved in k (exact)      +0.066 [+0.063, +0.070]
+      others' infected person-days saved, 14 days    -0.19 [-0.47, +0.10]
+      k contacts lost, days d..d+13                  +15.0 [+10.9, +19.2]
+      k Followers lost by day d+14                   +0.12 [-0.00, +0.25]
+      group payoff gained, days d..d+13              +2.8 [-1.7, +7.3]
+    R1 low - high, k 14-day saving: +0.30 [+0.08, +0.52] (above 0)
+    R2 high N, k 14-day saving:     +0.37 [+0.16, +0.56] (above 0)
+    matched N (N > 8x25's 1.96): 2093 states, k 14-day saving +0.38 [+0.16, +0.60]
+  -- uniform10: E3 pick (m 1, c 1.25); 6518 states (effects = states file: yes); N cut points 1.00 / 1.55
+    low N: 2349 states, 20 worlds, mean N 0.59, O = 1 in 60%, E3 waits in 66%
+      k infected person-days saved, 14 days          +0.55 [+0.39, +0.73]
+        day d new infections saved in k (exact)      +0.118 [+0.113, +0.124]
+      others' infected person-days saved, 14 days    -0.03 [-0.25, +0.18]
+      k contacts lost, days d..d+13                  +27.8 [+22.8, +32.8]
+      k Followers lost by day d+14                   +0.37 [+0.29, +0.46]
+      group payoff gained, days d..d+13              +6.2 [+1.3, +11.3]
+    middle N: 2058 states, 20 worlds, mean N 1.30, O = 1 in 64%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.60 [+0.39, +0.81]
+        day d new infections saved in k (exact)      +0.103 [+0.096, +0.109]
+      others' infected person-days saved, 14 days    -0.41 [-0.62, -0.19]
+      k contacts lost, days d..d+13                  +25.9 [+21.7, +29.8]
+      k Followers lost by day d+14                   +0.30 [+0.13, +0.46]
+      group payoff gained, days d..d+13              +4.1 [-0.2, +8.7]
+    high N: 2111 states, 20 worlds, mean N 2.04, O = 1 in 69%, E3 waits in 100%
+      k infected person-days saved, 14 days          +0.31 [+0.11, +0.52]
+        day d new infections saved in k (exact)      +0.025 [+0.018, +0.032]
+      others' infected person-days saved, 14 days    +0.11 [-0.21, +0.44]
+      k contacts lost, days d..d+13                  +4.2 [-2.0, +10.3]
+      k Followers lost by day d+14                   +0.09 [-0.10, +0.27]
+      group payoff gained, days d..d+13              +8.0 [+2.2, +14.1]
+    R1 low - high, k 14-day saving: +0.24 [+0.02, +0.46] (above 0)
+    R2 high N, k 14-day saving:     +0.31 [+0.11, +0.52] (above 0)
+    matched N (N > 8x25's 1.96): 975 states, k 14-day saving +0.13 [-0.11, +0.39]
+    ring10 - 8x25, high N, k infected person-days saved, 14 days        +0.42 [+0.11, +0.75] (20 worlds)
+    ring10 - 8x25, high N, day d new infections saved in k (exact)      +0.050 [+0.043, +0.056] (20 worlds)
+    ring10 - 8x25, high N, others' infected person-days saved, 14 days  -0.28 [-0.70, +0.15] (20 worlds)
+    ring10 - 8x25, high N, k contacts lost, days d..d+13                +8.0 [+1.3, +14.7] (20 worlds)
+    uniform10 - 8x25, high N, k infected person-days saved, 14 days        +0.36 [+0.06, +0.68] (20 worlds)
+    uniform10 - 8x25, high N, day d new infections saved in k (exact)      +0.008 [+0.002, +0.014] (20 worlds)
+    uniform10 - 8x25, high N, others' infected person-days saved, 14 days  +0.03 [-0.37, +0.46] (20 worlds)
+    uniform10 - 8x25, high N, k contacts lost, days d..d+13                -2.8 [-12.3, +7.9] (20 worlds)
+
+=== setting II, lambda 0.1 (0.75 v_dom)
+  -- 8x25: E3 pick (m 1, c 0.5); 8066 states (effects = states file: yes); N cut points 0.48 / 0.96
+    low N: 2718 states, 20 worlds, mean N 0.23, O = 1 in 69%, E3 waits in 49%
+      k infected person-days saved, 14 days          +0.50 [+0.35, +0.65]
+        day d new infections saved in k (exact)      +0.104 [+0.099, +0.109]
+      others' infected person-days saved, 14 days    -0.04 [-0.28, +0.17]
+      k contacts lost, days d..d+13                  +20.2 [+16.3, +24.0]
+      k Followers lost by day d+14                   +0.44 [+0.34, +0.54]
+      group payoff gained, days d..d+13              +6.5 [+3.5, +9.7]
+    middle N: 2664 states, 20 worlds, mean N 0.74, O = 1 in 75%, E3 waits in 75%
+      k infected person-days saved, 14 days          +0.35 [+0.14, +0.60]
+        day d new infections saved in k (exact)      +0.080 [+0.075, +0.085]
+      others' infected person-days saved, 14 days    -0.03 [-0.27, +0.19]
+      k contacts lost, days d..d+13                  +25.8 [+21.7, +30.7]
+      k Followers lost by day d+14                   +0.31 [+0.21, +0.42]
+      group payoff gained, days d..d+13              +2.4 [-3.1, +7.0]
+    high N: 2684 states, 20 worlds, mean N 1.43, O = 1 in 79%, E3 waits in 80%
+      k infected person-days saved, 14 days          +0.32 [+0.16, +0.49]
+        day d new infections saved in k (exact)      +0.061 [+0.056, +0.067]
+      others' infected person-days saved, 14 days    -0.02 [-0.21, +0.20]
+      k contacts lost, days d..d+13                  +19.0 [+13.1, +24.6]
+      k Followers lost by day d+14                   +0.36 [+0.20, +0.52]
+      group payoff gained, days d..d+13              +4.3 [-0.4, +9.2]
+    R1 low - high, k 14-day saving: +0.18 [-0.05, +0.42] (covers 0)
+    R2 high N, k 14-day saving:     +0.32 [+0.16, +0.49] (above 0)
+    matched N (N > 8x25's 0.96): 2684 states, k 14-day saving +0.32 [+0.16, +0.49]
+  -- ring10: E3 pick (m 0.5, c 1); 8121 states (effects = states file: yes); N cut points 0.25 / 0.95
+    low N: 2856 states, 20 worlds, mean N 0.07, O = 1 in 74%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.19 [+0.10, +0.30]
+        day d new infections saved in k (exact)      +0.075 [+0.070, +0.079]
+      others' infected person-days saved, 14 days    +0.04 [-0.20, +0.24]
+      k contacts lost, days d..d+13                  +12.7 [+9.1, +16.3]
+      k Followers lost by day d+14                   +0.20 [+0.12, +0.29]
+      group payoff gained, days d..d+13              +2.7 [-1.5, +6.8]
+    middle N: 2570 states, 20 worlds, mean N 0.62, O = 1 in 75%, E3 waits in 48%
+      k infected person-days saved, 14 days          +0.39 [+0.17, +0.61]
+        day d new infections saved in k (exact)      +0.067 [+0.064, +0.071]
+      others' infected person-days saved, 14 days    -0.15 [-0.33, +0.02]
+      k contacts lost, days d..d+13                  +13.2 [+9.2, +17.0]
+      k Followers lost by day d+14                   +0.30 [+0.16, +0.44]
+      group payoff gained, days d..d+13              +3.8 [+0.2, +7.2]
+    high N: 2695 states, 20 worlds, mean N 1.77, O = 1 in 76%, E3 waits in 88%
+      k infected person-days saved, 14 days          +0.34 [+0.20, +0.48]
+        day d new infections saved in k (exact)      +0.061 [+0.056, +0.066]
+      others' infected person-days saved, 14 days    -0.15 [-0.34, +0.03]
+      k contacts lost, days d..d+13                  +14.2 [+11.0, +17.5]
+      k Followers lost by day d+14                   +0.20 [+0.09, +0.31]
+      group payoff gained, days d..d+13              +2.6 [-1.0, +6.1]
+    R1 low - high, k 14-day saving: -0.15 [-0.32, +0.04] (covers 0)
+    R2 high N, k 14-day saving:     +0.34 [+0.20, +0.48] (above 0)
+    matched N (N > 8x25's 0.96): 2695 states, k 14-day saving +0.34 [+0.20, +0.48]
+  -- uniform10: E3 pick (m 0.5, c 0.75); 8263 states (effects = states file: yes); N cut points 0.40 / 0.80
+    low N: 3086 states, 20 worlds, mean N 0.19, O = 1 in 73%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.34 [+0.16, +0.55]
+        day d new infections saved in k (exact)      +0.076 [+0.073, +0.080]
+      others' infected person-days saved, 14 days    +0.06 [-0.11, +0.25]
+      k contacts lost, days d..d+13                  +13.5 [+9.1, +17.5]
+      k Followers lost by day d+14                   +0.17 [+0.08, +0.26]
+      group payoff gained, days d..d+13              +4.7 [+0.7, +9.2]
+    middle N: 2701 states, 20 worlds, mean N 0.62, O = 1 in 76%, E3 waits in 28%
+      k infected person-days saved, 14 days          +0.27 [+0.09, +0.44]
+        day d new infections saved in k (exact)      +0.058 [+0.052, +0.064]
+      others' infected person-days saved, 14 days    -0.15 [-0.37, +0.06]
+      k contacts lost, days d..d+13                  +11.9 [+7.1, +16.7]
+      k Followers lost by day d+14                   +0.24 [+0.15, +0.33]
+      group payoff gained, days d..d+13              +1.3 [-4.1, +6.7]
+    high N: 2476 states, 20 worlds, mean N 1.20, O = 1 in 81%, E3 waits in 81%
+      k infected person-days saved, 14 days          +0.26 [+0.06, +0.45]
+        day d new infections saved in k (exact)      +0.043 [+0.039, +0.048]
+      others' infected person-days saved, 14 days    -0.10 [-0.24, +0.03]
+      k contacts lost, days d..d+13                  +12.7 [+9.4, +16.1]
+      k Followers lost by day d+14                   +0.21 [+0.10, +0.31]
+      group payoff gained, days d..d+13              +1.8 [-2.5, +6.1]
+    R1 low - high, k 14-day saving: +0.08 [-0.16, +0.33] (covers 0)
+    R2 high N, k 14-day saving:     +0.26 [+0.06, +0.45] (above 0)
+    matched N (N > 8x25's 0.96): 1756 states, k 14-day saving +0.27 [+0.08, +0.46]
+    ring10 - 8x25, high N, k infected person-days saved, 14 days        +0.02 [-0.21, +0.24] (20 worlds)
+    ring10 - 8x25, high N, day d new infections saved in k (exact)      -0.000 [-0.008, +0.007] (20 worlds)
+    ring10 - 8x25, high N, others' infected person-days saved, 14 days  -0.13 [-0.41, +0.13] (20 worlds)
+    ring10 - 8x25, high N, k contacts lost, days d..d+13                -4.8 [-11.9, +2.9] (20 worlds)
+    uniform10 - 8x25, high N, k infected person-days saved, 14 days        -0.07 [-0.33, +0.22] (20 worlds)
+    uniform10 - 8x25, high N, day d new infections saved in k (exact)      -0.018 [-0.026, -0.010] (20 worlds)
+    uniform10 - 8x25, high N, others' infected person-days saved, 14 days  -0.08 [-0.38, +0.18] (20 worlds)
+    uniform10 - 8x25, high N, k contacts lost, days d..d+13                -6.3 [-13.8, +1.6] (20 worlds)
+
+=== setting II, lambda 0.0 (0.75 v_dom)
+  -- 8x25: E3 pick (m 0.5, c 0.75); 5859 states (effects = states file: yes); N cut points 0.48 / 0.96
+    low N: 2109 states, 20 worlds, mean N 0.23, O = 1 in 67%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.47 [+0.28, +0.66]
+        day d new infections saved in k (exact)      +0.090 [+0.084, +0.096]
+      others' infected person-days saved, 14 days    -0.01 [-0.25, +0.24]
+      k contacts lost, days d..d+13                  +10.2 [+5.2, +15.2]
+      k Followers lost by day d+14                   +0.22 [+0.10, +0.34]
+      group payoff gained, days d..d+13              +7.3 [+4.0, +10.3]
+    middle N: 1882 states, 20 worlds, mean N 0.74, O = 1 in 77%, E3 waits in 51%
+      k infected person-days saved, 14 days          +0.26 [+0.02, +0.49]
+        day d new infections saved in k (exact)      +0.068 [+0.062, +0.074]
+      others' infected person-days saved, 14 days    -0.40 [-0.60, -0.19]
+      k contacts lost, days d..d+13                  +15.9 [+9.0, +23.0]
+      k Followers lost by day d+14                   +0.19 [+0.00, +0.38]
+      group payoff gained, days d..d+13              -2.4 [-9.2, +4.2]
+    high N: 1868 states, 20 worlds, mean N 1.43, O = 1 in 80%, E3 waits in 81%
+      k infected person-days saved, 14 days          +0.32 [+0.12, +0.53]
+        day d new infections saved in k (exact)      +0.057 [+0.050, +0.064]
+      others' infected person-days saved, 14 days    +0.13 [-0.17, +0.42]
+      k contacts lost, days d..d+13                  +17.5 [+10.2, +24.8]
+      k Followers lost by day d+14                   +0.43 [+0.29, +0.56]
+      group payoff gained, days d..d+13              +5.6 [-0.6, +11.7]
+    R1 low - high, k 14-day saving: +0.15 [-0.11, +0.42] (covers 0)
+    R2 high N, k 14-day saving:     +0.32 [+0.12, +0.53] (above 0)
+    matched N (N > 8x25's 0.96): 1868 states, k 14-day saving +0.32 [+0.12, +0.53]
+  -- ring10: E3 pick (m 0.5, c 1); 5686 states (effects = states file: yes); N cut points 0.25 / 1.00
+    low N: 1908 states, 20 worlds, mean N 0.07, O = 1 in 73%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.35 [+0.14, +0.55]
+        day d new infections saved in k (exact)      +0.085 [+0.079, +0.091]
+      others' infected person-days saved, 14 days    +0.02 [-0.19, +0.23]
+      k contacts lost, days d..d+13                  +12.0 [+8.3, +15.6]
+      k Followers lost by day d+14                   +0.26 [+0.16, +0.38]
+      group payoff gained, days d..d+13              +5.9 [+0.6, +11.1]
+    middle N: 1951 states, 20 worlds, mean N 0.65, O = 1 in 75%, E3 waits in 50%
+      k infected person-days saved, 14 days          +0.20 [+0.00, +0.40]
+        day d new infections saved in k (exact)      +0.071 [+0.066, +0.077]
+      others' infected person-days saved, 14 days    -0.08 [-0.31, +0.14]
+      k contacts lost, days d..d+13                  +11.6 [+5.9, +17.6]
+      k Followers lost by day d+14                   +0.34 [+0.21, +0.47]
+      group payoff gained, days d..d+13              +2.8 [-4.2, +9.1]
+    high N: 1827 states, 20 worlds, mean N 1.83, O = 1 in 73%, E3 waits in 88%
+      k infected person-days saved, 14 days          +0.55 [+0.31, +0.80]
+        day d new infections saved in k (exact)      +0.078 [+0.071, +0.084]
+      others' infected person-days saved, 14 days    -0.09 [-0.29, +0.12]
+      k contacts lost, days d..d+13                  +15.1 [+11.1, +19.1]
+      k Followers lost by day d+14                   +0.36 [+0.19, +0.53]
+      group payoff gained, days d..d+13              +6.0 [+1.1, +10.9]
+    R1 low - high, k 14-day saving: -0.20 [-0.52, +0.12] (covers 0)
+    R2 high N, k 14-day saving:     +0.55 [+0.31, +0.80] (above 0)
+    matched N (N > 8x25's 0.96): 1945 states, k 14-day saving +0.52 [+0.29, +0.77]
+  -- uniform10: E3 pick (m 0.5, c 0.5); 5641 states (effects = states file: yes); N cut points 0.40 / 0.75
+    low N: 2149 states, 20 worlds, mean N 0.19, O = 1 in 71%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.49 [+0.34, +0.65]
+        day d new infections saved in k (exact)      +0.075 [+0.069, +0.082]
+      others' infected person-days saved, 14 days    +0.09 [-0.09, +0.29]
+      k contacts lost, days d..d+13                  +6.6 [+3.0, +10.2]
+      k Followers lost by day d+14                   +0.22 [+0.12, +0.33]
+      group payoff gained, days d..d+13              +9.3 [+5.7, +13.0]
+    middle N: 1668 states, 20 worlds, mean N 0.59, O = 1 in 77%, E3 waits in 0%
+      k infected person-days saved, 14 days          +0.31 [+0.11, +0.53]
+        day d new infections saved in k (exact)      +0.061 [+0.055, +0.066]
+      others' infected person-days saved, 14 days    +0.09 [-0.16, +0.33]
+      k contacts lost, days d..d+13                  +4.7 [-1.3, +10.4]
+      k Followers lost by day d+14                   +0.09 [-0.06, +0.23]
+      group payoff gained, days d..d+13              +8.4 [+3.4, +13.8]
+    high N: 1824 states, 20 worlds, mean N 1.13, O = 1 in 80%, E3 waits in 43%
+      k infected person-days saved, 14 days          +0.33 [+0.17, +0.48]
+        day d new infections saved in k (exact)      +0.044 [+0.039, +0.050]
+      others' infected person-days saved, 14 days    -0.16 [-0.40, +0.11]
+      k contacts lost, days d..d+13                  +10.0 [+4.4, +14.9]
+      k Followers lost by day d+14                   +0.15 [+0.03, +0.27]
+      group payoff gained, days d..d+13              +3.2 [-1.0, +7.7]
+    R1 low - high, k 14-day saving: +0.16 [-0.08, +0.39] (covers 0)
+    R2 high N, k 14-day saving:     +0.33 [+0.17, +0.48] (above 0)
+    matched N (N > 8x25's 0.96): 1074 states, k 14-day saving +0.47 [+0.26, +0.68]
+    ring10 - 8x25, high N, k infected person-days saved, 14 days        +0.22 [-0.09, +0.51] (20 worlds)
+    ring10 - 8x25, high N, day d new infections saved in k (exact)      +0.021 [+0.011, +0.031] (20 worlds)
+    ring10 - 8x25, high N, others' infected person-days saved, 14 days  -0.21 [-0.55, +0.13] (20 worlds)
+    ring10 - 8x25, high N, k contacts lost, days d..d+13                -2.4 [-11.7, +6.7] (20 worlds)
+    uniform10 - 8x25, high N, k infected person-days saved, 14 days        +0.01 [-0.24, +0.25] (20 worlds)
+    uniform10 - 8x25, high N, day d new infections saved in k (exact)      -0.013 [-0.021, -0.004] (20 worlds)
+    uniform10 - 8x25, high N, others' infected person-days saved, 14 days  -0.28 [-0.66, +0.09] (20 worlds)
+    uniform10 - 8x25, high N, k contacts lost, days d..d+13                -7.5 [-15.0, +0.3] (20 worlds)
+
+=== R1: low - high of k's 14-day saving ('the benefit falls with N' iff above 0)
+  8x25      I lam 0.1 +0.37 [+0.14, +0.61] (above 0), I lam 0 +0.67 [+0.30, +1.06] (above 0), II lam 0.1 +0.18 [-0.05, +0.42] (covers 0), II lam 0 +0.15 [-0.11, +0.42] (covers 0)
+  ring10    I lam 0.1 -0.01 [-0.30, +0.27] (covers 0), I lam 0 +0.30 [+0.08, +0.52] (above 0), II lam 0.1 -0.15 [-0.32, +0.04] (covers 0), II lam 0 -0.20 [-0.52, +0.12] (covers 0)
+  uniform10 I lam 0.1 +0.47 [+0.22, +0.73] (above 0), I lam 0 +0.24 [+0.02, +0.46] (above 0), II lam 0.1 +0.08 [-0.16, +0.33] (covers 0), II lam 0 +0.16 [-0.08, +0.39] (covers 0)
+
+=== R2: k's 14-day saving at HIGH N ('a rotation at high N still protects k' iff above 0)
+  8x25      I lam 0.1 +0.06 [-0.09, +0.19] (covers 0), I lam 0 -0.05 [-0.27, +0.16] (covers 0), II lam 0.1 +0.32 [+0.16, +0.49] (above 0), II lam 0 +0.32 [+0.12, +0.53] (above 0)
+  ring10    I lam 0.1 +0.39 [+0.20, +0.59] (above 0), I lam 0 +0.37 [+0.16, +0.56] (above 0), II lam 0.1 +0.34 [+0.20, +0.48] (above 0), II lam 0 +0.55 [+0.31, +0.80] (above 0)
+  uniform10 I lam 0.1 +0.09 [-0.07, +0.26] (covers 0), I lam 0 +0.31 [+0.11, +0.52] (above 0), II lam 0.1 +0.26 [+0.06, +0.45] (above 0), II lam 0 +0.33 [+0.17, +0.48] (above 0)
+
+=== Q2 interpretation (setting I cells, where 8x25's high-N saving covers 0)
+  ring10: R2 above 0 in 2 of 2 setting I cells -> waiting gives up real protection here (explains E3's fail)
+  uniform10: R2 above 0 in 1 of 2 setting I cells -> partial: in one cell only
+
+=== Matched N (states with N above the 8x25 cell's high cut point): k's 14-day saving
+  8x25      I lam 0.1: 3112 states +0.06 [-0.09, +0.19], I lam 0: 2011 states -0.05 [-0.27, +0.16], II lam 0.1: 2684 states +0.32 [+0.16, +0.49], II lam 0: 1868 states +0.32 [+0.12, +0.53]
+  ring10    I lam 0.1: 3078 states +0.36 [+0.17, +0.56], I lam 0: 2093 states +0.38 [+0.16, +0.60], II lam 0.1: 2695 states +0.34 [+0.20, +0.48], II lam 0: 1945 states +0.52 [+0.29, +0.77]
+  uniform10 I lam 0.1: 1488 states +0.02 [-0.20, +0.24], I lam 0: 975 states +0.13 [-0.11, +0.39], II lam 0.1: 1756 states +0.27 [+0.08, +0.46], II lam 0: 1074 states +0.47 [+0.26, +0.68]

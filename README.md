@@ -11,7 +11,7 @@ This repository studies epidemic spread under attendance schedules and the incen
 | [`network_sis/`](network_sis/README.md) | SIS simulation code and saved community data |
 | [`game/`](game/README.md) | Attendance game code and saved results |
 | [`reinforcement_learning/`](reinforcement_learning/) | Recommenders, RL, community rules, runners and summarizers, with saved data |
-| [`figures_code/`](figures_code/) → [`figures/`](figures/) | Paper figures (`outline/`) and panels (`sub_fig/`) |
+| [`figures_code/`](figures_code/) → [`figures/`](figures/) | Paper figures (`outline/`) and each round's figures (`roundNN/`); rules and index in [`figures/README.md`](figures/README.md) |
 | [`graphs/`](graphs/) | Early SIS figures |
 | [`pdfs/`](pdfs/) | Model derivations and research notes |
 | [`emails/`](emails/) | Email drafts, one per round |

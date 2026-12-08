@@ -1,0 +1,22 @@
+PASS  C1a 8x25 step 2 rules  44 rows x 29 columns, 0 cells differ (+ ['detect_delay', 'detect_prob'] = default, not in the Round 11 file)
+PASS  C1b 8x25 signal I  72 rows x 31 columns, 0 cells differ
+PASS  C1c 8x25 signal II  72 rows x 31 columns, 0 cells differ
+PASS  C1d 8x25 E3 II eval  46 rows x 31 columns, 0 cells differ
+PASS  C1e 8x25 E3 I eval = e3_diag  46 rows x 31 columns, 0 cells differ
+PASS  C2a ring signal I val  72 rows x 32 columns, 0 cells differ
+PASS  C2b ring signal II eval  72 rows x 32 columns, 0 cells differ
+PASS  C2c ring E3 I eval  46 rows x 32 columns, 0 cells differ
+PASS  C2d ring E3 II val  46 rows x 32 columns, 0 cells differ
+PASS  C3a uniform10 file names  community_rules_uniform10_validation_v07125_lam0100_eps010_w00_d120_r2.csv, community_rules_uniform10_validation_v07125_lam0100_eps010_w00_d120_e3_r2.csv, community_rules_uniform10_validation_v07125_lam0100_eps010_w00_d120_p050_lag2_e3_r2.csv
+PASS  C3b network column = uniform10  
+PASS  C3c rule_always rotates 10 communities  rotating_path values [10]
+PASS  C3d 18 rule rows per run in E3 files  {'I': 18, 'II': 18}
+PASS  C3e uniform10 pairing rows (never = random_ne; never/m1/m2 plain = E3 I)  
+PASS  C3f setting II m1 differs from setting I m1  
+PASS  C3g initial infected 10  
+PASS  C3h uniform10 rows differ from the ring10 rows of the same seed  
+PASS  C3i payoffs finite  [6122.98, 2514.3225]
+PASS  C4 E1 refused before the uniform10 n_star grid  ValueError: no n_star grid for network 'uniform10' and (detect_prob, detect_delay) = (1.0, 0); known: [] (ring
+PASS  C4 no file from the guard  
+PASS  C5 label mismatch refused  network 'default' has 8 communities, this world has 10
+ALL PASS

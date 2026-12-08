@@ -1,0 +1,37 @@
+Setting I: 8 cells complete (47 policies, 20 x 25 validation, 20 x 50 eval); 8000 rule_never rows in the E3 eval files = saved rows; PPO pairs = rule_never pairs in 8/8 cells
+Setting I: 4 cells at 0.75 v_dom equal Report 12 table 3c (picks, mean, CI)
+Setting II: 8 cells complete (47 policies, 20 x 25 validation, 20 x 50 eval); 8000 rule_never rows in the E3 eval files = saved rows; PPO pairs = rule_never pairs in 8/8 cells
+Setting II: 4 cells at 0.75 v_dom equal Report 12 table 3c (picks, mean, CI)
+
+## (b) E3 pick - best earlier rule, eval, world-paired 95% CI, worlds ahead / 20
+
+| setting | v/vdom | lam | best earlier rule | E3 pick | E3 - best earlier |
+|---|---|---|---|---|---|
+| I | 0.50 | 0 | e1_m1_n2.20 | e3_m0.5_c0.50 | -462 [-593, -336], 0/20 |
+| I | 0.50 | 0.025 | e1_m1_n2.20 | e3_m0.5_c0.50 | -570 [-700, -441], 0/20 |
+| I | 0.50 | 0.05 | e1_m1_n2.20 | e3_m0.5_c0.50 | -633 [-789, -480], 1/20 |
+| I | 0.50 | 0.1 | e1_m1_n2.20 | e3_m0.5_c0.50 | -498 [-621, -363], 2/20 |
+| I | 0.75 | 0 | cases_m2 | e3_m0.5_c0.75 | +377 [+141, +594], 16/20 |
+| I | 0.75 | 0.025 | e1_m2_n2.64 | e3_m0.5_c0.50 | +343 [+68, +611], 14/20 |
+| I | 0.75 | 0.05 | e1_m1_n2.64 | e3_m0.5_c1.50 | +396 [+146, +648], 16/20 |
+| I | 0.75 | 0.1 | e1_m2_n2.64 | e3_m0.5_c1.25 | +31 [-218, +293], 8/20 |
+| II | 0.50 | 0 | e1_m1_n1.28 | e3_m0.5_c0.50 | -198 [-390, +12], 6/20 |
+| II | 0.50 | 0.025 | e1_m1_n1.56 | e3_m0.5_c0.50 | -199 [-309, -94], 4/20 |
+| II | 0.50 | 0.05 | e1_m1_n1.56 | e3_m0.5_c0.50 | -114 [-252, +38], 7/20 |
+| II | 0.50 | 0.1 | e1_m1_n1.56 | e3_m0.5_c0.50 | -123 [-259, +21], 7/20 |
+| II | 0.75 | 0 | cases_m1 | e3_m0.5_c0.75 | +298 [+23, +566], 13/20 |
+| II | 0.75 | 0.025 | e2_m2 | e3_m0.5_c0.75 | +388 [+158, +631], 15/20 |
+| II | 0.75 | 0.05 | cases_m2 | e3_m0.5_c0.50 | +299 [+109, +479], 15/20 |
+| II | 0.75 | 0.1 | cases_m2 | e3_m1_c0.50 | +178 [+65, +293], 16/20 |
+v = 0.5 v_dom: CI above 0 in 0/8, below 0 in 5/8, covering 0 in 3/8; means -633 to -114
+v = 0.75 v_dom: CI above 0 in 7/8, below 0 in 0/8, covering 0 in 1/8; means +31 to +396
+
+## (a) setting II, v / v_dom 0.75, lambda 0.1: picked network community_ppo_v07125_lam0100_eps010_ent0b60sig_p050_lag2_lr0.003_seed2 (sample play; greedy grid = saved greedy_map at 48 points); E3 pick rule_e3_m1_c0.50 (validation); the picked network's eval decisions differ from the E3 pick on 4.16% of community-days (Report 12: 4.2%)
+  smallest O with P(rotate) > 0.5 at follow 0.7, trend 0;  N =  0.0  0.5  1.0  1.5  2.0  2.5  3.0
+    seed 0:    1    2    2    3    3    4    4   bar rises with N: yes
+    seed 1:    1    1    2    2    2    2    3   bar rises with N: yes
+    seed 2 (picked):    1    2    2    3    3    4    4   bar rises with N: yes
+    seed 3:    1    2    3    3    4    5    6   bar rises with N: yes
+    E3 pick e3_m1_c0.50:    1    2    2    2    2    3    3
+  seeds whose bar rises with N: 4/4
+Saved figures/round13/fig_discovery.png

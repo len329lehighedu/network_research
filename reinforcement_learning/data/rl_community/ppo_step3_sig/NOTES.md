@@ -61,7 +61,7 @@ These scripts import the summarizer helpers (`summarize_community_rules.py`: loa
 - Result: 4/4 files, each "1000 runs replayed = saved eval rows (rotating_path), 960000 community-days".
   Rotating share 0.3346 / 0.2700 (I 0.75 / 0.50), 0.1132 / 0.1113 (II 0.75 / 0.50). 161-174 s per job.
 - Outputs (new names, nothing overwritten): `community_ppo_visits_<cell>_ent0b60sig[_p050_lag2]_d120.csv`.
-- Used by `figures_code/fig_round12_policy_map.py` (log `figures/fig_round12_policy_map_log.txt`), which checks
+- Used by `figures_code/fig_round12_policy_map.py` (log `figures/round12/fig_round12_policy_map_log.txt`), which checks
   again: total = runs x 120 x 8, rotating share = eval rows' mean, chosen run / mode = eval file.
 - Readings from that log (share of eval community-days where the PPO's actual decision differs from the rule):
   - I 0.75 / 0.1 (seed 1, sampled): m1 4.15%, m2 14.60%, E1 pick 22.63%, E3 pick 20.30%. PPO I is close to m1.

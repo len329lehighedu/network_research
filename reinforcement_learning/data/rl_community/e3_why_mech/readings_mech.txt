@@ -1,0 +1,183 @@
+log: 80 jobs with G1-G3 PASS; NO hashes-unchanged line; FAIL lines present
+
+=== v07125_lam0100_setI: setting I, lambda 0.1, E3 (m 0.5, c 1.25); 20 files, 3984 states, states = step 4 rows: yes
+    low N:
+      states 1371, worlds 20, mean N 0.70, E3 waits in 48%, O = 1 in 63%
+      (a) day d, new infections saved (exact):  k +0.102 [+0.097, +0.107]   others +0.018 [+0.017, +0.020]
+      infections saved, k, days 1-14         fb +0.57 [+0.31, +0.85]   fx +0.57 [+0.33, +0.83]
+      infections saved, k, days 15-end       fb -0.37 [-1.33, +0.63]   fx -0.37 [-1.41, +0.86]
+      infections saved, others, days 1-14    fb +0.08 [-0.09, +0.27]   fx +0.12 [-0.03, +0.31]
+      infections saved, others, days 15-end  fb +1.47 [-1.77, +5.09]   fx +1.50 [-1.98, +5.39]
+      (b) later infections saved, k + others (days 15-end): fb +1.09 [-2.46, +5.15]   fx +1.13 [-2.84, +5.81]   fb - fx -0.04 [-2.77, +2.58]
+      (c) Follower-days after d:   k fb -9.0 [-16.6, -1.1] fx -24.0 [-32.5, -15.2]   others fb +19.1 [-29.0, +68.3] fx -42.1 [-89.7, +8.6]
+          Followers at day 120:    k fb -0.07 [-0.28, +0.13] fx -0.14 [-0.34, +0.06]
+          attendance after d:      k fb +3.2 [-0.8, +7.8] fx +2.5 [-2.1, +7.5]   others fb +18.3 [-6.8, +46.5] fx +10.4 [-19.3, +43.1]
+          later rotation days (fb): k -0.06 [-0.33, +0.22]   others -0.19 [-0.51, +0.11]
+      group payoff gained: fb +28.5 [-31.0, +97.4]   fx +29.5 [-38.9, +109.0]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.49/+0.48, wk2 +0.16/+0.20, wk3 +0.09/+0.22, wk4 +0.27/+0.27, wk5 +0.17/+0.23, wk6 -0.27/-0.16, wk7 -0.28/-0.39, wk8 -0.19/-0.26
+    middle N:
+      states 1287, worlds 20, mean N 1.62, E3 waits in 100%, O = 1 in 64%
+      (a) day d, new infections saved (exact):  k +0.082 [+0.075, +0.089]   others +0.014 [+0.010, +0.017]
+      infections saved, k, days 1-14         fb +0.31 [+0.04, +0.55]   fx +0.31 [+0.04, +0.56]
+      infections saved, k, days 15-end       fb -2.06 [-3.26, -0.91]   fx -3.56 [-5.51, -1.69]
+      infections saved, others, days 1-14    fb -0.17 [-0.47, +0.16]   fx -0.42 [-0.73, -0.10]
+      infections saved, others, days 15-end  fb -6.71 [-12.17, -1.58]   fx -14.28 [-19.28, -9.09]
+      (b) later infections saved, k + others (days 15-end): fb -8.77 [-14.19, -3.51]   fx -17.84 [-23.28, -12.34]   fb - fx +9.07 [+5.21, +13.17]
+      (c) Follower-days after d:   k fb -26.8 [-42.3, -11.6] fx -23.3 [-39.0, -7.2]   others fb -41.6 [-132.5, +54.5] fx -35.2 [-106.3, +42.0]
+          Followers at day 120:    k fb -0.01 [-0.28, +0.27] fx -0.08 [-0.38, +0.20]
+          attendance after d:      k fb -6.8 [-12.4, -0.9] fx -14.4 [-19.6, -8.8]   others fb -44.6 [-82.8, -6.6] fx -104.1 [-141.1, -64.9]
+          later rotation days (fb): k +0.19 [-0.12, +0.51]   others +0.32 [-0.66, +1.35]
+      group payoff gained: fb -136.4 [-223.2, -50.4]   fx -285.7 [-371.7, -198.9]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.23/+0.17, wk2 -0.13/-0.31, wk3 -0.04/-0.24, wk4 -0.47/-1.16, wk5 -1.07/-1.77, wk6 -1.05/-1.94, wk7 -1.78/-2.53, wk8 -2.37/-3.14
+    high N:
+      states 1326, worlds 20, mean N 2.59, E3 waits in 100%, O = 1 in 70%
+      (a) day d, new infections saved (exact):  k +0.015 [+0.010, +0.019]   others +0.001 [-0.002, +0.004]
+      infections saved, k, days 1-14         fb +0.01 [-0.15, +0.18]   fx +0.03 [-0.19, +0.24]
+      infections saved, k, days 15-end       fb -1.30 [-3.29, +0.68]   fx -2.72 [-5.05, -0.22]
+      infections saved, others, days 1-14    fb -0.17 [-0.58, +0.19]   fx -0.26 [-0.55, +0.02]
+      infections saved, others, days 15-end  fb -7.74 [-15.52, -0.43]   fx -17.39 [-25.79, -9.69]
+      (b) later infections saved, k + others (days 15-end): fb -9.04 [-18.18, -0.19]   fx -20.11 [-29.37, -10.98]   fb - fx +11.07 [+7.31, +15.14]
+      (c) Follower-days after d:   k fb -18.3 [-32.4, -4.2] fx -12.2 [-27.8, +1.8]   others fb -28.3 [-107.0, +54.1] fx -20.4 [-113.8, +74.9]
+          Followers at day 120:    k fb +0.04 [-0.28, +0.35] fx -0.07 [-0.43, +0.27]
+          attendance after d:      k fb -11.2 [-19.4, -2.7] fx -21.5 [-29.1, -13.9]   others fb -71.0 [-126.1, -14.2] fx -143.5 [-195.8, -90.9]
+          later rotation days (fb): k -0.01 [-0.40, +0.38]   others +0.34 [-0.64, +1.45]
+      group payoff gained: fb -153.0 [-293.4, -15.6]   fx -340.5 [-480.6, -201.6]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.05/+0.04, wk2 -0.26/-0.30, wk3 -0.60/-1.04, wk4 -0.57/-1.42, wk5 -0.18/-1.16, wk6 -0.29/-1.19, wk7 -0.70/-1.92, wk8 -1.28/-2.16
+
+=== v07125_lam0000_setI: setting I, lambda 0.0, E3 (m 0.5, c 0.75); 20 files, 3774 states, states = step 4 rows: yes
+    low N:
+      states 1311, worlds 20, mean N 0.74, E3 waits in 38%, O = 1 in 64%
+      (a) day d, new infections saved (exact):  k +0.097 [+0.091, +0.103]   others +0.019 [+0.015, +0.022]
+      infections saved, k, days 1-14         fb +0.81 [+0.49, +1.16]   fx +0.91 [+0.57, +1.29]
+      infections saved, k, days 15-end       fb +1.79 [+0.15, +3.67]   fx +1.59 [-0.12, +3.37]
+      infections saved, others, days 1-14    fb +0.19 [-0.09, +0.50]   fx +0.28 [-0.07, +0.65]
+      infections saved, others, days 15-end  fb +1.05 [-3.97, +6.21]   fx +2.99 [-3.65, +10.04]
+      (b) later infections saved, k + others (days 15-end): fb +2.83 [-3.01, +8.93]   fx +4.58 [-2.62, +12.44]   fb - fx -1.75 [-6.14, +2.42]
+      (c) Follower-days after d:   k fb -16.8 [-31.4, -1.8] fx -29.4 [-40.5, -18.5]   others fb -12.3 [-63.8, +41.7] fx -75.9 [-110.2, -40.6]
+          Followers at day 120:    k fb -0.02 [-0.28, +0.24] fx -0.27 [-0.43, -0.11]
+          attendance after d:      k fb +4.5 [-1.1, +10.0] fx +3.8 [-1.3, +9.1]   others fb +14.7 [-19.4, +48.5] fx +17.5 [-17.2, +53.3]
+          later rotation days (fb): k -0.78 [-1.34, -0.30]   others -0.67 [-1.86, +0.49]
+      group payoff gained: fb +55.0 [-36.5, +149.7]   fx +79.0 [-29.7, +197.9]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.56/+0.58, wk2 +0.42/+0.57, wk3 +0.37/+0.60, wk4 +0.52/+0.77, wk5 +0.33/+0.68, wk6 +0.31/+0.42, wk7 +0.38/+0.65, wk8 +0.17/+0.28
+    middle N:
+      states 1233, worlds 20, mean N 1.68, E3 waits in 70%, O = 1 in 68%
+      (a) day d, new infections saved (exact):  k +0.081 [+0.073, +0.090]   others +0.008 [+0.004, +0.011]
+      infections saved, k, days 1-14         fb +0.42 [+0.13, +0.68]   fx +0.44 [+0.14, +0.73]
+      infections saved, k, days 15-end       fb -1.15 [-2.27, +0.03]   fx -2.13 [-4.05, -0.35]
+      infections saved, others, days 1-14    fb -0.35 [-0.68, -0.04]   fx -0.36 [-0.71, -0.03]
+      infections saved, others, days 15-end  fb -10.61 [-17.54, -3.99]   fx -13.31 [-21.68, -5.33]
+      (b) later infections saved, k + others (days 15-end): fb -11.76 [-19.26, -4.57]   fx -15.45 [-24.95, -6.51]   fb - fx +3.69 [-2.60, +10.27]
+      (c) Follower-days after d:   k fb -28.8 [-43.9, -12.3] fx -11.6 [-26.4, +3.6]   others fb -85.9 [-150.7, -17.6] fx +8.3 [-53.9, +74.8]
+          Followers at day 120:    k fb -0.13 [-0.39, +0.13] fx +0.03 [-0.25, +0.31]
+          attendance after d:      k fb -7.3 [-12.7, -2.5] fx -10.5 [-17.4, -4.3]   others fb -62.4 [-99.6, -28.6] fx -75.2 [-122.6, -32.1]
+          later rotation days (fb): k +0.02 [-0.30, +0.34]   others +2.63 [+1.14, +4.17]
+      group payoff gained: fb -177.5 [-289.7, -73.3]   fx -234.6 [-378.4, -104.2]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.16/+0.19, wk2 -0.10/-0.10, wk3 -0.33/-0.09, wk4 -0.58/-0.20, wk5 -0.90/-0.64, wk6 -0.98/-0.81, wk7 -1.21/-1.30, wk8 -1.39/-1.37
+    high N:
+      states 1230, worlds 20, mean N 2.62, E3 waits in 100%, O = 1 in 72%
+      (a) day d, new infections saved (exact):  k +0.016 [+0.008, +0.025]   others +0.002 [-0.002, +0.006]
+      infections saved, k, days 1-14         fb -0.08 [-0.29, +0.12]   fx -0.13 [-0.35, +0.06]
+      infections saved, k, days 15-end       fb -6.11 [-8.59, -3.76]   fx -9.25 [-11.98, -6.81]
+      infections saved, others, days 1-14    fb -0.66 [-1.10, -0.21]   fx -0.76 [-1.15, -0.37]
+      infections saved, others, days 15-end  fb -27.32 [-39.90, -14.37]   fx -48.46 [-60.23, -36.17]
+      (b) later infections saved, k + others (days 15-end): fb -33.43 [-47.72, -18.94]   fx -57.71 [-71.10, -44.11]   fb - fx +24.28 [+16.89, +32.78]
+      (c) Follower-days after d:   k fb -46.0 [-67.6, -25.7] fx +7.8 [-6.7, +22.9]   others fb -227.3 [-352.0, -112.6] fx +77.2 [+14.8, +137.9]
+          Followers at day 120:    k fb -0.68 [-1.03, -0.34] fx +0.15 [-0.22, +0.54]
+          attendance after d:      k fb -27.4 [-39.8, -16.2] fx -39.8 [-51.2, -29.1]   others fb -174.6 [-255.7, -100.1] fx -271.6 [-344.8, -202.5]
+          later rotation days (fb): k +1.52 [+0.93, +2.13]   others +6.42 [+3.04, +9.59]
+      group payoff gained: fb -506.7 [-725.7, -292.2]   fx -868.5 [-1079.0, -660.6]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 -0.15/-0.19, wk2 -0.61/-0.74, wk3 -1.44/-1.61, wk4 -2.24/-2.56, wk5 -3.05/-3.90, wk6 -2.77/-4.28, wk7 -2.94/-4.97, wk8 -3.51/-5.52
+
+=== v07125_lam0100_setII: setting II, lambda 0.1, E3 (m 1, c 0.5); 20 files, 3914 states, states = step 4 rows: yes
+    low N:
+      states 1313, worlds 20, mean N 0.25, E3 waits in 58%, O = 1 in 75%
+      (a) day d, new infections saved (exact):  k +0.098 [+0.090, +0.105]   others +0.018 [+0.015, +0.021]
+      infections saved, k, days 1-14         fb +0.63 [+0.36, +0.91]   fx +0.64 [+0.39, +0.90]
+      infections saved, k, days 15-end       fb -0.24 [-1.26, +0.71]   fx -0.38 [-1.50, +0.71]
+      infections saved, others, days 1-14    fb -0.35 [-0.67, -0.04]   fx -0.38 [-0.68, -0.08]
+      infections saved, others, days 15-end  fb -1.32 [-4.06, +1.59]   fx -1.26 [-3.93, +1.54]
+      (b) later infections saved, k + others (days 15-end): fb -1.56 [-4.40, +1.39]   fx -1.63 [-4.24, +1.23]   fb - fx +0.07 [-2.23, +1.86]
+      (c) Follower-days after d:   k fb -24.5 [-34.8, -14.6] fx -24.6 [-36.3, -12.6]   others fb -52.9 [-120.9, +4.6] fx -43.0 [-111.8, +21.0]
+          Followers at day 120:    k fb -0.37 [-0.62, -0.12] fx -0.23 [-0.47, +0.00]
+          attendance after d:      k fb -2.2 [-6.0, +1.7] fx -1.3 [-4.1, +1.8]   others fb -20.5 [-46.4, +5.2] fx -13.1 [-33.3, +8.7]
+          later rotation days (fb): k -0.08 [-0.29, +0.15]   others +0.12 [-0.30, +0.55]
+      group payoff gained: fb -31.6 [-80.6, +19.4]   fx -27.8 [-72.6, +21.3]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.40/+0.39, wk2 -0.03/-0.05, wk3 -0.01/-0.09, wk4 +0.15/+0.16, wk5 -0.33/-0.41, wk6 -0.20/-0.02, wk7 -0.52/-0.47, wk8 -0.31/-0.61
+    middle N:
+      states 1321, worlds 20, mean N 0.75, E3 waits in 77%, O = 1 in 77%
+      (a) day d, new infections saved (exact):  k +0.071 [+0.064, +0.078]   others +0.011 [+0.008, +0.015]
+      infections saved, k, days 1-14         fb +0.25 [+0.03, +0.47]   fx +0.26 [+0.05, +0.48]
+      infections saved, k, days 15-end       fb -0.59 [-2.14, +0.89]   fx -1.48 [-3.11, +0.18]
+      infections saved, others, days 1-14    fb -0.42 [-0.81, -0.02]   fx -0.43 [-0.79, -0.07]
+      infections saved, others, days 15-end  fb -4.77 [-8.27, -1.17]   fx -5.49 [-11.16, -0.20]
+      (b) later infections saved, k + others (days 15-end): fb -5.36 [-9.18, -1.94]   fx -6.98 [-13.07, -1.72]   fb - fx +1.62 [-1.88, +5.39]
+      (c) Follower-days after d:   k fb -15.9 [-26.8, -4.9] fx -11.7 [-23.2, +0.4]   others fb -36.8 [-122.5, +49.0] fx -5.8 [-88.8, +72.0]
+          Followers at day 120:    k fb -0.19 [-0.46, +0.07] fx -0.18 [-0.49, +0.12]
+          attendance after d:      k fb -2.9 [-6.0, -0.2] fx -5.9 [-11.4, -1.0]   others fb -23.7 [-47.0, -2.5] fx -40.8 [-82.7, -4.8]
+          later rotation days (fb): k +0.07 [-0.19, +0.35]   others +0.54 [-0.08, +1.06]
+      group payoff gained: fb -79.0 [-138.3, -25.6]   fx -114.1 [-213.7, -27.8]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.15/+0.16, wk2 -0.32/-0.34, wk3 -0.42/-0.40, wk4 +0.07/-0.04, wk5 -0.37/-0.81, wk6 -0.37/-1.09, wk7 -0.20/-0.95, wk8 -0.93/-0.94
+    high N:
+      states 1280, worlds 20, mean N 1.47, E3 waits in 83%, O = 1 in 81%
+      (a) day d, new infections saved (exact):  k +0.056 [+0.049, +0.064]   others +0.009 [+0.006, +0.012]
+      infections saved, k, days 1-14         fb +0.07 [-0.14, +0.30]   fx +0.10 [-0.12, +0.35]
+      infections saved, k, days 15-end       fb -2.53 [-4.41, -0.76]   fx -1.84 [-3.92, +0.30]
+      infections saved, others, days 1-14    fb +0.18 [-0.07, +0.42]   fx +0.15 [-0.11, +0.41]
+      infections saved, others, days 15-end  fb -3.59 [-10.09, +2.43]   fx -8.17 [-13.18, -3.28]
+      (b) later infections saved, k + others (days 15-end): fb -6.13 [-13.51, +0.92]   fx -10.01 [-15.86, -4.29]   fb - fx +3.89 [+0.07, +7.92]
+      (c) Follower-days after d:   k fb -33.7 [-48.6, -18.7] fx -29.1 [-45.2, -13.0]   others fb -94.1 [-185.2, -6.2] fx -126.5 [-206.2, -46.1]
+          Followers at day 120:    k fb -0.39 [-0.67, -0.11] fx -0.35 [-0.70, -0.03]
+          attendance after d:      k fb -4.5 [-10.8, +1.8] fx -6.9 [-12.4, -1.4]   others fb -22.6 [-64.6, +19.8] fx -50.3 [-89.1, -10.8]
+          later rotation days (fb): k +0.47 [+0.13, +0.81]   others +0.45 [-0.32, +1.28]
+      group payoff gained: fb -73.7 [-186.2, +36.0]   fx -137.7 [-231.9, -44.0]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.20/+0.21, wk2 +0.01/+0.00, wk3 -0.33/-0.34, wk4 -0.55/-0.44, wk5 -0.68/-1.02, wk6 -0.53/-0.87, wk7 -1.04/-1.41, wk8 -0.71/-1.29
+
+=== v07125_lam0000_setII: setting II, lambda 0.0, E3 (m 0.5, c 0.75); 20 files, 3586 states, states = step 4 rows: yes
+    low N:
+      states 1232, worlds 20, mean N 0.25, E3 waits in 0%, O = 1 in 75%
+      (a) day d, new infections saved (exact):  k +0.081 [+0.074, +0.088]   others +0.017 [+0.015, +0.018]
+      infections saved, k, days 1-14         fb +0.45 [+0.28, +0.62]   fx +0.51 [+0.31, +0.72]
+      infections saved, k, days 15-end       fb +2.50 [+1.06, +3.94]   fx +3.15 [+1.62, +4.69]
+      infections saved, others, days 1-14    fb -0.03 [-0.35, +0.27]   fx -0.08 [-0.39, +0.24]
+      infections saved, others, days 15-end  fb +4.66 [-2.33, +10.71]   fx +13.00 [+6.75, +18.95]
+      (b) later infections saved, k + others (days 15-end): fb +7.16 [-0.12, +13.63]   fx +16.15 [+9.71, +22.47]   fb - fx -8.99 [-13.43, -4.81]
+      (c) Follower-days after d:   k fb -7.2 [-24.9, +8.2] fx -18.3 [-30.6, -6.1]   others fb -34.7 [-88.5, +17.6] fx -90.9 [-149.1, -36.2]
+          Followers at day 120:    k fb +0.09 [-0.12, +0.32] fx -0.10 [-0.31, +0.11]
+          attendance after d:      k fb +6.6 [+2.2, +10.9] fx +13.6 [+9.2, +18.2]   others fb +33.8 [+2.3, +62.4] fx +88.8 [+58.7, +119.7]
+          later rotation days (fb): k -0.49 [-0.79, -0.16]   others -1.23 [-2.48, +0.17]
+      group payoff gained: fb +109.8 [+5.2, +203.7]   fx +258.7 [+166.1, +352.9]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.32/+0.34, wk2 +0.13/+0.13, wk3 +0.49/+0.56, wk4 +0.73/+0.93, wk5 +0.42/+0.83, wk6 +0.69/+0.99, wk7 +0.47/+1.35, wk8 +0.25/+1.52
+    middle N:
+      states 1174, worlds 20, mean N 0.77, E3 waits in 56%, O = 1 in 78%
+      (a) day d, new infections saved (exact):  k +0.062 [+0.054, +0.069]   others +0.009 [+0.006, +0.013]
+      infections saved, k, days 1-14         fb +0.28 [+0.05, +0.51]   fx +0.35 [+0.09, +0.59]
+      infections saved, k, days 15-end       fb +0.31 [-1.04, +1.69]   fx +0.28 [-1.01, +1.58]
+      infections saved, others, days 1-14    fb -0.06 [-0.29, +0.17]   fx -0.13 [-0.42, +0.16]
+      infections saved, others, days 15-end  fb +4.30 [-3.14, +12.68]   fx +6.10 [+0.03, +12.40]
+      (b) later infections saved, k + others (days 15-end): fb +4.60 [-3.43, +13.36]   fx +6.38 [-0.29, +13.39]   fb - fx -1.78 [-8.33, +4.12]
+      (c) Follower-days after d:   k fb -1.1 [-13.0, +12.5] fx -8.8 [-19.4, +2.7]   others fb +10.2 [-51.5, +72.2] fx -37.2 [-108.4, +31.5]
+          Followers at day 120:    k fb +0.14 [-0.14, +0.44] fx +0.18 [-0.07, +0.44]
+          attendance after d:      k fb +3.7 [-2.1, +9.7] fx +3.2 [-1.3, +7.9]   others fb +22.1 [-19.9, +65.0] fx +21.8 [-7.9, +52.8]
+          later rotation days (fb): k -0.07 [-0.45, +0.28]   others -1.00 [-2.88, +0.64]
+      group payoff gained: fb +64.3 [-51.4, +189.2]   fx +82.6 [-10.0, +181.1]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.25/+0.26, wk2 -0.03/-0.05, wk3 -0.11/-0.03, wk4 -0.17/-0.01, wk5 -0.01/+0.05, wk6 +0.19/+0.25, wk7 +0.60/+0.63, wk8 +0.88/+0.78
+    high N:
+      states 1180, worlds 20, mean N 1.47, E3 waits in 84%, O = 1 in 82%
+      (a) day d, new infections saved (exact):  k +0.052 [+0.046, +0.059]   others +0.008 [+0.004, +0.011]
+      infections saved, k, days 1-14         fb -0.22 [-0.48, +0.03]   fx -0.22 [-0.49, +0.04]
+      infections saved, k, days 15-end       fb -3.06 [-4.23, -1.92]   fx -5.29 [-7.29, -3.42]
+      infections saved, others, days 1-14    fb +0.15 [-0.19, +0.50]   fx +0.09 [-0.28, +0.46]
+      infections saved, others, days 15-end  fb -13.64 [-20.24, -7.10]   fx -18.89 [-26.14, -11.48]
+      (b) later infections saved, k + others (days 15-end): fb -16.70 [-23.79, -9.66]   fx -24.18 [-32.81, -15.64]   fb - fx +7.48 [+1.39, +13.56]
+      (c) Follower-days after d:   k fb -26.5 [-43.4, -8.9] fx -16.8 [-35.5, +3.6]   others fb -43.3 [-141.6, +54.3] fx -3.3 [-94.9, +77.4]
+          Followers at day 120:    k fb -0.25 [-0.50, +0.03] fx +0.24 [-0.01, +0.51]
+          attendance after d:      k fb -12.7 [-17.1, -8.2] fx -15.7 [-21.4, -9.8]   others fb -84.6 [-114.6, -55.3] fx -113.9 [-152.9, -73.6]
+          later rotation days (fb): k +0.70 [+0.34, +1.04]   others +2.44 [+1.17, +3.66]
+      group payoff gained: fb -250.6 [-348.1, -153.3]   fx -360.4 [-481.2, -239.4]
+      weekly k + others infected person-days saved, fb/fx (state means, no CI): wk1 +0.05/+0.05, wk2 -0.16/-0.23, wk3 -0.25/-0.40, wk4 -0.67/-1.04, wk5 -1.10/-1.53, wk6 -1.34/-2.24, wk7 -1.44/-2.12, wk8 -1.65/-2.48
+
+=== Fixed reading at high N (R-b)
+  v07125_lam0100_setI: high N later saved: fb -9.04 [-18.18, -0.19], fx -20.11 [-29.37, -10.98], fb - fx +11.07 [+7.31, +15.14] -> the harm exists WITHOUT the rule (fx CI below 0)
+  v07125_lam0000_setI: high N later saved: fb -33.43 [-47.72, -18.94], fx -57.71 [-71.10, -44.11], fb - fx +24.28 [+16.89, +32.78] -> the harm exists WITHOUT the rule (fx CI below 0)
+  v07125_lam0100_setII: high N later saved: fb -6.13 [-13.51, +0.92], fx -10.01 [-15.86, -4.29], fb - fx +3.89 [+0.07, +7.92] -> the harm exists WITHOUT the rule (fx CI below 0)
+  v07125_lam0000_setII: high N later saved: fb -16.70 [-23.79, -9.66], fx -24.18 [-32.81, -15.64], fb - fx +7.48 [+1.39, +13.56] -> the harm exists WITHOUT the rule (fx CI below 0)

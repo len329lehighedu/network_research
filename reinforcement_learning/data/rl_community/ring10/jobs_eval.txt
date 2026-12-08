@@ -1,0 +1,640 @@
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --signal-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --signal-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --signal-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --e3-rules
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --e3-rules
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.0475 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.025 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.05 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 0 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 1 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 2 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 3 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 4 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 5 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 6 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 7 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 8 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 9 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 10 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 11 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 12 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 13 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 14 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 15 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 16 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 17 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 18 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2
+--split eval --v 0.07125 --intro-rate 0.1 --flip-prob 0.01 --world 19 --network ring10 --e3-rules --detect-prob 0.5 --detect-delay 2

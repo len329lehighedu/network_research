@@ -1,0 +1,2 @@
+[eval v04750_lam0000_eps010_ent0b60sige1] chosen on validation: community_ppo_v04750_lam0000_eps010_ent0b60sige1_lr0.003_seed0 sample (val payoff 5911.2, best of 8)
+[eval v04750_lam0000_eps010_ent0b60sige1] mean payoff 5899.3 on 1000 runs

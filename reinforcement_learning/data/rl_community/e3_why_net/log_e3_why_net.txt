@@ -1,0 +1,336 @@
+start 2026-12-08 10:07 -P 4, git 2010043
+states start 2026-12-08 10:07
+ring10/states_v07125_lam0100_setI_w01.csv: 25 runs, 476 states of 6027 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w00.csv: 25 runs, 521 states of 6475 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w02.csv: 25 runs, 506 states of 6207 candidate days (rate 0.082); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w03.csv: 25 runs, 492 states of 5795 candidate days (rate 0.085); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w04.csv: 25 runs, 433 states of 5435 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w05.csv: 25 runs, 477 states of 5734 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w06.csv: 25 runs, 464 states of 6012 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w07.csv: 25 runs, 435 states of 5704 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w08.csv: 25 runs, 464 states of 5840 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w09.csv: 25 runs, 500 states of 6426 candidate days (rate 0.078); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w10.csv: 25 runs, 453 states of 5883 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w11.csv: 25 runs, 501 states of 6188 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w12.csv: 25 runs, 507 states of 6112 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w14.csv: 25 runs, 425 states of 5721 candidate days (rate 0.074); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w13.csv: 25 runs, 523 states of 5988 candidate days (rate 0.087); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w15.csv: 25 runs, 483 states of 6245 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w16.csv: 25 runs, 515 states of 5906 candidate days (rate 0.087); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w17.csv: 25 runs, 519 states of 6049 candidate days (rate 0.086); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w18.csv: 25 runs, 492 states of 6597 candidate days (rate 0.075); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setI_w19.csv: 25 runs, 586 states of 6795 candidate days (rate 0.086); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w00.csv: 25 runs, 294 states of 3431 candidate days (rate 0.086); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w01.csv: 25 runs, 300 states of 3811 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w02.csv: 25 runs, 314 states of 3808 candidate days (rate 0.082); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w03.csv: 25 runs, 318 states of 3770 candidate days (rate 0.084); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w04.csv: 25 runs, 257 states of 3119 candidate days (rate 0.082); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w05.csv: 25 runs, 300 states of 3636 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w06.csv: 25 runs, 330 states of 4222 candidate days (rate 0.078); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w07.csv: 25 runs, 252 states of 3561 candidate days (rate 0.071); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w08.csv: 25 runs, 265 states of 3204 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w09.csv: 25 runs, 289 states of 3684 candidate days (rate 0.078); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w10.csv: 25 runs, 264 states of 3464 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w11.csv: 25 runs, 363 states of 4731 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w12.csv: 25 runs, 302 states of 3757 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w13.csv: 25 runs, 280 states of 3450 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w14.csv: 25 runs, 253 states of 3491 candidate days (rate 0.072); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w15.csv: 25 runs, 317 states of 4022 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w16.csv: 25 runs, 321 states of 3597 candidate days (rate 0.089); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w17.csv: 25 runs, 326 states of 3973 candidate days (rate 0.082); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w18.csv: 25 runs, 336 states of 4462 candidate days (rate 0.075); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setI_w19.csv: 25 runs, 339 states of 3922 candidate days (rate 0.086); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w00.csv: 25 runs, 419 states of 5410 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w01.csv: 25 runs, 395 states of 4900 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w02.csv: 25 runs, 422 states of 5206 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w03.csv: 25 runs, 429 states of 5117 candidate days (rate 0.084); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w04.csv: 25 runs, 380 states of 4709 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w05.csv: 25 runs, 396 states of 4774 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w06.csv: 25 runs, 417 states of 5501 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w07.csv: 25 runs, 383 states of 5004 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w08.csv: 25 runs, 392 states of 4923 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w09.csv: 25 runs, 424 states of 5121 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w10.csv: 25 runs, 368 states of 5087 candidate days (rate 0.072); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w11.csv: 25 runs, 383 states of 5178 candidate days (rate 0.074); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w12.csv: 25 runs, 441 states of 5241 candidate days (rate 0.084); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w13.csv: 25 runs, 399 states of 5001 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w14.csv: 25 runs, 390 states of 4989 candidate days (rate 0.078); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w15.csv: 25 runs, 373 states of 5019 candidate days (rate 0.074); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w16.csv: 25 runs, 404 states of 5002 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w17.csv: 25 runs, 428 states of 5112 candidate days (rate 0.084); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w18.csv: 25 runs, 438 states of 5464 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0100_setII_w19.csv: 25 runs, 440 states of 5333 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w00.csv: 25 runs, 291 states of 3617 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w01.csv: 25 runs, 288 states of 3283 candidate days (rate 0.088); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w02.csv: 25 runs, 313 states of 3900 candidate days (rate 0.080); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w03.csv: 25 runs, 305 states of 4021 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w04.csv: 25 runs, 265 states of 3200 candidate days (rate 0.083); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w05.csv: 25 runs, 301 states of 3560 candidate days (rate 0.085); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w06.csv: 25 runs, 294 states of 4028 candidate days (rate 0.073); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w07.csv: 25 runs, 279 states of 3749 candidate days (rate 0.074); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w08.csv: 25 runs, 250 states of 2797 candidate days (rate 0.089); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w09.csv: 25 runs, 263 states of 3555 candidate days (rate 0.074); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w10.csv: 25 runs, 273 states of 3444 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w11.csv: 25 runs, 290 states of 3792 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w12.csv: 25 runs, 268 states of 3479 candidate days (rate 0.077); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w13.csv: 25 runs, 257 states of 3367 candidate days (rate 0.076); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w14.csv: 25 runs, 282 states of 3923 candidate days (rate 0.072); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w15.csv: 25 runs, 263 states of 3211 candidate days (rate 0.082); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w16.csv: 25 runs, 286 states of 3519 candidate days (rate 0.081); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w17.csv: 25 runs, 316 states of 3574 candidate days (rate 0.088); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w18.csv: 25 runs, 298 states of 3749 candidate days (rate 0.079); base = saved E3 rows PASS
+ring10/states_v07125_lam0000_setII_w19.csv: 25 runs, 304 states of 3876 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w00.csv: 25 runs, 520 states of 6696 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w01.csv: 25 runs, 475 states of 6116 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w02.csv: 25 runs, 451 states of 6082 candidate days (rate 0.074); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w03.csv: 25 runs, 519 states of 6358 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w04.csv: 25 runs, 487 states of 6752 candidate days (rate 0.072); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w05.csv: 25 runs, 475 states of 5832 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w06.csv: 25 runs, 552 states of 6937 candidate days (rate 0.080); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w07.csv: 25 runs, 427 states of 5724 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w08.csv: 25 runs, 494 states of 5797 candidate days (rate 0.085); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w09.csv: 25 runs, 500 states of 6013 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w10.csv: 25 runs, 541 states of 6628 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w11.csv: 25 runs, 431 states of 6216 candidate days (rate 0.069); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w12.csv: 25 runs, 504 states of 6141 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w13.csv: 25 runs, 541 states of 6674 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w14.csv: 25 runs, 528 states of 7162 candidate days (rate 0.074); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w15.csv: 25 runs, 539 states of 6609 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w16.csv: 25 runs, 551 states of 6588 candidate days (rate 0.084); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w17.csv: 25 runs, 500 states of 6029 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w18.csv: 25 runs, 540 states of 6702 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setI_w19.csv: 25 runs, 533 states of 6363 candidate days (rate 0.084); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w00.csv: 25 runs, 311 states of 4125 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w01.csv: 25 runs, 314 states of 3761 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w02.csv: 25 runs, 309 states of 4129 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w03.csv: 25 runs, 349 states of 4766 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w04.csv: 25 runs, 254 states of 3505 candidate days (rate 0.072); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w05.csv: 25 runs, 320 states of 3905 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w06.csv: 25 runs, 330 states of 4402 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w07.csv: 25 runs, 292 states of 3993 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w08.csv: 25 runs, 348 states of 4296 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w09.csv: 25 runs, 335 states of 4107 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w10.csv: 25 runs, 339 states of 4305 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w11.csv: 25 runs, 322 states of 4169 candidate days (rate 0.077); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w12.csv: 25 runs, 346 states of 4021 candidate days (rate 0.086); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w13.csv: 25 runs, 336 states of 3980 candidate days (rate 0.084); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w14.csv: 25 runs, 257 states of 3526 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w15.csv: 25 runs, 330 states of 4015 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w16.csv: 25 runs, 362 states of 4134 candidate days (rate 0.088); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w17.csv: 25 runs, 371 states of 4479 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w18.csv: 25 runs, 331 states of 4012 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setI_w19.csv: 25 runs, 362 states of 4564 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w00.csv: 25 runs, 439 states of 5561 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w01.csv: 25 runs, 409 states of 5089 candidate days (rate 0.080); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w02.csv: 25 runs, 392 states of 4979 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w03.csv: 25 runs, 422 states of 5148 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w04.csv: 25 runs, 375 states of 4722 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w05.csv: 25 runs, 353 states of 4396 candidate days (rate 0.080); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w06.csv: 25 runs, 421 states of 5435 candidate days (rate 0.077); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w07.csv: 25 runs, 420 states of 5321 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w08.csv: 25 runs, 374 states of 4466 candidate days (rate 0.084); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w09.csv: 25 runs, 425 states of 4869 candidate days (rate 0.087); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w10.csv: 25 runs, 396 states of 5283 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w11.csv: 25 runs, 416 states of 5197 candidate days (rate 0.080); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w12.csv: 25 runs, 452 states of 5466 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w13.csv: 25 runs, 456 states of 5594 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w14.csv: 25 runs, 373 states of 5206 candidate days (rate 0.072); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w15.csv: 25 runs, 399 states of 5072 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w16.csv: 25 runs, 412 states of 5258 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w17.csv: 25 runs, 414 states of 4722 candidate days (rate 0.088); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w18.csv: 25 runs, 457 states of 5566 candidate days (rate 0.082); base = saved E3 rows PASS
+uniform10/states_v07125_lam0100_setII_w19.csv: 25 runs, 458 states of 5444 candidate days (rate 0.084); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w00.csv: 25 runs, 323 states of 3909 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w01.csv: 25 runs, 303 states of 3728 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w02.csv: 25 runs, 341 states of 4408 candidate days (rate 0.077); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w03.csv: 25 runs, 282 states of 3819 candidate days (rate 0.074); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w04.csv: 25 runs, 243 states of 3348 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w05.csv: 25 runs, 263 states of 2895 candidate days (rate 0.091); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w06.csv: 25 runs, 293 states of 3810 candidate days (rate 0.077); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w07.csv: 25 runs, 263 states of 3494 candidate days (rate 0.075); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w08.csv: 25 runs, 292 states of 3372 candidate days (rate 0.087); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w09.csv: 25 runs, 274 states of 3611 candidate days (rate 0.076); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w10.csv: 25 runs, 278 states of 3512 candidate days (rate 0.079); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w11.csv: 25 runs, 269 states of 3678 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w12.csv: 25 runs, 316 states of 3892 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w13.csv: 25 runs, 265 states of 3470 candidate days (rate 0.076); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w14.csv: 25 runs, 269 states of 3460 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w15.csv: 25 runs, 251 states of 3118 candidate days (rate 0.081); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w16.csv: 25 runs, 255 states of 3479 candidate days (rate 0.073); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w17.csv: 25 runs, 285 states of 3422 candidate days (rate 0.083); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w18.csv: 25 runs, 282 states of 3625 candidate days (rate 0.078); base = saved E3 rows PASS
+uniform10/states_v07125_lam0000_setII_w19.csv: 25 runs, 294 states of 3391 candidate days (rate 0.087); base = saved E3 rows PASS
+states done 2026-12-08 10:10: 160 files, every base run = its saved E3 row
+cuts ring10
+cell v07125_lam0100_setI, setting I, intro_rate 0.100, runs_with_states 500, n_states 9772, q1 0.850, q2 1.950, low 3314, middle 3254, high 3204, share_o1 0.658, share_e3_waits 0.753
+cell v07125_lam0000_setI, setting I, intro_rate 0.000, runs_with_states 498, n_states 6020, q1 0.900, q2 2.050, low 2048, middle 1981, high 1991, share_o1 0.644, share_e3_waits 0.730
+cell v07125_lam0100_setII, setting II, intro_rate 0.100, runs_with_states 500, n_states 8121, q1 0.250, q2 0.950, low 2856, middle 2570, high 2695, share_o1 0.751, share_e3_waits 0.443
+cell v07125_lam0000_setII, setting II, intro_rate 0.000, runs_with_states 495, n_states 5686, q1 0.250, q2 1.000, low 1908, middle 1951, high 1827, share_o1 0.735, share_e3_waits 0.453
+cuts uniform10
+cell v07125_lam0100_setI, setting I, intro_rate 0.100, runs_with_states 500, n_states 10108, q1 1.000, q2 1.550, low 3654, middle 3102, high 3352, share_o1 0.664, share_e3_waits 0.757
+cell v07125_lam0000_setI, setting I, intro_rate 0.000, runs_with_states 495, n_states 6518, q1 1.000, q2 1.550, low 2349, middle 2058, high 2111, share_o1 0.645, share_e3_waits 0.878
+cell v07125_lam0100_setII, setting II, intro_rate 0.100, runs_with_states 500, n_states 8263, q1 0.400, q2 0.800, low 3086, middle 2701, high 2476, share_o1 0.763, share_e3_waits 0.335
+cell v07125_lam0000_setII, setting II, intro_rate 0.000, runs_with_states 495, n_states 5641, q1 0.400, q2 0.750, low 2149, middle 1668, high 1824, share_o1 0.757, share_e3_waits 0.138
+effects start 2026-12-08 10:10
+ring10/effects_v07125_lam0100_setI_w01.csv: 25 runs, 476 states of 6027 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w03.csv: 25 runs, 492 states of 5795 candidate days (rate 0.085); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w02.csv: 25 runs, 506 states of 6207 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w00.csv: 25 runs, 521 states of 6475 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w04.csv: 25 runs, 433 states of 5435 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w07.csv: 25 runs, 435 states of 5704 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w06.csv: 25 runs, 464 states of 6012 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w05.csv: 25 runs, 477 states of 5734 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w08.csv: 25 runs, 464 states of 5840 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w10.csv: 25 runs, 453 states of 5883 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w09.csv: 25 runs, 500 states of 6426 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w11.csv: 25 runs, 501 states of 6188 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w12.csv: 25 runs, 507 states of 6112 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w14.csv: 25 runs, 425 states of 5721 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w13.csv: 25 runs, 523 states of 5988 candidate days (rate 0.087); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w15.csv: 25 runs, 483 states of 6245 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w16.csv: 25 runs, 515 states of 5906 candidate days (rate 0.087); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w17.csv: 25 runs, 519 states of 6049 candidate days (rate 0.086); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w18.csv: 25 runs, 492 states of 6597 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setI_w19.csv: 25 runs, 586 states of 6795 candidate days (rate 0.086); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w00.csv: 25 runs, 294 states of 3431 candidate days (rate 0.086); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w01.csv: 25 runs, 300 states of 3811 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w02.csv: 25 runs, 314 states of 3808 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w03.csv: 25 runs, 318 states of 3770 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w04.csv: 25 runs, 257 states of 3119 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w05.csv: 25 runs, 300 states of 3636 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w06.csv: 25 runs, 330 states of 4222 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w07.csv: 25 runs, 252 states of 3561 candidate days (rate 0.071); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w08.csv: 25 runs, 265 states of 3204 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w09.csv: 25 runs, 289 states of 3684 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w10.csv: 25 runs, 264 states of 3464 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w11.csv: 25 runs, 363 states of 4731 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w12.csv: 25 runs, 302 states of 3757 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w13.csv: 25 runs, 280 states of 3450 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w14.csv: 25 runs, 253 states of 3491 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w15.csv: 25 runs, 317 states of 4022 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w16.csv: 25 runs, 321 states of 3597 candidate days (rate 0.089); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w17.csv: 25 runs, 326 states of 3973 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w18.csv: 25 runs, 336 states of 4462 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setI_w19.csv: 25 runs, 339 states of 3922 candidate days (rate 0.086); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w00.csv: 25 runs, 419 states of 5410 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w01.csv: 25 runs, 395 states of 4900 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w02.csv: 25 runs, 422 states of 5206 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w03.csv: 25 runs, 429 states of 5117 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w04.csv: 25 runs, 380 states of 4709 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w05.csv: 25 runs, 396 states of 4774 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w06.csv: 25 runs, 417 states of 5501 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w07.csv: 25 runs, 383 states of 5004 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w08.csv: 25 runs, 392 states of 4923 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w09.csv: 25 runs, 424 states of 5121 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w10.csv: 25 runs, 368 states of 5087 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w11.csv: 25 runs, 383 states of 5178 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w12.csv: 25 runs, 441 states of 5241 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w13.csv: 25 runs, 399 states of 5001 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w14.csv: 25 runs, 390 states of 4989 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w15.csv: 25 runs, 373 states of 5019 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w16.csv: 25 runs, 404 states of 5002 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w17.csv: 25 runs, 428 states of 5112 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w18.csv: 25 runs, 438 states of 5464 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w00.csv: 25 runs, 291 states of 3617 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0100_setII_w19.csv: 25 runs, 440 states of 5333 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w01.csv: 25 runs, 288 states of 3283 candidate days (rate 0.088); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w02.csv: 25 runs, 313 states of 3900 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w04.csv: 25 runs, 265 states of 3200 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w03.csv: 25 runs, 305 states of 4021 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w05.csv: 25 runs, 301 states of 3560 candidate days (rate 0.085); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w06.csv: 25 runs, 294 states of 4028 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w07.csv: 25 runs, 279 states of 3749 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w08.csv: 25 runs, 250 states of 2797 candidate days (rate 0.089); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w09.csv: 25 runs, 263 states of 3555 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w10.csv: 25 runs, 273 states of 3444 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w12.csv: 25 runs, 268 states of 3479 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w11.csv: 25 runs, 290 states of 3792 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w13.csv: 25 runs, 257 states of 3367 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w14.csv: 25 runs, 282 states of 3923 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w15.csv: 25 runs, 263 states of 3211 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w16.csv: 25 runs, 286 states of 3519 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w17.csv: 25 runs, 316 states of 3574 candidate days (rate 0.088); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w18.csv: 25 runs, 298 states of 3749 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+ring10/effects_v07125_lam0000_setII_w19.csv: 25 runs, 304 states of 3876 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w00.csv: 25 runs, 520 states of 6696 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w01.csv: 25 runs, 475 states of 6116 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w02.csv: 25 runs, 451 states of 6082 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w03.csv: 25 runs, 519 states of 6358 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w04.csv: 25 runs, 487 states of 6752 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w05.csv: 25 runs, 475 states of 5832 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w06.csv: 25 runs, 552 states of 6937 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w07.csv: 25 runs, 427 states of 5724 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w08.csv: 25 runs, 494 states of 5797 candidate days (rate 0.085); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w09.csv: 25 runs, 500 states of 6013 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w11.csv: 25 runs, 431 states of 6216 candidate days (rate 0.069); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w10.csv: 25 runs, 541 states of 6628 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w12.csv: 25 runs, 504 states of 6141 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w13.csv: 25 runs, 541 states of 6674 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w14.csv: 25 runs, 528 states of 7162 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w15.csv: 25 runs, 539 states of 6609 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w16.csv: 25 runs, 551 states of 6588 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w17.csv: 25 runs, 500 states of 6029 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w18.csv: 25 runs, 540 states of 6702 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setI_w19.csv: 25 runs, 533 states of 6363 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w00.csv: 25 runs, 311 states of 4125 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w01.csv: 25 runs, 314 states of 3761 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w02.csv: 25 runs, 309 states of 4129 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w04.csv: 25 runs, 254 states of 3505 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w03.csv: 25 runs, 349 states of 4766 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w05.csv: 25 runs, 320 states of 3905 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w06.csv: 25 runs, 330 states of 4402 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w07.csv: 25 runs, 292 states of 3993 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w08.csv: 25 runs, 348 states of 4296 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w09.csv: 25 runs, 335 states of 4107 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w10.csv: 25 runs, 339 states of 4305 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w11.csv: 25 runs, 322 states of 4169 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w12.csv: 25 runs, 346 states of 4021 candidate days (rate 0.086); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w13.csv: 25 runs, 336 states of 3980 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w14.csv: 25 runs, 257 states of 3526 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w15.csv: 25 runs, 330 states of 4015 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w16.csv: 25 runs, 362 states of 4134 candidate days (rate 0.088); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w17.csv: 25 runs, 371 states of 4479 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w18.csv: 25 runs, 331 states of 4012 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setI_w19.csv: 25 runs, 362 states of 4564 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w00.csv: 25 runs, 439 states of 5561 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w01.csv: 25 runs, 409 states of 5089 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w02.csv: 25 runs, 392 states of 4979 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w03.csv: 25 runs, 422 states of 5148 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w04.csv: 25 runs, 375 states of 4722 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w05.csv: 25 runs, 353 states of 4396 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w06.csv: 25 runs, 421 states of 5435 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w07.csv: 25 runs, 420 states of 5321 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w08.csv: 25 runs, 374 states of 4466 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w09.csv: 25 runs, 425 states of 4869 candidate days (rate 0.087); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w10.csv: 25 runs, 396 states of 5283 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w11.csv: 25 runs, 416 states of 5197 candidate days (rate 0.080); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w12.csv: 25 runs, 452 states of 5466 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w13.csv: 25 runs, 456 states of 5594 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w14.csv: 25 runs, 373 states of 5206 candidate days (rate 0.072); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w15.csv: 25 runs, 399 states of 5072 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w16.csv: 25 runs, 412 states of 5258 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w17.csv: 25 runs, 414 states of 4722 candidate days (rate 0.088); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w18.csv: 25 runs, 457 states of 5566 candidate days (rate 0.082); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w00.csv: 25 runs, 323 states of 3909 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0100_setII_w19.csv: 25 runs, 458 states of 5444 candidate days (rate 0.084); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w01.csv: 25 runs, 303 states of 3728 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w02.csv: 25 runs, 341 states of 4408 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w04.csv: 25 runs, 243 states of 3348 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w03.csv: 25 runs, 282 states of 3819 candidate days (rate 0.074); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w05.csv: 25 runs, 263 states of 2895 candidate days (rate 0.091); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w06.csv: 25 runs, 293 states of 3810 candidate days (rate 0.077); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w07.csv: 25 runs, 263 states of 3494 candidate days (rate 0.075); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w08.csv: 25 runs, 292 states of 3372 candidate days (rate 0.087); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w09.csv: 25 runs, 274 states of 3611 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w10.csv: 25 runs, 278 states of 3512 candidate days (rate 0.079); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w11.csv: 25 runs, 269 states of 3678 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w13.csv: 25 runs, 265 states of 3470 candidate days (rate 0.076); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w12.csv: 25 runs, 316 states of 3892 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w14.csv: 25 runs, 269 states of 3460 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w15.csv: 25 runs, 251 states of 3118 candidate days (rate 0.081); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w16.csv: 25 runs, 255 states of 3479 candidate days (rate 0.073); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w17.csv: 25 runs, 285 states of 3422 candidate days (rate 0.083); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w18.csv: 25 runs, 282 states of 3625 candidate days (rate 0.078); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+uniform10/effects_v07125_lam0000_setII_w19.csv: 25 runs, 294 states of 3391 candidate days (rate 0.087); base = saved E3 rows PASS; forced runs change only (d, k), mornings 0..d equal; first row = intervene PASS
+hashes unchanged
+chain end 2026-12-08 10:58: 160 states + 160 effects files (expect 160 + 160)

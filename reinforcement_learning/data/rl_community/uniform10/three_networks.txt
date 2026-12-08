@@ -1,0 +1,123 @@
+# Three networks: 8 x 25 / ring / control uniform10 (Round 13 explore 1; saved data only)
+
+## Gates (8 x 25 and ring rows against saved outputs and DECISIONS)
+
+gate S1 = ring10/main_session_what_n_adds.txt (first lines): PASS (33 saved lines; all equal)
+gate S2 = ring10/main_session_e3_vs_m1_behaviour.txt (first lines): PASS (17 saved lines; all equal)
+gate S2 picks: PASS (validation picks = typed picks on 8 x 25 and ring; differ: none)
+gate N: PASS (never infected person-days at 0.75, lambda 0: 8 x 25 615, ring 602; synthesis 615, 602)
+gate T: PASS (main above / below at 0.75, S1 setting I above, S2 fewer infections: got {'8x25': (7, 0, 4, 8), 'ring': (1, 0, 1, 3)}, DECISIONS {'8x25': (7, 0, 4, 8), 'ring': (1, 0, 1, 3)})
+
+GATES ALL PASS
+
+## T. Summary: the readings of DECISIONS 'Explore 1 reading' on three networks
+
+Readings gate (ring): Setting I gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000) / Setting II gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000)
+Readings gate (uniform10): Setting I gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000) / Setting II gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000)
+
+| quantity | 8x25 | ring | uniform10 |
+|---|---|---|---|
+| E3 pick - old best, 0.75 v_dom, setting I (lambda 0 / .025 / .05 / .1) | +377* / +343* / +396* / +31 | +208 / +89 / +347* / +4 | -394- / +186 / +71 / +263* |
+| E3 pick - old best, 0.75 v_dom, setting II (lambda 0 / .025 / .05 / .1) | +298* / +388* / +299* / +178* | -124 / -254 / -137 / -44 | -24 / -4 / +3 / +151 |
+| cells with CI above / covering / below 0 (8 at 0.75) | 7 / 1 / 0 | 1 / 7 / 0 | 1 / 6 / 1 |
+| MAIN verdict (holds: >= 5 above, none below; fails: <= 2 above) | HOLDS | FAILS | FAILS |
+| old best family at 0.75 | E1, E2, m | m | E1, m |
+| E3 picks (all 16 cells) | e3_m0.5_c0.50, e3_m0.5_c0.75, e3_m0.5_c1.25, e3_m0.5_c1.50, e3_m1_c0.50 | e3_m0.5_c0.50, e3_m0.5_c0.75, e3_m0.5_c1.00, e3_m0.5_c1.25, e3_m0.5_c1.50 | e3_m0.5_c0.50, e3_m0.5_c0.75, e3_m0.5_c1.00, e3_m0.5_c1.25, e3_m0.5_c1.50, e3_m1_c1.25 |
+| S1 best E1 - best m, 0.50, setting I (lambda 0 / .025 / .05 / .1) | +299* / +342* / +359* / +358* | +82* / +40 / +37 / +18 | +371* / +540* / +347* / +438* |
+| S1 cells with CI above 0, setting I (of 4) -> reading | 4 -> like 8 x 25 | 1 -> like the ring | 4 -> like 8 x 25 |
+| S1 cells with CI above 0, setting II (of 4; reported) | 1 | 0 | 1 |
+| S2 E3 pick - m1 infected person-days, 0.75, setting I | -26.7 / -37.1 / -30.7 / -25.3 | +1.3 / -3.7 / -7.1 / -1.0 | +21.7 / -13.6 / -12.0 / -15.9 |
+| S2 E3 pick - m1 infected person-days, 0.75, setting II | -21.3 / -17.3 / -6.3 / -8.1 | +10.4 / +19.1 / +11.5 / +2.1 | +1.8 / -0.2 / -0.8 / -2.7 |
+| S2 cells with fewer infections under the E3 pick (of 8) -> dividend | 8 of 8 -> present | 3 of 8 -> absent | 6 of 8 -> present |
+| S2 E3 pick - m1 payoff, 0.75, setting I | +368 / +550 / +479 / +389 | +33 / +89 / +116 / +4 | -292 / +188 / +201 / +239 |
+| S2 E3 pick - m1 payoff, 0.75, setting II | +298 / +231 / +75 / +149 | -124 / -254 / -137 / -44 | -24 / -4 / +3 / +56 |
+| best m gain over pure Nash, 0.75, setting I (lambda 0 / .025 / .05 / .1) | +2417 / +2211 / +1760 / +1507 | +2489 / +2514 / +2016 / +1704 | +2647 / +2177 / +2064 / +1767 |
+| infected person-days under never, 0.75, lambda 0 | 615 | 602 | 601 |
+
+## S1. What the neighbor signal adds over the best m rule (validation picks, eval world bootstrap, * CI above 0, - below)
+
+| net | set | v | lam | best m (gain over NE) | best E1 - best m | E3 pick - best m |
+| 8x25 | I | 0.50 | 0 | cases_m1 (+1702) | e1_m1_n2.20:  +299 [ +174, +428]* | n/a |
+| 8x25 | I | 0.50 | 0.025 | cases_m1 (+1674) | e1_m1_n2.20:  +342 [ +172, +523]* | n/a |
+| 8x25 | I | 0.50 | 0.05 | cases_m1 (+1570) | e1_m1_n2.20:  +359 [ +206, +504]* | n/a |
+| 8x25 | I | 0.50 | 0.1 | cases_m1 (+1144) | e1_m1_n2.20:  +358 [ +211, +523]* | n/a |
+| 8x25 | I | 0.75 | 0 | cases_m2 (+2417) | e1_m2_n2.64:   +20 [ -303, +324]  | n/a |
+| 8x25 | I | 0.75 | 0.025 | cases_m2 (+2211) | e1_m2_n2.64:   -24 [ -230, +172]  | n/a |
+| 8x25 | I | 0.75 | 0.05 | cases_m1 (+1760) | e1_m1_n2.64:   +84 [ -102, +285]  | n/a |
+| 8x25 | I | 0.75 | 0.1 | cases_m2 (+1507) | e1_m2_n2.64:  +184 [  +29, +340]* | n/a |
+| 8x25 | II | 0.50 | 0 | cases_m1 (+1242) | e1_m1_n1.28:   +97 [  -91, +298]  | n/a |
+| 8x25 | II | 0.50 | 0.025 | cases_m1 (+1133) | e1_m1_n1.56:   +29 [  -87, +138]  | n/a |
+| 8x25 | II | 0.50 | 0.05 | cases_m1 (+940) | e1_m1_n1.56:   +96 [  -41, +243]  | n/a |
+| 8x25 | II | 0.50 | 0.1 | cases_m1 (+644) | e1_m1_n1.56:  +107 [   +4, +215]* | n/a |
+| 8x25 | II | 0.75 | 0 | cases_m1 (+1896) | e1_m1_n2.20:   +23 [ -134, +168]  | n/a |
+| 8x25 | II | 0.75 | 0.025 | cases_m1 (+1652) | e1_m1_n2.20:  -116 [ -239,   +1]  | n/a |
+| 8x25 | II | 0.75 | 0.05 | cases_m2 (+1101) | e1_m1_n2.20:  +195 [  +12, +390]* | n/a |
+| 8x25 | II | 0.75 | 0.1 | cases_m2 (+952) | e1_m2_n2.20:   -71 [ -160,  +23]  | n/a |
+| ring | I | 0.50 | 0 | cases_m1 (+1627) | e1_m1_n4.30:   +82 [  +19, +146]* | e3_m0.5_c1.00:  -207 [ -389,  -19]- |
+| ring | I | 0.50 | 0.025 | cases_m1 (+1547) | e1_m1_n4.30:   +40 [  -32, +108]  | e3_m0.5_c0.50:  -120 [ -251,   +7]  |
+| ring | I | 0.50 | 0.05 | cases_m1 (+1565) | e1_m1_n4.30:   +37 [  -39, +119]  | e3_m0.5_c0.50:  -100 [ -276,  +83]  |
+| ring | I | 0.50 | 0.1 | cases_m1 (+1278) | e1_m1_n4.30:   +18 [  -50,  +89]  | e3_m0.5_c0.50:  -106 [ -255,  +35]  |
+| ring | I | 0.75 | 0 | cases_m2 (+2489) | e1_m2_n4.30:  -168 [ -311,  -32]- | e3_m0.5_c1.25:  +208 [  -42, +463]  |
+| ring | I | 0.75 | 0.025 | cases_m1 (+2514) | e1_m2_n4.30:  -515 [ -785, -253]- | e3_m0.5_c1.25:   +89 [ -140, +344]  |
+| ring | I | 0.75 | 0.05 | cases_m2 (+2016) | e1_m2_n4.30:  -147 [ -299,   -5]- | e3_m0.5_c1.25:  +347 [ +102, +567]* |
+| ring | I | 0.75 | 0.1 | cases_m1 (+1704) | e1_m2_n4.30:  -160 [ -383,  +65]  | e3_m0.5_c1.50:    +4 [ -243, +243]  |
+| ring | II | 0.50 | 0 | cases_m1 (+1303) | e1_m1_n1.70:   -51 [ -250, +132]  | e3_m0.5_c0.50:  -139 [ -291,   +7]  |
+| ring | II | 0.50 | 0.025 | cases_m1 (+1187) | e1_m1_n2.80:    -6 [  -61,  +48]  | e3_m0.5_c0.50:  -160 [ -310,   +0]  |
+| ring | II | 0.50 | 0.05 | cases_m1 (+1045) | e1_m1_n2.80:   -43 [ -114,  +25]  | e3_m0.5_c0.75:  -108 [ -235,  +28]  |
+| ring | II | 0.50 | 0.1 | cases_m1 (+829) | e1_m1_n2.80:   +22 [  -41,  +87]  | e3_m0.5_c0.75:   -98 [ -195,   +1]  |
+| ring | II | 0.75 | 0 | cases_m1 (+2211) | e1_m1_n2.80:   -80 [ -236,  +65]  | e3_m0.5_c1.00:  -124 [ -361, +112]  |
+| ring | II | 0.75 | 0.025 | cases_m1 (+1963) | e1_m1_n2.80:   -67 [ -190,  +67]  | e3_m0.5_c1.50:  -254 [ -518,  +11]  |
+| ring | II | 0.75 | 0.05 | cases_m1 (+1744) | e1_m1_n2.80:   -27 [ -119,  +80]  | e3_m0.5_c1.50:  -137 [ -348,  +65]  |
+| ring | II | 0.75 | 0.1 | cases_m1 (+1322) | e1_m1_n2.80:  -166 [ -267,  -57]- | e3_m0.5_c1.00:   -44 [ -216, +129]  |
+| uniform10 | I | 0.50 | 0 | cases_m1 (+1709) | e1_m1_n1.75:  +371 [ +239, +506]* | e3_m0.5_c0.50:  -224 [ -368,  -78]- |
+| uniform10 | I | 0.50 | 0.025 | cases_m1 (+1572) | e1_m1_n1.75:  +540 [ +390, +690]* | e3_m0.5_c0.75:   -88 [ -231,  +68]  |
+| uniform10 | I | 0.50 | 0.05 | cases_m1 (+1651) | e1_m1_n1.75:  +347 [ +218, +455]* | e3_m0.5_c0.75:  -164 [ -291,  -23]- |
+| uniform10 | I | 0.50 | 0.1 | cases_m1 (+1363) | e1_m1_n1.75:  +438 [ +336, +542]* | e3_m0.5_c0.50:  -240 [ -339, -142]- |
+| uniform10 | I | 0.75 | 0 | cases_m1 (+2647) | e1_m1_n2.85:  +102 [  -77, +281]  | e3_m1_c1.25:  -292 [ -651,  +53]  |
+| uniform10 | I | 0.75 | 0.025 | cases_m1 (+2177) | e1_m1_n2.15:    +2 [ -199, +198]  | e3_m0.5_c1.50:  +188 [ -105, +508]  |
+| uniform10 | I | 0.75 | 0.05 | cases_m1 (+2064) | e1_m1_n2.85:  +130 [  -12, +270]  | e3_m0.5_c1.50:  +201 [  -15, +442]  |
+| uniform10 | I | 0.75 | 0.1 | cases_m1 (+1767) | e1_m2_n2.15:   -24 [ -227, +169]  | e3_m0.5_c1.25:  +239 [  +25, +435]* |
+| uniform10 | II | 0.50 | 0 | cases_m1 (+1192) | e1_m1_n1.20:    +5 [ -124, +132]  | e3_m0.5_c0.50:   -51 [ -205, +104]  |
+| uniform10 | II | 0.50 | 0.025 | cases_m1 (+1138) | e1_m1_n1.20:    -3 [  -99,  +92]  | e3_m0.5_c0.75:   -47 [ -194, +100]  |
+| uniform10 | II | 0.50 | 0.05 | cases_m1 (+1010) | e1_m1_n1.70:   +90 [  +18, +161]* | e3_m0.5_c0.75:    -6 [ -155, +159]  |
+| uniform10 | II | 0.50 | 0.1 | cases_m1 (+823) | e1_m1_n1.70:    +3 [  -87, +102]  | e3_m0.5_c1.00:   -34 [ -183, +107]  |
+| uniform10 | II | 0.75 | 0 | cases_m1 (+2130) | e1_m1_n1.70:   +13 [ -129, +148]  | e3_m0.5_c0.50:   -24 [ -270, +206]  |
+| uniform10 | II | 0.75 | 0.025 | cases_m1 (+1627) | e1_m1_n1.70:   -85 [ -215,  +42]  | e3_m0.5_c0.50:    -4 [ -222, +218]  |
+| uniform10 | II | 0.75 | 0.05 | cases_m1 (+1658) | e1_m1_n1.70:  -198 [ -339,  -62]- | e3_m0.5_c0.50:    +3 [ -171, +179]  |
+| uniform10 | II | 0.75 | 0.1 | cases_m1 (+1311) | e1_m1_n1.70:   -95 [ -197,  +14]  | e3_m0.5_c0.75:   +56 [ -156, +262]  |
+
+## S2. E3 pick (validation) vs m1 at 0.75 v_dom, eval run means
+
+| net | setting | lam | E3 pick | E3 - m1 payoff | rot share m1 -> E3 | infected p-d m1 -> E3 | attendance diff | follow rate m1 -> E3 |
+| ring | I | 0 | e3_m0.5_c1.25 | +33 | 0.174 -> 0.070 | 415 -> 416 | +143 | 0.395 -> 0.461 |
+| ring | I | 0.025 | e3_m0.5_c1.25 | +89 | 0.210 -> 0.087 | 496 -> 492 | +176 | 0.346 -> 0.428 |
+| ring | I | 0.05 | e3_m0.5_c1.25 | +116 | 0.244 -> 0.101 | 574 -> 567 | +198 | 0.301 -> 0.413 |
+| ring | I | 0.1 | e3_m0.5_c1.50 | +4 | 0.291 -> 0.103 | 677 -> 676 | +203 | 0.256 -> 0.398 |
+| ring | II | 0 | e3_m0.5_c1.00 | -124 | 0.133 -> 0.078 | 446 -> 456 | +57 | 0.407 -> 0.459 |
+| ring | II | 0.025 | e3_m0.5_c1.50 | -254 | 0.158 -> 0.079 | 534 -> 553 | +48 | 0.372 -> 0.446 |
+| ring | II | 0.05 | e3_m0.5_c1.50 | -137 | 0.178 -> 0.090 | 606 -> 617 | +110 | 0.336 -> 0.426 |
+| ring | II | 0.1 | e3_m0.5_c1.00 | -44 | 0.206 -> 0.120 | 702 -> 704 | +115 | 0.297 -> 0.379 |
+| 8x25 | I | 0 | e3_m0.5_c0.75 | +368 | 0.233 -> 0.118 | 446 -> 420 | +234 | 0.342 -> 0.409 |
+| 8x25 | I | 0.025 | e3_m0.5_c0.50 | +550 | 0.284 -> 0.171 | 543 -> 506 | +332 | 0.270 -> 0.332 |
+| 8x25 | I | 0.05 | e3_m0.5_c1.50 | +479 | 0.319 -> 0.100 | 608 -> 577 | +475 | 0.225 -> 0.393 |
+| 8x25 | I | 0.1 | e3_m0.5_c1.25 | +389 | 0.375 -> 0.131 | 712 -> 686 | +487 | 0.175 -> 0.357 |
+| 8x25 | II | 0 | e3_m0.5_c0.75 | +298 | 0.177 -> 0.109 | 482 -> 461 | +179 | 0.355 -> 0.398 |
+| 8x25 | II | 0.025 | e3_m0.5_c0.75 | +231 | 0.206 -> 0.128 | 567 -> 550 | +163 | 0.298 -> 0.364 |
+| 8x25 | II | 0.05 | e3_m0.5_c0.50 | +75 | 0.231 -> 0.182 | 638 -> 632 | +81 | 0.257 -> 0.300 |
+| 8x25 | II | 0.1 | e3_m1_c0.50 | +149 | 0.263 -> 0.102 | 733 -> 725 | +369 | 0.228 -> 0.404 |
+| uniform10 | I | 0 | e3_m1_c1.25 | -292 | 0.184 -> 0.061 | 420 -> 441 | +54 | 0.377 -> 0.471 |
+| uniform10 | I | 0.025 | e3_m0.5_c1.50 | +188 | 0.226 -> 0.084 | 515 -> 502 | +210 | 0.315 -> 0.435 |
+| uniform10 | I | 0.05 | e3_m0.5_c1.50 | +201 | 0.258 -> 0.095 | 584 -> 572 | +286 | 0.273 -> 0.411 |
+| uniform10 | I | 0.1 | e3_m0.5_c1.25 | +239 | 0.304 -> 0.122 | 681 -> 665 | +339 | 0.230 -> 0.371 |
+| uniform10 | II | 0 | e3_m0.5_c0.50 | -24 | 0.138 -> 0.122 | 455 -> 456 | +16 | 0.378 -> 0.396 |
+| uniform10 | II | 0.025 | e3_m0.5_c0.50 | -4 | 0.165 -> 0.145 | 552 -> 552 | +9 | 0.338 -> 0.357 |
+| uniform10 | II | 0.05 | e3_m0.5_c0.50 | +3 | 0.182 -> 0.159 | 611 -> 610 | +12 | 0.310 -> 0.332 |
+| uniform10 | II | 0.1 | e3_m0.5_c0.75 | +56 | 0.211 -> 0.149 | 708 -> 706 | +145 | 0.267 -> 0.323 |
+
+## N. Infected person-days under never (pure Nash), eval run means, setting I (lambda 0 / .025 / .05 / .1)
+
+| net | 0.50 v_dom | 0.75 v_dom |
+|---|---|---|
+| 8x25 | 314 / 395 / 450 / 521 | 615 / 681 / 728 / 797 |
+| ring | 309 / 385 / 446 / 519 | 602 / 669 / 724 / 786 |
+| uniform10 | 307 / 389 / 447 / 523 | 601 / 663 / 721 / 791 |

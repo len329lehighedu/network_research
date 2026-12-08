@@ -265,23 +265,23 @@ Saved outputs: `reinforcement_learning/data/rl_scenarios_v1_v{000,014,028}_r1000
 
 **1. Where a recommendation can matter**
 
-![Figure 1](../figures/fig1_dominance_threshold.png)
+![Figure 1](../figures/round07/fig1_dominance_threshold.png)
 
 **2.**
 
-![Figure 2a](../figures/fig2a_ce_vs_rotation_payoff.png)
+![Figure 2a](../figures/round07/fig2a_ce_vs_rotation_payoff.png)
 
-![Figure 2b](../figures/fig2b_follower_share.png)
+![Figure 2b](../figures/round07/fig2b_follower_share.png)
 
 **3. RL vs daily CE on the 10-person network**
 
-![Figure 3](../figures/fig3_rl_vs_ce.png)
+![Figure 3](../figures/round07/fig3_rl_vs_ce.png)
 
 **4. RL on 200-person network, compared to fixed rotation and no recommendation**
 
-![Figure 4a](../figures/fig4a_community_v0.png)
+![Figure 4a](../figures/round07/fig4a_community_v0.png)
 
-![Figure 4b](../figures/fig4b_community_by_v.png)
+![Figure 4b](../figures/round07/fig4b_community_by_v.png)
 
 <details>
 <summary>Reproduce the figures</summary>

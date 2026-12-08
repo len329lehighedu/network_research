@@ -71,7 +71,7 @@ def main():
     ax.set_title("RL matches the daily CE; looking ahead adds little (10 people, V1)", fontsize=10)
     ax.legend(frameon=False, fontsize=8, loc="upper right")
     fig.tight_layout()
-    save(fig, "fig3_rl_vs_ce")
+    save(fig, "round07/fig3_rl_vs_ce")
 
     for cell in cells:
         mean, lower, upper = rl[cell]

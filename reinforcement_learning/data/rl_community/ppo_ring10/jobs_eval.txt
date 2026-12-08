@@ -1,0 +1,16 @@
+--v 0.07125 --intro-rate 0 --detect-prob 0.5 --detect-delay 2
+--v 0.07125 --intro-rate 0.025 --detect-prob 0.5 --detect-delay 2
+--v 0.07125 --intro-rate 0.05 --detect-prob 0.5 --detect-delay 2
+--v 0.07125 --intro-rate 0.1 --detect-prob 0.5 --detect-delay 2
+--v 0.0475 --intro-rate 0 --detect-prob 0.5 --detect-delay 2
+--v 0.0475 --intro-rate 0.025 --detect-prob 0.5 --detect-delay 2
+--v 0.0475 --intro-rate 0.05 --detect-prob 0.5 --detect-delay 2
+--v 0.0475 --intro-rate 0.1 --detect-prob 0.5 --detect-delay 2
+--v 0.07125 --intro-rate 0
+--v 0.07125 --intro-rate 0.025
+--v 0.07125 --intro-rate 0.05
+--v 0.07125 --intro-rate 0.1
+--v 0.0475 --intro-rate 0
+--v 0.0475 --intro-rate 0.025
+--v 0.0475 --intro-rate 0.05
+--v 0.0475 --intro-rate 0.1

@@ -1,0 +1,5 @@
+[community_ppo_v04750_lam0100_eps010_ent0b60sige1grp_lr0.003_seed1] update 0/2 | batch payoff 2026.48 | rotating 0.381 | entropy 0.365 (bonus 0.0000) | kl 0.0008 | clip 0.004 | EV 0.000 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | at N 2.0 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 9s
+[community_ppo_v04750_lam0100_eps010_ent0b60sige1grp_lr0.003_seed1] update 1/2 | batch payoff 1863.00 | rotating 0.359 | entropy 0.343 (bonus 0.0000) | kl 0.0013 | clip 0.022 | EV 0.589 | greedy map 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | at N 2.0 0:...... 1:RRRRRR 2:RRRRRR 3:RRRRRR 4:RRRRRR 6:RRRRRR | 19s
+[community_ppo_v04750_lam0100_eps010_ent0b60sige1grp_lr0.003_seed1] validation greedy: payoff 2092.5, Followers at the end 0.33, rotating share 0.313
+[community_ppo_v04750_lam0100_eps010_ent0b60sige1grp_lr0.003_seed1] validation sample: payoff 1143.9, Followers at the end 0.15, rotating share 0.367
+[community_ppo_v04750_lam0100_eps010_ent0b60sige1grp_lr0.003_seed1] done in 25s

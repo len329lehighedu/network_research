@@ -97,15 +97,15 @@ Setting II (half detected, 2-day delay; always and best T do not read cases, so 
 Read across a row: always rotating and the best start day T barely beat pure Nash; case-count rules add +1000 to
 +2400; neighbor-aware rules add more on top (E1 at 0.50, E3 at 0.75). Source: scratch `master_table.py` over the
 fixed readings' data. The step 4 figure script `figures_code/fig_round12_summary.py` recomputes it in the repo
-(log `figures/fig_round12_summary_log.txt`; its table is identical to the one above, checked by diff 2026-12-05).
+(log `figures/round12/fig_round12_summary_log.txt`; its table is identical to the one above, checked by diff 2026-12-05).
 
 ## Figures (step 4, 2026-12-05)
 
-- Fig 4a `figures/sub_fig/fig_round12_gain_over_nash.png`: the master table as dots with world CIs, settings I and II
-  stacked on one y scale. Zoom `figures/sub_fig/fig_round12_minus_best_m.png`: E1/E2, E3, PPO minus the best m rule.
-- Fig 4b `figures/sub_fig/fig_round12_policy_map.png`: PPO P(rotate) over (N, O) at follow 0.7, T 0, at lambda 0.1,
+- Fig 4a `figures/round12/fig_round12_gain_over_nash.png`: the master table as dots with world CIs, settings I and II
+  stacked on one y scale. Zoom `figures/round12/fig_round12_minus_best_m.png`: E1/E2, E3, PPO minus the best m rule.
+- Fig 4b `figures/round12/fig_round12_policy_map.png`: PPO P(rotate) over (N, O) at follow 0.7, T 0, at lambda 0.1,
   0.75 and 0.50 v_dom, both settings, with the PPO P = 0.5 boundary and the E1 / E3 picks' boundaries; rare states
-  hatched (from the visits replay, `ppo_step3_sig/community_ppo_visits_*`). Log `figures/fig_round12_policy_map_log.txt`.
+  hatched (from the visits replay, `ppo_step3_sig/community_ppo_visits_*`). Log `figures/round12/fig_round12_policy_map_log.txt`.
 - What 4b shows: in setting II the PPO's bar rises with N (E3's direction, the opposite of E1's), at both v; in setting
   I the PPO is the m1 rule (exactly at 0.50; at 0.75 it rotates at O = 1 until N about 3.6). Share of eval
   community-days where the PPO's decision differs from the E3 pick / E1 pick: II 0.75 4.2% / 7.1%, II 0.50 5.7% /

@@ -1,0 +1,126 @@
+
+=== v07125_lam0100_setI: 3984 states; candidate days per (run, community): median 29, IQR 19-40
+  selection signature: corr(base arm's k infected d+1..120, candidate days after d) = +0.60
+  low N: 1371 states, E3 waits in 48%
+    k saved, 14 days                           unweighted +0.57 [+0.31, +0.85]   IPW +0.65 [+0.39, +0.93]
+    k saved, to day 120                        unweighted +0.20 [-0.86, +1.37]   IPW +0.14 [-1.15, +1.49]
+    others saved, to day 120                   unweighted +1.55 [-1.80, +5.29]   IPW +1.65 [-1.84, +5.50]
+    group payoff gained                        unweighted +28.47 [-31.03, +97.37]   IPW +28.05 [-31.29, +93.88]
+    day d new infections saved, k (exact)      unweighted +0.10 [+0.10, +0.11]   IPW +0.10 [+0.10, +0.11]
+    later k+others saved, fb (days 15-end)     unweighted +1.09 [-2.46, +5.15]   IPW +1.13 [-2.55, +5.16]
+    later k+others saved, fx (days 15-end)     unweighted +1.13 [-2.84, +5.81]   IPW +0.72 [-2.63, +4.63]
+  middle N: 1287 states, E3 waits in 100%
+    k saved, 14 days                           unweighted +0.31 [+0.04, +0.55]   IPW +0.49 [+0.20, +0.77]
+    k saved, to day 120                        unweighted -1.75 [-3.02, -0.55]   IPW +0.38 [-1.46, +2.05]
+    others saved, to day 120                   unweighted -6.88 [-12.48, -1.64]   IPW -4.83 [-9.51, -0.52]
+    group payoff gained                        unweighted -136.37 [-223.15, -50.45]   IPW -69.17 [-141.18, +1.16]
+    day d new infections saved, k (exact)      unweighted +0.08 [+0.07, +0.09]   IPW +0.08 [+0.08, +0.09]
+    later k+others saved, fb (days 15-end)     unweighted -8.77 [-14.19, -3.51]   IPW -4.74 [-9.34, -0.46]
+    later k+others saved, fx (days 15-end)     unweighted -17.84 [-23.28, -12.34]   IPW -12.60 [-17.34, -8.13]
+  high N: 1326 states, E3 waits in 100%
+    k saved, 14 days                           unweighted +0.01 [-0.15, +0.18]   IPW +0.06 [-0.16, +0.29]
+    k saved, to day 120                        unweighted -1.29 [-3.30, +0.76]   IPW +0.41 [-1.79, +2.60]
+    others saved, to day 120                   unweighted -7.91 [-15.85, -0.55]   IPW -4.26 [-10.57, +1.73]
+    group payoff gained                        unweighted -153.04 [-293.39, -15.64]   IPW -65.43 [-181.02, +51.00]
+    day d new infections saved, k (exact)      unweighted +0.01 [+0.01, +0.02]   IPW +0.02 [+0.01, +0.02]
+    later k+others saved, fb (days 15-end)     unweighted -9.04 [-18.18, -0.19]   IPW -3.77 [-11.13, +3.39]
+    later k+others saved, fx (days 15-end)     unweighted -20.11 [-29.37, -10.98]   IPW -14.91 [-23.50, -6.33]
+  FIXED READING (k saved to day 120, low - high): unweighted +1.49 [-0.95, +3.92]   IPW -0.27 [-2.99, +2.47]
+  14 days, low - high:                            unweighted +0.56 [+0.27, +0.87]   IPW +0.59 [+0.26, +0.92]
+  high N, fb - fx (rule reaction):                unweighted +11.07 [+7.31, +15.14]   IPW +11.13 [+6.91, +15.66]
+
+=== v07125_lam0000_setI: 3774 states; candidate days per (run, community): median 17, IQR 9-30
+  selection signature: corr(base arm's k infected d+1..120, candidate days after d) = +0.64
+  low N: 1311 states, E3 waits in 38%
+    k saved, 14 days                           unweighted +0.81 [+0.49, +1.16]   IPW +0.68 [+0.31, +1.05]
+    k saved, to day 120                        unweighted +2.60 [+0.74, +4.70]   IPW +2.13 [+0.09, +4.45]
+    others saved, to day 120                   unweighted +1.24 [-3.95, +6.62]   IPW -1.44 [-6.38, +3.64]
+    group payoff gained                        unweighted +55.02 [-36.50, +149.71]   IPW +9.87 [-82.83, +105.61]
+    day d new infections saved, k (exact)      unweighted +0.10 [+0.09, +0.10]   IPW +0.09 [+0.08, +0.10]
+    later k+others saved, fb (days 15-end)     unweighted +2.83 [-3.01, +8.93]   IPW -0.08 [-5.90, +6.02]
+    later k+others saved, fx (days 15-end)     unweighted +4.58 [-2.62, +12.44]   IPW -0.49 [-6.10, +5.32]
+  middle N: 1233 states, E3 waits in 70%
+    k saved, 14 days                           unweighted +0.42 [+0.13, +0.68]   IPW +0.67 [+0.26, +1.08]
+    k saved, to day 120                        unweighted -0.73 [-1.81, +0.36]   IPW +0.44 [-1.03, +1.79]
+    others saved, to day 120                   unweighted -10.96 [-17.82, -4.31]   IPW -3.93 [-10.10, +2.53]
+    group payoff gained                        unweighted -177.54 [-289.73, -73.29]   IPW -65.69 [-166.66, +41.64]
+    day d new infections saved, k (exact)      unweighted +0.08 [+0.07, +0.09]   IPW +0.08 [+0.07, +0.09]
+    later k+others saved, fb (days 15-end)     unweighted -11.76 [-19.26, -4.57]   IPW -3.97 [-10.63, +3.10]
+    later k+others saved, fx (days 15-end)     unweighted -15.45 [-24.95, -6.51]   IPW -11.32 [-21.99, -1.25]
+  high N: 1230 states, E3 waits in 100%
+    k saved, 14 days                           unweighted -0.08 [-0.29, +0.12]   IPW +0.06 [-0.27, +0.36]
+    k saved, to day 120                        unweighted -6.19 [-8.72, -3.75]   IPW -1.77 [-4.48, +0.94]
+    others saved, to day 120                   unweighted -27.97 [-40.79, -14.91]   IPW -6.14 [-17.20, +5.34]
+    group payoff gained                        unweighted -506.74 [-725.68, -292.21]   IPW -134.08 [-320.49, +44.11]
+    day d new infections saved, k (exact)      unweighted +0.02 [+0.01, +0.03]   IPW +0.02 [+0.01, +0.03]
+    later k+others saved, fb (days 15-end)     unweighted -33.43 [-47.72, -18.94]   IPW -7.51 [-19.98, +5.09]
+    later k+others saved, fx (days 15-end)     unweighted -57.71 [-71.10, -44.11]   IPW -31.10 [-42.70, -19.94]
+  FIXED READING (k saved to day 120, low - high): unweighted +8.79 [+6.04, +11.79]   IPW +3.90 [+1.00, +7.00]
+  14 days, low - high:                            unweighted +0.89 [+0.58, +1.21]   IPW +0.62 [+0.16, +1.07]
+  high N, fb - fx (rule reaction):                unweighted +24.28 [+16.89, +32.78]   IPW +23.59 [+14.80, +31.99]
+
+=== v07125_lam0100_setII: 3914 states; candidate days per (run, community): median 24, IQR 14-36
+  selection signature: corr(base arm's k infected d+1..120, candidate days after d) = +0.77
+  low N: 1313 states, E3 waits in 58%
+    k saved, 14 days                           unweighted +0.63 [+0.36, +0.91]   IPW +0.51 [+0.22, +0.84]
+    k saved, to day 120                        unweighted +0.40 [-0.64, +1.44]   IPW +0.15 [-1.13, +1.44]
+    others saved, to day 120                   unweighted -1.68 [-4.45, +1.27]   IPW -2.42 [-6.02, +1.86]
+    group payoff gained                        unweighted -31.65 [-80.58, +19.40]   IPW -51.13 [-115.79, +24.06]
+    day d new infections saved, k (exact)      unweighted +0.10 [+0.09, +0.11]   IPW +0.11 [+0.10, +0.12]
+    later k+others saved, fb (days 15-end)     unweighted -1.56 [-4.40, +1.39]   IPW -2.40 [-6.03, +1.94]
+    later k+others saved, fx (days 15-end)     unweighted -1.63 [-4.24, +1.23]   IPW -2.29 [-5.37, +1.16]
+  middle N: 1321 states, E3 waits in 77%
+    k saved, 14 days                           unweighted +0.25 [+0.03, +0.47]   IPW +0.31 [+0.10, +0.52]
+    k saved, to day 120                        unweighted -0.34 [-1.84, +1.04]   IPW +1.64 [-0.21, +3.38]
+    others saved, to day 120                   unweighted -5.18 [-8.84, -1.41]   IPW -4.57 [-8.60, -0.61]
+    group payoff gained                        unweighted -78.98 [-138.34, -25.55]   IPW -42.89 [-100.81, +8.75]
+    day d new infections saved, k (exact)      unweighted +0.07 [+0.06, +0.08]   IPW +0.08 [+0.07, +0.08]
+    later k+others saved, fb (days 15-end)     unweighted -5.36 [-9.18, -1.94]   IPW -2.73 [-6.42, +0.48]
+    later k+others saved, fx (days 15-end)     unweighted -6.98 [-13.07, -1.72]   IPW -5.16 [-12.10, +0.39]
+  high N: 1280 states, E3 waits in 83%
+    k saved, 14 days                           unweighted +0.07 [-0.14, +0.30]   IPW +0.04 [-0.22, +0.31]
+    k saved, to day 120                        unweighted -2.46 [-4.48, -0.59]   IPW -0.87 [-3.24, +1.46]
+    others saved, to day 120                   unweighted -3.41 [-9.85, +2.54]   IPW -0.86 [-5.81, +4.33]
+    group payoff gained                        unweighted -73.71 [-186.17, +36.04]   IPW -18.38 [-111.98, +77.42]
+    day d new infections saved, k (exact)      unweighted +0.06 [+0.05, +0.06]   IPW +0.06 [+0.05, +0.07]
+    later k+others saved, fb (days 15-end)     unweighted -6.13 [-13.51, +0.92]   IPW -1.94 [-7.83, +4.09]
+    later k+others saved, fx (days 15-end)     unweighted -10.01 [-15.86, -4.29]   IPW -5.53 [-11.84, +0.35]
+  FIXED READING (k saved to day 120, low - high): unweighted +2.86 [+0.62, +5.23]   IPW +1.01 [-1.51, +3.61]
+  14 days, low - high:                            unweighted +0.56 [+0.18, +0.93]   IPW +0.47 [+0.10, +0.85]
+  high N, fb - fx (rule reaction):                unweighted +3.89 [+0.07, +7.92]   IPW +3.58 [-0.57, +7.94]
+
+=== v07125_lam0000_setII: 3586 states; candidate days per (run, community): median 17, IQR 8-29
+  selection signature: corr(base arm's k infected d+1..120, candidate days after d) = +0.81
+  low N: 1232 states, E3 waits in 0%
+    k saved, 14 days                           unweighted +0.45 [+0.28, +0.62]   IPW +0.09 [-0.14, +0.33]
+    k saved, to day 120                        unweighted +2.96 [+1.47, +4.42]   IPW +0.69 [-1.37, +2.76]
+    others saved, to day 120                   unweighted +4.63 [-2.45, +10.73]   IPW +2.54 [-2.70, +7.91]
+    group payoff gained                        unweighted +109.81 [+5.20, +203.70]   IPW +48.33 [-34.40, +131.78]
+    day d new infections saved, k (exact)      unweighted +0.08 [+0.07, +0.09]   IPW +0.08 [+0.07, +0.09]
+    later k+others saved, fb (days 15-end)     unweighted +7.16 [-0.12, +13.63]   IPW +2.95 [-2.70, +8.58]
+    later k+others saved, fx (days 15-end)     unweighted +16.15 [+9.71, +22.47]   IPW +10.35 [+4.57, +16.44]
+  middle N: 1174 states, E3 waits in 56%
+    k saved, 14 days                           unweighted +0.28 [+0.05, +0.51]   IPW +0.35 [+0.04, +0.66]
+    k saved, to day 120                        unweighted +0.59 [-0.75, +2.00]   IPW +0.30 [-1.59, +2.19]
+    others saved, to day 120                   unweighted +4.23 [-3.15, +12.52]   IPW +2.80 [-4.75, +10.36]
+    group payoff gained                        unweighted +64.34 [-51.39, +189.24]   IPW +33.54 [-82.90, +147.83]
+    day d new infections saved, k (exact)      unweighted +0.06 [+0.05, +0.07]   IPW +0.06 [+0.06, +0.07]
+    later k+others saved, fb (days 15-end)     unweighted +4.60 [-3.43, +13.36]   IPW +2.67 [-4.88, +10.20]
+    later k+others saved, fx (days 15-end)     unweighted +6.38 [-0.29, +13.39]   IPW +3.77 [-3.58, +11.31]
+  high N: 1180 states, E3 waits in 84%
+    k saved, 14 days                           unweighted -0.22 [-0.48, +0.03]   IPW -0.18 [-0.58, +0.17]
+    k saved, to day 120                        unweighted -3.28 [-4.58, -2.01]   IPW -0.84 [-2.90, +1.23]
+    others saved, to day 120                   unweighted -13.48 [-19.97, -6.95]   IPW -5.82 [-13.67, +2.03]
+    group payoff gained                        unweighted -250.56 [-348.10, -153.33]   IPW -98.74 [-229.84, +33.95]
+    day d new infections saved, k (exact)      unweighted +0.05 [+0.05, +0.06]   IPW +0.06 [+0.05, +0.07]
+    later k+others saved, fb (days 15-end)     unweighted -16.70 [-23.79, -9.66]   IPW -6.87 [-15.81, +2.33]
+    later k+others saved, fx (days 15-end)     unweighted -24.18 [-32.81, -15.64]   IPW -12.86 [-22.97, -2.75]
+  FIXED READING (k saved to day 120, low - high): unweighted +6.24 [+3.91, +8.46]   IPW +1.53 [-1.59, +4.28]
+  14 days, low - high:                            unweighted +0.67 [+0.33, +1.03]   IPW +0.27 [-0.17, +0.75]
+  high N, fb - fx (rule reaction):                unweighted +7.48 [+1.39, +13.56]   IPW +6.00 [-2.22, +13.94]
+
+=== Summary: fixed reading, unweighted vs IPW; high-N later k+others saved with IPW (fb, fx)
+  v07125_lam0100_setI: +1.49 [-0.95, +3.92] -> IPW -0.27 [-2.99, +2.47];  high N later saved IPW: fb -3.77 [-11.13, +3.39], fx -14.91 [-23.50, -6.33]
+  v07125_lam0000_setI: +8.79 [+6.04, +11.79] -> IPW +3.90 [+1.00, +7.00];  high N later saved IPW: fb -7.51 [-19.98, +5.09], fx -31.10 [-42.70, -19.94]
+  v07125_lam0100_setII: +2.86 [+0.62, +5.23] -> IPW +1.01 [-1.51, +3.61];  high N later saved IPW: fb -1.94 [-7.83, +4.09], fx -5.53 [-11.84, +0.35]
+  v07125_lam0000_setII: +6.24 [+3.91, +8.46] -> IPW +1.53 [-1.59, +4.28];  high N later saved IPW: fb -6.87 [-15.81, +2.33], fx -12.86 [-22.97, -2.75]

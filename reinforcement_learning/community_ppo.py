@@ -36,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
+from network_communities import NETWORKS
 from reinforcement_learning.community_rl import (DAYS, OUT, TRAIN_ROOT, cell_tag, community_policy_trajectory,
                                                  community_rewards)
 from reinforcement_learning.rl_recommender import RULE_E1_MIN_CASES, RULE_E1_NEIGHBOR
@@ -534,6 +535,16 @@ def detection_tag(tag, detect_prob=1.0, detect_delay=0):
     return f"{tag}_p{round(detect_prob * 100):03d}_lag{detect_delay}"
 
 
+def network_tag(tag, network="default"):
+    """The run tag with the network's suffix (Round 13, step 2f): tag + '_ring10' on the ring, the tag itself on 8 x 25.
+
+    Applied BEFORE detection_tag, so a ring run in setting II is named
+    <tag>_ring10_p050_lag2. The 8 x 25 names of Rounds 11-12 do not change,
+    and evaluate's "<prefix>_lr*" glob can never mix the two networks' runs.
+    """
+    return tag if network == "default" else f"{tag}_{network}"
+
+
 def ppo_prefix(v, intro_rate, flip_prob, tag=None):
     """File-name prefix of a cell's PPO runs (S14). It never matches Round 11's community_rl_* globs.
 
@@ -774,8 +785,17 @@ def parse_start_rule(name, signal, detect_prob=1.0, detect_delay=0):
 
 def train(v, intro_rate, flip_prob, lr, seed_id, n_updates=1000, batch=20, out_dir=OUT, val_runs=None,
           entropy_coef=ENTROPY_COEF, gae_lambda=GAE_LAMBDA, start_prob=0.5, tag=None, entropy_anneal=None,
-          start_rule=None, signal=False, detect_prob=1.0, detect_delay=0):
+          start_rule=None, signal=False, detect_prob=1.0, detect_delay=0, network="default"):
     """Train one PPO run of a cell from the neutral start, save it, and score it on validation.
+
+    Round 13 (step 2f): network names the contact network of the training and
+    validation worlds (network_communities.NETWORKS; "default" = 8 x 25, the
+    Round 11-12 runs). The worlds come from world_and_seeds(..., network=), so
+    world w of the ring is built from the same SeedSequence as world w of
+    8 x 25, and the community rewards have one column per community of that
+    network (community_rewards reads the count from the ids). The tag must
+    carry the network (network_tag); the npz and, off the default, the val
+    rows record it, and evaluate refuses runs of another network.
 
     Step 3 (D9): signal=True trains the learner that reads O, N, T (4 policy
     inputs, 6 critic inputs with the TRUE network total); detect_prob /
@@ -825,7 +845,9 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates=1000, batch=20, out_d
         print(f"{name} exists; skipping.")
         return
     cell_key = [round(v * 100_000), round(intro_rate * 1000), round(flip_prob * 1000)]
-    training = [world_and_seeds("validation", i, 0)[0] for i in range(N_WORLDS)]        # the 20 training worlds
+    if network not in NETWORKS:
+        raise ValueError(f"unknown network {network!r}; choices {sorted(NETWORKS)}")
+    training = [world_and_seeds("validation", i, 0, network=network)[0] for i in range(N_WORLDS)]   # 20 training worlds
     master = np.random.default_rng([TRAIN_ROOT, seed_id, *cell_key])
     net_rng = np.random.default_rng([NET_ROOT, seed_id, *cell_key])
     # m1 / m2 only on the 2-input net, E1 only on the signal net and on the setting's D8 grid.
@@ -888,7 +910,7 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates=1000, batch=20, out_d
              minibatches=MINIBATCHES, entropy_coef=entropy_coef, start_prob=start_prob, tag=str(tag), lr=lr,
              batch=batch, n_updates=n_updates, start_rule=str(start_rule),          # "None" = neutral / start_prob
              entropy_anneal=-1 if entropy_anneal is None else entropy_anneal,   # -1 = constant bonus (no pickled None)
-             signal=signal, detect_prob=detect_prob, detect_delay=detect_delay,
+             signal=signal, detect_prob=detect_prob, detect_delay=detect_delay, network=network,
              # step 3: greedy maps at each N of MAP_NEIGHBOR (trend 0); empty for a step 1 network
              map_neighbor=MAP_NEIGHBOR if signal else (),
              greedy_map_by_neighbor=np.array([greedy_map(policy_params, neighbor=n) for n in MAP_NEIGHBOR])
@@ -898,7 +920,7 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates=1000, batch=20, out_d
             writer = csv.DictWriter(handle, fieldnames=list(curve[0]))
             writer.writeheader()
             writer.writerows(curve)
-    validation = [world_and_seeds("validation", i, val_runs) for i in range(N_WORLDS)]
+    validation = [world_and_seeds("validation", i, val_runs, network=network) for i in range(N_WORLDS)]
     rows = []
     for mode, sample in (("greedy", False), ("sample", True)):
         payoff, follow, rotating = score_runs(validation, v, intro_rate, flip_prob, policy_params, sample, signal,
@@ -909,7 +931,9 @@ def train(v, intro_rate, flip_prob, lr, seed_id, n_updates=1000, batch=20, out_d
                      "init": start_rule or ("neutral" if start_prob == 0.5 else f"p{start_prob:g}"),
                      "tag": tag or "", "entropy_coef": entropy_coef,
                      "entropy_anneal": "" if entropy_anneal is None else entropy_anneal, "gae_lambda": gae_lambda,
-                     "batch": batch, "n_updates": n_updates, "mode": mode, "val_payoff": payoff, "val_followers_end": follow, "val_rotating_share": rotating})
+                     "batch": batch, "n_updates": n_updates, "mode": mode, "val_payoff": payoff, "val_followers_end": follow, "val_rotating_share": rotating,
+                     # Off the default only, so the 8 x 25 val files keep the Round 12 columns.
+                     **({} if network == "default" else {"network": network})})
         print(f"[{name}] validation {mode}: payoff {payoff:.1f}, Followers at the end {follow:.2f}, "
               f"rotating share {rotating:.3f}", flush=True)
     with open(out_dir / f"{name}_val.csv", "w", newline="") as handle:
@@ -926,8 +950,14 @@ def load_networks(path):
     return ({k: np.array(saved[f"policy_{k}"]) for k in keys}, {k: np.array(saved[f"critic_{k}"]) for k in keys})
 
 
-def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None, tag=None, detect_prob=1.0, detect_delay=0):
+def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None, tag=None, detect_prob=1.0, detect_delay=0,
+             network="default"):
     """Pick the cell's best trained run and play mode on VALIDATION, then play it on the eval runs.
+
+    Round 13 (step 2f): network = the eval worlds' network; the chosen run must
+    have been trained on it (its val rows record it; Round 11-12 rows have no
+    such column and count as 8 x 25), and the eval runs are then paired seed
+    for seed with that network's rule files (community_rules_ring10_eval_*).
 
     tag selects one learner setting (see ppo_prefix): only its runs are
     candidates, and its output and rows carry the tag.
@@ -975,11 +1005,13 @@ def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None, tag=None, de
     if trained_on != (detect_prob, detect_delay):
         raise ValueError(f"{best['run_name']} was trained on detect (p, delay) = {trained_on}, "
                          f"not {(detect_prob, detect_delay)}")
+    if best.get("network", "default") != network:
+        raise ValueError(f"{best['run_name']} was trained on network {best.get('network', 'default')!r}, not {network!r}")
     print(f"[eval {tag}] chosen on validation: {best['run_name']} {best['mode']} "
           f"(val payoff {float(best['val_payoff']):.1f}, best of {len(candidates)})", flush=True)
     rows = []
     for w in range(N_WORLDS):
-        world, seeds = world_and_seeds("eval", w, eval_runs)
+        world, seeds = world_and_seeds("eval", w, eval_runs, network=network)
         for run, seed in enumerate(seeds):
             # Fill `...`: the policy that plays this run: the chosen network,
             # greedy (rng None) or sampled with the run's rng([seed, 1]),
@@ -997,7 +1029,8 @@ def evaluate(v, intro_rate, flip_prob, out_dir=OUT, eval_runs=None, tag=None, de
                          "beta": BETA, "gamma": GAMMA, "L_day": L_DAY, "c": C, "v": v, "behavior": "v3",
                          "intro_rate": intro_rate, "flip_prob": flip_prob, "detect_prob": detect_prob,
                          "detect_delay": detect_delay, "signal": int(signal), "chosen_run": best["run_name"],
-                         "chosen_mode": best["mode"], **summary})
+                         "chosen_mode": best["mode"], **({} if network == "default" else {"network": network}),
+                         **summary})
     out_dir.mkdir(parents=True, exist_ok=True)
     with output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
@@ -1033,6 +1066,9 @@ def main():
     parser.add_argument("--detect-prob", type=float, default=1.0,
                         help="planner's signal (D7): share of infection episodes detected (setting II: 0.5)")
     parser.add_argument("--detect-delay", type=int, default=0, help="planner's signal (D7): delay in days (setting II: 2)")
+    parser.add_argument("--network", choices=sorted(NETWORKS), default="default",
+                        help="contact network of the worlds (Round 13 step 2f; default = 8 x 25); a non-default "
+                             "network adds _<network> to the tag")
     parser.add_argument("--tag", default=None,
                         help="name of a learner variant; required with the options above. A non-default detection "
                              "adds _p<100p>_lag<k> to it (as in the rule files)")
@@ -1046,31 +1082,35 @@ def main():
         parser.error("--runs, --updates and --batch change the budget or the runs; use them only with another --output-dir")
     detection = (args.detect_prob, args.detect_delay) != (1.0, 0)
     variant = ((args.entropy_coef, args.gae_lambda, args.start_prob) != (ENTROPY_COEF, GAE_LAMBDA, 0.5)
-               or args.entropy_anneal is not None or args.start_rule is not None or args.signal or detection)
+               or args.entropy_anneal is not None or args.start_rule is not None or args.signal or detection
+               or args.network != "default")
     if variant and args.tag is None:
         parser.error("--entropy-coef, --gae-lambda, --start-prob, --entropy-anneal, --start-rule, --signal and "
-                     "--detect-prob / --detect-delay need a --tag, so their runs never mix with S1-S14 runs")
+                     "--detect-prob / --detect-delay and --network need a --tag, so their runs never mix with S1-S14 runs")
     if args.start_rule is not None and args.start_prob != 0.5:
         parser.error("--start-rule and --start-prob both set the start; use one of them")
     if not (0.0 < args.detect_prob <= 1.0) or args.detect_delay < 0:
         parser.error("--detect-prob must be in (0, 1] and --detect-delay >= 0")
     if args.updates < 0:
         parser.error("--updates must be >= 0 (0 = save and score the start itself)")
+    if args.start_rule is not None and args.start_rule.startswith("e1_") and args.network != "default":
+        parser.error("an E1 start is built on the 8 x 25 n_star grid (D8); it is not defined on another network")
     if args.start_rule is not None:
         try:
             parse_start_rule(args.start_rule, args.signal, args.detect_prob, args.detect_delay)
         except ValueError as error:
             parser.error(str(error))
-    tag = detection_tag(args.tag, args.detect_prob, args.detect_delay) if args.tag is not None else None
+    tag = (detection_tag(network_tag(args.tag, args.network), args.detect_prob, args.detect_delay)
+           if args.tag is not None else None)
     if args.mode == "train":
         if args.lr is None:
             parser.error("train needs --lr")
         train(args.v, args.intro_rate, args.flip_prob, args.lr, args.seed_id, args.updates, args.batch,
               args.output_dir, args.runs, args.entropy_coef, args.gae_lambda, args.start_prob, tag,
-              args.entropy_anneal, args.start_rule, args.signal, args.detect_prob, args.detect_delay)
+              args.entropy_anneal, args.start_rule, args.signal, args.detect_prob, args.detect_delay, args.network)
     else:
         evaluate(args.v, args.intro_rate, args.flip_prob, args.output_dir, args.runs, tag, args.detect_prob,
-                 args.detect_delay)
+                 args.detect_delay, args.network)
 
 
 if __name__ == "__main__":

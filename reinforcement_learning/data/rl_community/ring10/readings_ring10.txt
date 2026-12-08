@@ -1,0 +1,56 @@
+Setting I gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000)
+Setting II gate: G1 8 of 8 cells complete (expect 8 of 8); G2 0 of 36000 pairing rows differ (expect 0 of 36000); G3 0 of 12000 runs with rule_never != random_ne (expect 0 of 12000)
+
+## Setting I: picks on validation, judged on eval (world-paired; mean [95% CI], worlds ahead / 20)
+
+| v/vdom | lam | old best (family) | E3 pick | new best | E3 - old best | CI | E3 - m1 | new - old |
+|---|---|---|---|---|---|---|---|---|
+| 0.50 | 0 | e1_m1_n4.30 (E1) | e3_m0.5_c1.00 | e1_m1_n4.30 | -289 [-492, -87], 5/20 | below | -207 [-387, -22], 7/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.025 | e1_m1_n4.30 (E1) | e3_m0.5_c0.50 | e1_m1_n4.30 | -160 [-291, -23], 6/20 | below | -120 [-252, +5], 8/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.05 | cases_m1 (m) | e3_m0.5_c0.50 | cases_m1 | -100 [-277, +80], 7/20 | covers | -100 [-277, +80], 7/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.1 | e1_m1_n4.30 (E1) | e3_m0.5_c0.50 | e1_m1_n4.30 | -124 [-262, +10], 8/20 | covers | -106 [-256, +31], 10/20 | +0 [+0, +0], 0/20 |
+| 0.75 | 0 | cases_m2 (m) | e3_m0.5_c1.25 | e3_m0.5_c1.25 | +208 [-41, +462], 12/20 | covers | +33 [-210, +292], 8/20 | +208 [-41, +462], 12/20 |
+| 0.75 | 0.025 | cases_m1 (m) | e3_m0.5_c1.25 | e3_m0.5_c1.25 | +89 [-133, +340], 10/20 | covers | +89 [-133, +340], 10/20 | +89 [-133, +340], 10/20 |
+| 0.75 | 0.05 | cases_m2 (m) | e3_m0.5_c1.25 | e3_m0.5_c1.25 | +347 [+101, +567], 15/20 | above | +116 [-120, +382], 12/20 | +347 [+101, +567], 15/20 |
+| 0.75 | 0.1 | cases_m1 (m) | e3_m0.5_c1.50 | e3_m0.5_c1.50 | +4 [-240, +243], 11/20 | covers | +4 [-240, +243], 11/20 | +4 [-240, +243], 11/20 |
+
+Setting I, E3 pick - old best: CI above 0 in 1, covering 0 in 5, below 0 in 2 of 8 cells (8 x 25, Round 12: 3 / 1 / 4).
+
+## Setting II: picks on validation, judged on eval (world-paired; mean [95% CI], worlds ahead / 20)
+
+| v/vdom | lam | old best (family) | E3 pick | new best | E3 - old best | CI | E3 - m1 | new - old |
+|---|---|---|---|---|---|---|---|---|
+| 0.50 | 0 | e1_m1_n1.70 (E1) | e3_m0.5_c0.50 | e1_m1_n1.70 | -88 [-296, +134], 8/20 | covers | -139 [-286, +5], 8/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.025 | e1_m1_n2.80 (E1) | e3_m0.5_c0.50 | e1_m1_n2.80 | -154 [-310, +13], 5/20 | covers | -160 [-307, -3], 6/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.05 | e1_m1_n2.80 (E1) | e3_m0.5_c0.75 | e1_m1_n2.80 | -65 [-195, +79], 9/20 | covers | -108 [-231, +27], 6/20 | +0 [+0, +0], 0/20 |
+| 0.50 | 0.1 | e1_m1_n2.80 (E1) | e3_m0.5_c0.75 | e1_m1_n2.80 | -120 [-194, -47], 5/20 | below | -98 [-194, +1], 7/20 | +0 [+0, +0], 0/20 |
+| 0.75 | 0 | cases_m1 (m) | e3_m0.5_c1.00 | e3_m0.5_c1.00 | -124 [-357, +116], 7/20 | covers | -124 [-357, +116], 7/20 | -124 [-357, +116], 7/20 |
+| 0.75 | 0.025 | cases_m1 (m) | e3_m0.5_c1.50 | e3_m0.5_c1.50 | -254 [-517, +8], 6/20 | covers | -254 [-517, +8], 6/20 | -254 [-517, +8], 6/20 |
+| 0.75 | 0.05 | cases_m1 (m) | e3_m0.5_c1.50 | e3_m0.5_c1.50 | -137 [-350, +65], 10/20 | covers | -137 [-350, +65], 10/20 | -137 [-350, +65], 10/20 |
+| 0.75 | 0.1 | cases_m1 (m) | e3_m0.5_c1.00 | e3_m0.5_c1.00 | -44 [-220, +126], 10/20 | covers | -44 [-220, +126], 10/20 | -44 [-220, +126], 10/20 |
+
+Setting II, E3 pick - old best: CI above 0 in 0, covering 0 in 7, below 0 in 1 of 8 cells (8 x 25, Round 12: 4 / 3 / 1).
+
+Replication reading (0.75 v_dom, settings I and II together): E3 pick - old best CI above 0 in 1 of 8 cells, below 0 in 0 -> E3 FAILS on the ring (holds: >= 5 above and none below; fails: <= 2 above; else partial).
+E3 picks on the ring: e3_m0.5_c0.50, e3_m0.5_c0.75, e3_m0.5_c1.00, e3_m0.5_c1.25, e3_m0.5_c1.50 (8 x 25: m 0.5 with c 0.5-1.5, once m 1 c 0.5).
+
+## Decomposition of E3 pick - old best on eval (run means, group units)
+
+| setting | v/vdom | lam | E3 pick - old best | d payoff | contact 2v dE | home c dA | infection -L dI |
+|---|---|---|---|---|---|---|---|
+| I | 0.50 | 0 | e3_m0.5_c1.00 - e1_m1_n4.30 | -289 | -73 | -7 | -209 |
+| I | 0.50 | 0.025 | e3_m0.5_c0.50 - e1_m1_n4.30 | -160 | -46 | -5 | -109 |
+| I | 0.50 | 0.05 | e3_m0.5_c0.50 - cases_m1 | -100 | -19 | -2 | -79 |
+| I | 0.50 | 0.1 | e3_m0.5_c0.50 - e1_m1_n4.30 | -124 | -37 | -5 | -81 |
+| I | 0.75 | 0 | e3_m0.5_c1.25 - cases_m2 | +208 | +19 | +1 | +187 |
+| I | 0.75 | 0.025 | e3_m0.5_c1.25 - cases_m1 | +89 | +43 | +9 | +37 |
+| I | 0.75 | 0.05 | e3_m0.5_c1.25 - cases_m2 | +347 | +34 | +3 | +310 |
+| I | 0.75 | 0.1 | e3_m0.5_c1.50 - cases_m1 | +4 | -16 | +10 | +10 |
+| II | 0.50 | 0 | e3_m0.5_c0.50 - e1_m1_n1.70 | -88 | -14 | -0 | -74 |
+| II | 0.50 | 0.025 | e3_m0.5_c0.50 - e1_m1_n2.80 | -154 | -41 | -3 | -109 |
+| II | 0.50 | 0.05 | e3_m0.5_c0.75 - e1_m1_n2.80 | -65 | -9 | +0 | -55 |
+| II | 0.50 | 0.1 | e3_m0.5_c0.75 - e1_m1_n2.80 | -120 | -34 | -2 | -84 |
+| II | 0.75 | 0 | e3_m0.5_c1.00 - cases_m1 | -124 | -22 | +3 | -104 |
+| II | 0.75 | 0.025 | e3_m0.5_c1.50 - cases_m1 | -254 | -66 | +2 | -191 |
+| II | 0.75 | 0.05 | e3_m0.5_c1.50 - cases_m1 | -137 | -28 | +5 | -115 |
+| II | 0.75 | 0.1 | e3_m0.5_c1.00 - cases_m1 | -44 | -29 | +6 | -21 |

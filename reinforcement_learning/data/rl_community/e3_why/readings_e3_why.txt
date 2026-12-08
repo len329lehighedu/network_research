@@ -1,0 +1,461 @@
+log: hashes unchanged; chain end line present
+
+=== v07125_lam0100_setI: setting I, lambda 0.1, E3 pick (m 0.5, c 1.25): rotate iff O >= 0.5 + 1.25 N
+  data: 3984 states, 500 runs with states; checks PASS
+  N terciles (fixed before the forced runs): q1 1.240, q2 1.960; states low / middle / high [1371, 1287, 1326]
+  Effects of one rotation day (rotate - wait), world-bootstrap 95% CI:
+    low N (all states): 1371 states in 20 worlds, mean N 0.70, E3 waits in 48%
+      k infected person-days saved, 14 days               +0.57 [   +0.31,    +0.85]
+      k infected person-days saved, to day 120            +0.20 [   -0.86,    +1.37]
+      others' infected person-days saved, 14 days         +0.08 [   -0.09,    +0.27]
+      others' infected person-days saved, to day 120      +1.55 [   -1.80,    +5.29]
+      group payoff gained (rotate - wait)                +28.47 [  -31.03,   +97.37]
+      k contacts lost, days d..d+13 (per person)         +26.38 [  +20.57,   +32.44]
+      k Followers spent at d+14                           +0.41 [   +0.25,    +0.58]
+    middle N (all states): 1287 states in 20 worlds, mean N 1.62, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.31 [   +0.04,    +0.55]
+      k infected person-days saved, to day 120            -1.75 [   -3.02,    -0.55]
+      others' infected person-days saved, 14 days         -0.17 [   -0.47,    +0.16]
+      others' infected person-days saved, to day 120      -6.88 [  -12.48,    -1.64]
+      group payoff gained (rotate - wait)               -136.37 [ -223.15,   -50.45]
+      k contacts lost, days d..d+13 (per person)         +24.44 [  +16.64,   +32.18]
+      k Followers spent at d+14                           +0.39 [   +0.14,    +0.64]
+    high N (all states): 1326 states in 20 worlds, mean N 2.59, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.01 [   -0.15,    +0.18]
+      k infected person-days saved, to day 120            -1.29 [   -3.30,    +0.76]
+      others' infected person-days saved, 14 days         -0.17 [   -0.58,    +0.19]
+      others' infected person-days saved, to day 120      -7.91 [  -15.85,    -0.55]
+      group payoff gained (rotate - wait)               -153.04 [ -293.39,   -15.64]
+      k contacts lost, days d..d+13 (per person)         +10.35 [   +3.29,   +17.73]
+      k Followers spent at d+14                           +0.13 [   -0.12,    +0.36]
+  FIXED READING: k infected person-days saved to day 120, low N - high N (world-paired):
+       +1.49 [   -0.95,    +3.92], low ahead in 12/20 worlds -> not shown (CI not above 0)
+  Beside it (not the fixed reading), low N - high N, world-paired:
+      k infected person-days saved, 14 days               +0.56 [   +0.27,    +0.87], low ahead 18/20
+      others' infected person-days saved, 14 days         +0.25 [   -0.16,    +0.69], low ahead 10/20
+      others' infected person-days saved, to day 120      +9.46 [   +2.01,   +17.01], low ahead 15/20
+      group payoff gained (rotate - wait)               +181.51 [  +42.96,  +317.84], low ahead 14/20
+      k contacts lost, days d..d+13 (per person)         +16.03 [   +6.41,   +25.29], low ahead 15/20
+      k Followers spent at d+14                           +0.28 [   -0.02,    +0.61], low ahead 14/20
+  O = 1 only:
+    low N: 863 states in 20 worlds, mean N 0.69, E3 waits in 74%
+      k infected person-days saved, 14 days               +0.52 [   +0.16,    +0.89]
+      k infected person-days saved, to day 120            +0.26 [   -0.86,    +1.52]
+      others' infected person-days saved, 14 days         +0.09 [   -0.07,    +0.27]
+      others' infected person-days saved, to day 120      +0.06 [   -3.30,    +3.66]
+      group payoff gained (rotate - wait)                 -2.28 [  -61.36,   +63.60]
+      k contacts lost, days d..d+13 (per person)         +33.67 [  +28.09,   +39.24]
+      k Followers spent at d+14                           +0.54 [   +0.36,    +0.73]
+    middle N: 823 states in 20 worlds, mean N 1.63, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.33 [   +0.07,    +0.59]
+      k infected person-days saved, to day 120            -1.81 [   -3.15,    -0.46]
+      others' infected person-days saved, 14 days         +0.16 [   -0.29,    +0.70]
+      others' infected person-days saved, to day 120      -2.04 [   -7.61,    +3.02]
+      group payoff gained (rotate - wait)                -62.95 [ -153.64,   +23.27]
+      k contacts lost, days d..d+13 (per person)         +29.09 [  +18.46,   +39.66]
+      k Followers spent at d+14                           +0.52 [   +0.21,    +0.82]
+    high N: 928 states in 20 worlds, mean N 2.60, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.13 [   -0.07,    +0.36]
+      k infected person-days saved, to day 120            -1.05 [   -3.36,    +1.29]
+      others' infected person-days saved, 14 days         -0.21 [   -0.62,    +0.17]
+      others' infected person-days saved, to day 120      -6.46 [  -13.17,    +0.11]
+      group payoff gained (rotate - wait)               -128.64 [ -265.83,    +7.82]
+      k contacts lost, days d..d+13 (per person)          +8.74 [   +0.06,   +17.32]
+      k Followers spent at d+14                           +0.10 [   -0.16,    +0.34]
+    k saved to day 120, low - high:    +1.32 [   -1.53,    +4.18], low ahead 11/20
+  O = 2 only:
+    low N: 508 states in 20 worlds, mean N 0.72, E3 waits in 5%
+      k infected person-days saved, 14 days               +0.65 [   +0.27,    +1.07]
+      k infected person-days saved, to day 120            +0.33 [   -1.42,    +2.20]
+      others' infected person-days saved, 14 days         +0.01 [   -0.52,    +0.53]
+      others' infected person-days saved, to day 120      +4.93 [   -0.84,   +11.20]
+      group payoff gained (rotate - wait)                +97.46 [   -6.66,  +213.14]
+      k contacts lost, days d..d+13 (per person)         +15.09 [   +4.13,   +25.58]
+      k Followers spent at d+14                           +0.16 [   -0.07,    +0.40]
+    middle N: 464 states in 20 worlds, mean N 1.59, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.30 [   -0.16,    +0.78]
+      k infected person-days saved, to day 120            -1.78 [   -4.51,    +0.90]
+      others' infected person-days saved, 14 days         -0.70 [   -1.08,    -0.33]
+      others' infected person-days saved, to day 120     -15.52 [  -24.48,    -7.32]
+      group payoff gained (rotate - wait)               -268.27 [ -424.31,  -124.91]
+      k contacts lost, days d..d+13 (per person)         +15.43 [   +4.41,   +26.19]
+      k Followers spent at d+14                           +0.25 [   -0.18,    +0.71]
+    high N: 398 states in 20 worlds, mean N 2.56, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.19 [   -0.50,    +0.11]
+      k infected person-days saved, to day 120            -1.26 [   -4.75,    +2.30]
+      others' infected person-days saved, 14 days         -0.09 [   -0.77,    +0.62]
+      others' infected person-days saved, to day 120     -10.67 [  -25.62,    +3.08]
+      group payoff gained (rotate - wait)               -187.92 [ -432.19,   +41.73]
+      k contacts lost, days d..d+13 (per person)          +9.70 [   -8.76,   +26.66]
+      k Followers spent at d+14                           +0.12 [   -0.45,    +0.64]
+    k saved to day 120, low - high:    +1.59 [   -2.07,    +5.16], low ahead 13/20
+  Where E3 waits only (the D13-7 subset):
+    low N: 664 states in 20 worlds, mean N 0.90, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.36 [   -0.03,    +0.78]
+      k infected person-days saved, to day 120            +0.14 [   -1.26,    +1.59]
+      others' infected person-days saved, 14 days         -0.02 [   -0.24,    +0.24]
+      others' infected person-days saved, to day 120      -1.53 [   -4.96,    +1.83]
+      group payoff gained (rotate - wait)                -34.44 [ -101.13,   +28.95]
+      k contacts lost, days d..d+13 (per person)         +39.18 [  +32.34,   +45.92]
+      k Followers spent at d+14                           +0.51 [   +0.24,    +0.79]
+    middle N: 1287 states in 20 worlds, mean N 1.62, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.31 [   +0.04,    +0.55]
+      k infected person-days saved, to day 120            -1.75 [   -3.02,    -0.55]
+      others' infected person-days saved, 14 days         -0.17 [   -0.47,    +0.16]
+      others' infected person-days saved, to day 120      -6.88 [  -12.48,    -1.64]
+      group payoff gained (rotate - wait)               -136.37 [ -223.15,   -50.45]
+      k contacts lost, days d..d+13 (per person)         +24.44 [  +16.64,   +32.18]
+      k Followers spent at d+14                           +0.39 [   +0.14,    +0.64]
+    high N: 1326 states in 20 worlds, mean N 2.59, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.01 [   -0.15,    +0.18]
+      k infected person-days saved, to day 120            -1.29 [   -3.30,    +0.76]
+      others' infected person-days saved, 14 days         -0.17 [   -0.58,    +0.19]
+      others' infected person-days saved, to day 120      -7.91 [  -15.85,    -0.55]
+      group payoff gained (rotate - wait)               -153.04 [ -293.39,   -15.64]
+      k contacts lost, days d..d+13 (per person)         +10.35 [   +3.29,   +17.73]
+      k Followers spent at d+14                           +0.13 [   -0.12,    +0.36]
+
+=== v07125_lam0000_setI: setting I, lambda 0.0, E3 pick (m 0.5, c 0.75): rotate iff O >= 0.5 + 0.75 N
+  data: 3774 states, 500 runs with states; checks PASS
+  N terciles (fixed before the forced runs): q1 1.280, q2 2.040; states low / middle / high [1311, 1233, 1230]
+  Effects of one rotation day (rotate - wait), world-bootstrap 95% CI:
+    low N (all states): 1311 states in 20 worlds, mean N 0.74, E3 waits in 38%
+      k infected person-days saved, 14 days               +0.81 [   +0.49,    +1.16]
+      k infected person-days saved, to day 120            +2.60 [   +0.74,    +4.70]
+      others' infected person-days saved, 14 days         +0.19 [   -0.09,    +0.50]
+      others' infected person-days saved, to day 120      +1.24 [   -3.95,    +6.62]
+      group payoff gained (rotate - wait)                +55.02 [  -36.50,  +149.71]
+      k contacts lost, days d..d+13 (per person)         +16.05 [  +10.43,   +21.42]
+      k Followers spent at d+14                           +0.30 [   +0.14,    +0.50]
+    middle N (all states): 1233 states in 20 worlds, mean N 1.68, E3 waits in 70%
+      k infected person-days saved, 14 days               +0.42 [   +0.13,    +0.68]
+      k infected person-days saved, to day 120            -0.73 [   -1.81,    +0.36]
+      others' infected person-days saved, 14 days         -0.35 [   -0.68,    -0.04]
+      others' infected person-days saved, to day 120     -10.96 [  -17.82,    -4.31]
+      group payoff gained (rotate - wait)               -177.54 [ -289.73,   -73.29]
+      k contacts lost, days d..d+13 (per person)         +28.80 [  +22.03,   +35.25]
+      k Followers spent at d+14                           +0.31 [   +0.13,    +0.49]
+    high N (all states): 1230 states in 20 worlds, mean N 2.62, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.08 [   -0.29,    +0.12]
+      k infected person-days saved, to day 120            -6.19 [   -8.72,    -3.75]
+      others' infected person-days saved, 14 days         -0.66 [   -1.10,    -0.21]
+      others' infected person-days saved, to day 120     -27.97 [  -40.79,   -14.91]
+      group payoff gained (rotate - wait)               -506.74 [ -725.68,  -292.21]
+      k contacts lost, days d..d+13 (per person)         +13.00 [   +5.54,   +20.15]
+      k Followers spent at d+14                           +0.09 [   -0.11,    +0.32]
+  FIXED READING: k infected person-days saved to day 120, low N - high N (world-paired):
+       +8.79 [   +6.04,   +11.79], low ahead in 19/20 worlds -> benefit FALLS with N
+  Beside it (not the fixed reading), low N - high N, world-paired:
+      k infected person-days saved, 14 days               +0.89 [   +0.58,    +1.21], low ahead 18/20
+      others' infected person-days saved, 14 days         +0.85 [   +0.26,    +1.49], low ahead 13/20
+      others' infected person-days saved, to day 120     +29.21 [  +14.39,   +44.06], low ahead 16/20
+      group payoff gained (rotate - wait)               +561.76 [ +314.85,  +817.43], low ahead 17/20
+      k contacts lost, days d..d+13 (per person)          +3.05 [   -6.32,   +12.57], low ahead 11/20
+      k Followers spent at d+14                           +0.21 [   -0.07,    +0.48], low ahead 14/20
+  O = 1 only:
+    low N: 843 states in 20 worlds, mean N 0.73, E3 waits in 59%
+      k infected person-days saved, 14 days               +0.44 [   +0.19,    +0.69]
+      k infected person-days saved, to day 120            +1.30 [   -0.49,    +3.32]
+      others' infected person-days saved, 14 days         +0.07 [   -0.25,    +0.37]
+      others' infected person-days saved, to day 120      -0.98 [   -6.17,    +4.20]
+      group payoff gained (rotate - wait)                 +2.88 [  -87.16,   +96.22]
+      k contacts lost, days d..d+13 (per person)         +29.13 [  +24.40,   +33.81]
+      k Followers spent at d+14                           +0.35 [   +0.13,    +0.60]
+    middle N: 838 states in 20 worlds, mean N 1.68, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.28 [   -0.01,    +0.54]
+      k infected person-days saved, to day 120            -2.59 [   -4.39,    -0.94]
+      others' infected person-days saved, 14 days         -0.21 [   -0.55,    +0.14]
+      others' infected person-days saved, to day 120     -14.47 [  -24.68,    -4.96]
+      group payoff gained (rotate - wait)               -249.37 [ -412.78,  -100.32]
+      k contacts lost, days d..d+13 (per person)         +35.54 [  +28.44,   +42.97]
+      k Followers spent at d+14                           +0.53 [   +0.30,    +0.77]
+    high N: 889 states in 20 worlds, mean N 2.65, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.10 [   -0.26,    +0.06]
+      k infected person-days saved, to day 120            -6.51 [   -8.90,    -4.24]
+      others' infected person-days saved, 14 days         -0.51 [   -0.88,    -0.13]
+      others' infected person-days saved, to day 120     -24.83 [  -37.24,   -12.74]
+      group payoff gained (rotate - wait)               -474.64 [ -686.38,  -270.97]
+      k contacts lost, days d..d+13 (per person)         +16.15 [   +8.41,   +23.51]
+      k Followers spent at d+14                           +0.04 [   -0.24,    +0.34]
+    k saved to day 120, low - high:    +7.81 [   +5.02,   +10.70], low ahead 18/20
+  O = 2 only:
+    low N: 468 states in 20 worlds, mean N 0.76, E3 waits in 0%
+      k infected person-days saved, 14 days               +1.54 [   +0.85,    +2.33]
+      k infected person-days saved, to day 120            +4.85 [   +2.03,    +8.12]
+      others' infected person-days saved, 14 days         +0.43 [   -0.17,    +1.12]
+      others' infected person-days saved, to day 120      +4.81 [   -7.27,   +16.72]
+      group payoff gained (rotate - wait)               +141.91 [  -52.10,  +336.00]
+      k contacts lost, days d..d+13 (per person)          -8.62 [  -23.35,    +5.15]
+      k Followers spent at d+14                           +0.22 [   -0.16,    +0.53]
+    middle N: 395 states in 20 worlds, mean N 1.68, E3 waits in 6%
+      k infected person-days saved, 14 days               +0.71 [   +0.19,    +1.28]
+      k infected person-days saved, to day 120            +2.54 [   +0.28,    +4.97]
+      others' infected person-days saved, 14 days         -0.62 [   -1.18,    -0.05]
+      others' infected person-days saved, to day 120      -2.41 [  -11.31,    +5.65]
+      group payoff gained (rotate - wait)                -19.48 [ -160.65,  +116.55]
+      k contacts lost, days d..d+13 (per person)         +15.15 [   +0.58,   +28.81]
+      k Followers spent at d+14                           -0.24 [   -0.64,    +0.11]
+    high N: 341 states in 20 worlds, mean N 2.54, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.03 [   -0.82,    +0.85]
+      k infected person-days saved, to day 120            -6.69 [  -12.07,    -1.56]
+      others' infected person-days saved, 14 days         -0.93 [   -1.89,    -0.00]
+      others' infected person-days saved, to day 120     -37.62 [  -57.94,   -16.06]
+      group payoff gained (rotate - wait)               -639.70 [ -965.44,  -305.96]
+      k contacts lost, days d..d+13 (per person)          +7.65 [   -7.09,   +22.84]
+      k Followers spent at d+14                           -0.14 [   -0.81,    +0.54]
+    k saved to day 120, low - high:   +11.55 [   +6.43,   +17.04], low ahead 18/20
+  Where E3 waits only (the D13-7 subset):
+    low N: 494 states in 20 worlds, mean N 1.02, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.41 [   +0.13,    +0.71]
+      k infected person-days saved, to day 120            +0.64 [   -1.24,    +2.80]
+      others' infected person-days saved, 14 days         -0.15 [   -0.58,    +0.23]
+      others' infected person-days saved, to day 120      -5.14 [  -12.92,    +2.18]
+      group payoff gained (rotate - wait)                -70.03 [ -194.36,   +53.88]
+      k contacts lost, days d..d+13 (per person)         +37.64 [  +30.80,   +44.42]
+      k Followers spent at d+14                           +0.40 [   +0.07,    +0.75]
+    middle N: 861 states in 20 worlds, mean N 1.69, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.26 [   -0.03,    +0.51]
+      k infected person-days saved, to day 120            -2.68 [   -4.46,    -1.01]
+      others' infected person-days saved, 14 days         -0.24 [   -0.57,    +0.10]
+      others' infected person-days saved, to day 120     -14.87 [  -24.80,    -5.42]
+      group payoff gained (rotate - wait)               -254.76 [ -414.51,  -108.67]
+      k contacts lost, days d..d+13 (per person)         +35.55 [  +28.37,   +43.07]
+      k Followers spent at d+14                           +0.55 [   +0.32,    +0.78]
+    high N: 1230 states in 20 worlds, mean N 2.62, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.08 [   -0.29,    +0.12]
+      k infected person-days saved, to day 120            -6.19 [   -8.72,    -3.75]
+      others' infected person-days saved, 14 days         -0.66 [   -1.10,    -0.21]
+      others' infected person-days saved, to day 120     -27.97 [  -40.79,   -14.91]
+      group payoff gained (rotate - wait)               -506.74 [ -725.68,  -292.21]
+      k contacts lost, days d..d+13 (per person)         +13.00 [   +5.54,   +20.15]
+      k Followers spent at d+14                           +0.09 [   -0.11,    +0.32]
+
+=== v07125_lam0100_setII: setting II, lambda 0.1, E3 pick (m 1, c 0.5): rotate iff O >= 1 + 0.5 N
+  data: 3914 states, 500 runs with states; checks PASS
+  N terciles (fixed before the forced runs): q1 0.480, q2 1.000; states low / middle / high [1313, 1321, 1280]
+  Effects of one rotation day (rotate - wait), world-bootstrap 95% CI:
+    low N (all states): 1313 states in 20 worlds, mean N 0.25, E3 waits in 58%
+      k infected person-days saved, 14 days               +0.63 [   +0.36,    +0.91]
+      k infected person-days saved, to day 120            +0.40 [   -0.64,    +1.44]
+      others' infected person-days saved, 14 days         -0.35 [   -0.67,    -0.04]
+      others' infected person-days saved, to day 120      -1.68 [   -4.45,    +1.27]
+      group payoff gained (rotate - wait)                -31.65 [  -80.58,   +19.40]
+      k contacts lost, days d..d+13 (per person)         +33.15 [  +26.57,   +39.48]
+      k Followers spent at d+14                           +0.45 [   +0.25,    +0.64]
+    middle N (all states): 1321 states in 20 worlds, mean N 0.75, E3 waits in 77%
+      k infected person-days saved, 14 days               +0.25 [   +0.03,    +0.47]
+      k infected person-days saved, to day 120            -0.34 [   -1.84,    +1.04]
+      others' infected person-days saved, 14 days         -0.42 [   -0.81,    -0.02]
+      others' infected person-days saved, to day 120      -5.18 [   -8.84,    -1.41]
+      group payoff gained (rotate - wait)                -78.98 [ -138.34,   -25.55]
+      k contacts lost, days d..d+13 (per person)         +33.22 [  +22.81,   +44.53]
+      k Followers spent at d+14                           +0.36 [   +0.21,    +0.52]
+    high N (all states): 1280 states in 20 worlds, mean N 1.47, E3 waits in 83%
+      k infected person-days saved, 14 days               +0.07 [   -0.14,    +0.30]
+      k infected person-days saved, to day 120            -2.46 [   -4.48,    -0.59]
+      others' infected person-days saved, 14 days         +0.18 [   -0.07,    +0.42]
+      others' infected person-days saved, to day 120      -3.41 [   -9.85,    +2.54]
+      group payoff gained (rotate - wait)                -73.71 [ -186.17,   +36.04]
+      k contacts lost, days d..d+13 (per person)         +25.05 [  +16.24,   +33.08]
+      k Followers spent at d+14                           +0.31 [   +0.10,    +0.50]
+  FIXED READING: k infected person-days saved to day 120, low N - high N (world-paired):
+       +2.86 [   +0.62,    +5.23], low ahead in 15/20 worlds -> benefit FALLS with N
+  Beside it (not the fixed reading), low N - high N, world-paired:
+      k infected person-days saved, 14 days               +0.56 [   +0.18,    +0.93], low ahead 15/20
+      others' infected person-days saved, 14 days         -0.53 [   -0.92,    -0.16], low ahead 7/20
+      others' infected person-days saved, to day 120      +1.74 [   -5.25,    +9.20], low ahead 10/20
+      group payoff gained (rotate - wait)                +42.06 [  -78.67,  +167.25], low ahead 10/20
+      k contacts lost, days d..d+13 (per person)          +8.10 [   -2.36,   +18.91], low ahead 12/20
+      k Followers spent at d+14                           +0.14 [   -0.10,    +0.39], low ahead 11/20
+  O = 1 only:
+    low N: 989 states in 20 worlds, mean N 0.25, E3 waits in 77%
+      k infected person-days saved, 14 days               +0.54 [   +0.20,    +0.89]
+      k infected person-days saved, to day 120            -0.77 [   -1.94,    +0.41]
+      others' infected person-days saved, 14 days         -0.27 [   -0.60,    +0.07]
+      others' infected person-days saved, to day 120      -3.36 [   -6.50,    -0.32]
+      group payoff gained (rotate - wait)                -77.99 [ -139.73,   -18.08]
+      k contacts lost, days d..d+13 (per person)         +36.92 [  +29.87,   +43.82]
+      k Followers spent at d+14                           +0.39 [   +0.17,    +0.61]
+    middle N: 1022 states in 20 worlds, mean N 0.76, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.16 [   -0.11,    +0.45]
+      k infected person-days saved, to day 120            -1.61 [   -2.85,    -0.30]
+      others' infected person-days saved, 14 days         -0.54 [   -0.93,    -0.15]
+      others' infected person-days saved, to day 120      -6.98 [  -11.07,    -3.16]
+      group payoff gained (rotate - wait)               -124.50 [ -194.85,   -61.53]
+      k contacts lost, days d..d+13 (per person)         +41.61 [  +30.20,   +55.09]
+      k Followers spent at d+14                           +0.32 [   +0.14,    +0.51]
+    high N: 1043 states in 20 worlds, mean N 1.47, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.09 [   -0.12,    +0.30]
+      k infected person-days saved, to day 120            -3.21 [   -5.23,    -1.27]
+      others' infected person-days saved, 14 days         +0.21 [   -0.11,    +0.53]
+      others' infected person-days saved, to day 120      -4.62 [  -12.17,    +2.20]
+      group payoff gained (rotate - wait)                -97.59 [ -229.12,   +26.51]
+      k contacts lost, days d..d+13 (per person)         +28.54 [  +18.88,   +37.77]
+      k Followers spent at d+14                           +0.30 [   +0.07,    +0.51]
+    k saved to day 120, low - high:    +2.44 [   -0.06,    +5.05], low ahead 12/20
+  O = 2 only:
+    low N: 324 states in 20 worlds, mean N 0.23, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.96 [   +0.49,    +1.49]
+      k infected person-days saved, to day 120            +3.68 [   +0.46,    +6.69]
+      others' infected person-days saved, 14 days         -0.58 [   -1.06,    -0.14]
+      others' infected person-days saved, to day 120      +1.95 [   -3.27,    +7.57]
+      group payoff gained (rotate - wait)                +83.46 [   -6.52,  +183.30]
+      k contacts lost, days d..d+13 (per person)         +20.95 [   +9.53,   +31.54]
+      k Followers spent at d+14                           +0.63 [   +0.20,    +1.08]
+    middle N: 299 states in 20 worlds, mean N 0.74, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.61 [   +0.01,    +1.27]
+      k infected person-days saved, to day 120            +4.50 [   +0.75,    +8.30]
+      others' infected person-days saved, 14 days         -0.01 [   -0.70,    +0.69]
+      others' infected person-days saved, to day 120      +2.57 [   -5.25,   +10.42]
+      group payoff gained (rotate - wait)               +108.80 [  -13.16,  +231.02]
+      k contacts lost, days d..d+13 (per person)          +3.01 [  -12.09,   +17.66]
+      k Followers spent at d+14                           +0.50 [   +0.14,    +0.90]
+    high N: 237 states in 20 worlds, mean N 1.46, E3 waits in 9%
+      k infected person-days saved, 14 days               -0.09 [   -0.73,    +0.53]
+      k infected person-days saved, to day 120            +0.21 [   -3.23,    +3.74]
+      others' infected person-days saved, 14 days         +0.16 [   -0.36,    +0.78]
+      others' infected person-days saved, to day 120      -2.13 [  -17.59,   +10.41]
+      group payoff gained (rotate - wait)                -44.12 [ -284.56,  +156.06]
+      k contacts lost, days d..d+13 (per person)         +13.98 [   -5.79,   +31.39]
+      k Followers spent at d+14                           +0.20 [   -0.26,    +0.68]
+    k saved to day 120, low - high:    +3.47 [   -0.81,    +7.80], low ahead 12/20
+  Where E3 waits only (the D13-7 subset):
+    low N: 758 states in 20 worlds, mean N 0.33, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.45 [   +0.14,    +0.79]
+      k infected person-days saved, to day 120            -1.12 [   -2.39,    +0.11]
+      others' infected person-days saved, 14 days         -0.24 [   -0.64,    +0.17]
+      others' infected person-days saved, to day 120      -5.40 [   -9.78,    -0.98]
+      group payoff gained (rotate - wait)               -112.86 [ -196.25,   -29.03]
+      k contacts lost, days d..d+13 (per person)         +38.42 [  +30.05,   +47.23]
+      k Followers spent at d+14                           +0.31 [   +0.09,    +0.52]
+    middle N: 1022 states in 20 worlds, mean N 0.76, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.16 [   -0.11,    +0.45]
+      k infected person-days saved, to day 120            -1.61 [   -2.85,    -0.30]
+      others' infected person-days saved, 14 days         -0.54 [   -0.93,    -0.15]
+      others' infected person-days saved, to day 120      -6.98 [  -11.07,    -3.16]
+      group payoff gained (rotate - wait)               -124.50 [ -194.85,   -61.53]
+      k contacts lost, days d..d+13 (per person)         +41.61 [  +30.20,   +55.09]
+      k Followers spent at d+14                           +0.32 [   +0.14,    +0.51]
+    high N: 1064 states in 20 worlds, mean N 1.49, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.07 [   -0.13,    +0.28]
+      k infected person-days saved, to day 120            -3.43 [   -5.49,    -1.51]
+      others' infected person-days saved, 14 days         +0.21 [   -0.11,    +0.52]
+      others' infected person-days saved, to day 120      -4.22 [  -11.57,    +2.35]
+      group payoff gained (rotate - wait)                -95.91 [ -224.11,   +23.70]
+      k contacts lost, days d..d+13 (per person)         +28.96 [  +19.28,   +38.04]
+      k Followers spent at d+14                           +0.31 [   +0.08,    +0.52]
+
+=== v07125_lam0000_setII: setting II, lambda 0.0, E3 pick (m 0.5, c 0.75): rotate iff O >= 0.5 + 0.75 N
+  data: 3586 states, 500 runs with states; checks PASS
+  N terciles (fixed before the forced runs): q1 0.520, q2 1.000; states low / middle / high [1232, 1174, 1180]
+  Effects of one rotation day (rotate - wait), world-bootstrap 95% CI:
+    low N (all states): 1232 states in 20 worlds, mean N 0.25, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.45 [   +0.28,    +0.62]
+      k infected person-days saved, to day 120            +2.96 [   +1.47,    +4.42]
+      others' infected person-days saved, 14 days         -0.03 [   -0.35,    +0.27]
+      others' infected person-days saved, to day 120      +4.63 [   -2.45,   +10.73]
+      group payoff gained (rotate - wait)               +109.81 [   +5.20,  +203.70]
+      k contacts lost, days d..d+13 (per person)         +16.64 [  +10.30,   +23.12]
+      k Followers spent at d+14                           +0.28 [   +0.09,    +0.47]
+    middle N (all states): 1174 states in 20 worlds, mean N 0.77, E3 waits in 56%
+      k infected person-days saved, 14 days               +0.28 [   +0.05,    +0.51]
+      k infected person-days saved, to day 120            +0.59 [   -0.75,    +2.00]
+      others' infected person-days saved, 14 days         -0.06 [   -0.29,    +0.17]
+      others' infected person-days saved, to day 120      +4.23 [   -3.15,   +12.52]
+      group payoff gained (rotate - wait)                +64.34 [  -51.39,  +189.24]
+      k contacts lost, days d..d+13 (per person)         +18.17 [  +13.62,   +22.47]
+      k Followers spent at d+14                           +0.42 [   +0.19,    +0.65]
+    high N (all states): 1180 states in 20 worlds, mean N 1.47, E3 waits in 84%
+      k infected person-days saved, 14 days               -0.22 [   -0.48,    +0.03]
+      k infected person-days saved, to day 120            -3.28 [   -4.58,    -2.01]
+      others' infected person-days saved, 14 days         +0.15 [   -0.19,    +0.50]
+      others' infected person-days saved, to day 120     -13.48 [  -19.97,    -6.95]
+      group payoff gained (rotate - wait)               -250.56 [ -348.10,  -153.33]
+      k contacts lost, days d..d+13 (per person)         +29.28 [  +22.14,   +35.92]
+      k Followers spent at d+14                           +0.36 [   +0.11,    +0.60]
+  FIXED READING: k infected person-days saved to day 120, low N - high N (world-paired):
+       +6.24 [   +3.91,    +8.46], low ahead in 18/20 worlds -> benefit FALLS with N
+  Beside it (not the fixed reading), low N - high N, world-paired:
+      k infected person-days saved, 14 days               +0.67 [   +0.33,    +1.03], low ahead 16/20
+      others' infected person-days saved, 14 days         -0.19 [   -0.67,    +0.30], low ahead 9/20
+      others' infected person-days saved, to day 120     +18.11 [   +7.05,   +28.17], low ahead 16/20
+      group payoff gained (rotate - wait)               +360.37 [ +200.61,  +506.76], low ahead 16/20
+      k contacts lost, days d..d+13 (per person)         -12.64 [  -22.94,    -0.93], low ahead 6/20
+      k Followers spent at d+14                           -0.08 [   -0.36,    +0.21], low ahead 8/20
+  O = 1 only:
+    low N: 925 states in 20 worlds, mean N 0.26, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.53 [   +0.31,    +0.78]
+      k infected person-days saved, to day 120            +3.16 [   +1.56,    +4.77]
+      others' infected person-days saved, 14 days         -0.10 [   -0.49,    +0.26]
+      others' infected person-days saved, to day 120      +2.69 [   -4.87,    +9.56]
+      group payoff gained (rotate - wait)                +83.85 [  -28.66,  +187.56]
+      k contacts lost, days d..d+13 (per person)         +21.71 [  +14.22,   +29.41]
+      k Followers spent at d+14                           +0.31 [   +0.10,    +0.50]
+    middle N: 914 states in 20 worlds, mean N 0.77, E3 waits in 72%
+      k infected person-days saved, 14 days               +0.31 [   +0.07,    +0.55]
+      k infected person-days saved, to day 120            -1.01 [   -2.51,    +0.71]
+      others' infected person-days saved, 14 days         -0.26 [   -0.68,    +0.15]
+      others' infected person-days saved, to day 120      -2.16 [  -10.72,    +7.01]
+      group payoff gained (rotate - wait)                -54.78 [ -190.02,   +84.54]
+      k contacts lost, days d..d+13 (per person)         +21.45 [  +15.75,   +26.88]
+      k Followers spent at d+14                           +0.42 [   +0.18,    +0.67]
+    high N: 971 states in 20 worlds, mean N 1.47, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.36 [   -0.59,    -0.13]
+      k infected person-days saved, to day 120            -3.95 [   -5.55,    -2.46]
+      others' infected person-days saved, 14 days         +0.21 [   -0.16,    +0.57]
+      others' infected person-days saved, to day 120     -16.79 [  -25.06,    -8.35]
+      group payoff gained (rotate - wait)               -312.81 [ -442.22,  -184.19]
+      k contacts lost, days d..d+13 (per person)         +32.96 [  +26.70,   +39.07]
+      k Followers spent at d+14                           +0.41 [   +0.15,    +0.68]
+    k saved to day 120, low - high:    +7.12 [   +4.76,    +9.52], low ahead 19/20
+  O = 2 only:
+    low N: 307 states in 20 worlds, mean N 0.22, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.18 [   -0.24,    +0.64]
+      k infected person-days saved, to day 120            +1.74 [   -1.74,    +5.03]
+      others' infected person-days saved, 14 days         +0.13 [   -0.23,    +0.51]
+      others' infected person-days saved, to day 120     +10.37 [   +1.91,   +18.73]
+      group payoff gained (rotate - wait)               +178.41 [  +51.81,  +299.66]
+      k contacts lost, days d..d+13 (per person)          +1.38 [  -10.82,   +12.95]
+      k Followers spent at d+14                           +0.29 [   -0.00,    +0.59]
+    middle N: 260 states in 20 worlds, mean N 0.75, E3 waits in 0%
+      k infected person-days saved, 14 days               +0.23 [   -0.23,    +0.76]
+      k infected person-days saved, to day 120            +5.48 [   +2.32,    +9.10]
+      others' infected person-days saved, 14 days         +0.59 [   -0.23,    +1.40]
+      others' infected person-days saved, to day 120     +24.06 [  +11.63,   +36.16]
+      group payoff gained (rotate - wait)               +431.96 [ +226.71,  +637.21]
+      k contacts lost, days d..d+13 (per person)          +5.77 [   -6.29,   +17.39]
+      k Followers spent at d+14                           +0.41 [   +0.01,    +0.81]
+    high N: 209 states in 20 worlds, mean N 1.45, E3 waits in 10%
+      k infected person-days saved, 14 days               +0.45 [   -0.40,    +1.24]
+      k infected person-days saved, to day 120            -0.70 [   -5.25,    +3.82]
+      others' infected person-days saved, 14 days         -0.33 [   -1.39,    +0.69]
+      others' infected person-days saved, to day 120      +3.05 [  -21.95,   +30.63]
+      group payoff gained (rotate - wait)                +55.70 [ -344.27,  +494.75]
+      k contacts lost, days d..d+13 (per person)         +12.28 [  -12.10,   +34.82]
+      k Followers spent at d+14                           +0.01 [   -0.45,    +0.49]
+    k saved to day 120, low - high:    +2.44 [   -3.77,    +8.12], low ahead 14/20
+  Where E3 waits only (the D13-7 subset):
+    low N: 0 states in 0 worlds, mean N nan, E3 waits in nan%
+    middle N: 657 states in 20 worlds, mean N 0.84, E3 waits in 100%
+      k infected person-days saved, 14 days               +0.09 [   -0.18,    +0.38]
+      k infected person-days saved, to day 120            -3.58 [   -5.61,    -1.42]
+      others' infected person-days saved, 14 days         -0.13 [   -0.62,    +0.39]
+      others' infected person-days saved, to day 120      -7.81 [  -17.12,    +1.77]
+      group payoff gained (rotate - wait)               -179.05 [ -328.40,   -28.25]
+      k contacts lost, days d..d+13 (per person)         +25.23 [  +19.37,   +30.84]
+      k Followers spent at d+14                           +0.54 [   +0.27,    +0.80]
+    high N: 991 states in 20 worlds, mean N 1.49, E3 waits in 100%
+      k infected person-days saved, 14 days               -0.35 [   -0.57,    -0.13]
+      k infected person-days saved, to day 120            -4.10 [   -5.77,    -2.51]
+      others' infected person-days saved, 14 days         +0.24 [   -0.16,    +0.63]
+      others' infected person-days saved, to day 120     -16.96 [  -25.20,    -8.54]
+      group payoff gained (rotate - wait)               -317.00 [ -446.94,  -187.79]
+      k contacts lost, days d..d+13 (per person)         +32.84 [  +26.42,   +39.05]
+      k Followers spent at d+14                           +0.39 [   +0.13,    +0.65]
+
+=== Summary
+data checks: PASS
+  v07125_lam0100_setI:    +1.49 [   -0.95,    +3.92], low ahead in 12/20 worlds -> not shown (CI not above 0)
+  v07125_lam0000_setI:    +8.79 [   +6.04,   +11.79], low ahead in 19/20 worlds -> benefit FALLS with N
+  v07125_lam0100_setII:    +2.86 [   +0.62,    +5.23], low ahead in 15/20 worlds -> benefit FALLS with N
+  v07125_lam0000_setII:    +6.24 [   +3.91,    +8.46], low ahead in 18/20 worlds -> benefit FALLS with N

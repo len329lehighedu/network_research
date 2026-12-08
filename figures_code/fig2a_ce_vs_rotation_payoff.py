@@ -64,7 +64,7 @@ def main():
     ax_v1.legend(frameon=False, fontsize=8, ncol=3, loc="upper right")
     fig.suptitle("Ten people, 14 days, 2000 runs; 95% paired bootstrap intervals by run", fontsize=10)
     fig.tight_layout()
-    save(fig, "fig2a_ce_vs_rotation_payoff")
+    save(fig, "round07/fig2a_ce_vs_rotation_payoff")
 
     # Printed so the numbers can be checked against the outline tables.
     for behavior, paths in FILES.items():

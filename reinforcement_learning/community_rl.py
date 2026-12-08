@@ -203,9 +203,27 @@ def community_policy_trajectory(world, days, seed, v, intro_rate, flip_prob, pol
                              community_rule=policy, case_signal=signal)
 
 
-def community_rewards(payoffs, communities, n_communities=8):
-    """Array (days, n_communities): each community's members' total payoff on each day."""
-    one_hot = np.eye(n_communities)[np.asarray(communities, dtype=int)]     # (N, n_communities)
+def community_rewards(payoffs, communities, n_communities=None):
+    """Array (days, n_communities): each community's members' total payoff on each day.
+
+    n_communities=None (Round 13, step 2f) reads the count from the ids, so the
+    same call serves any network: build_community_world numbers the communities
+    0, 1, ..., K - 1 (K = 8 on 8 x 25, 10 on the ring), every one of them has
+    members, and the one-hot below needs exactly K columns. Rounds 11-12 used a
+    fixed 8, which is what the ids give on 8 x 25, so their rewards are
+    unchanged (gate G1 of step 2f).
+    """
+    communities = np.asarray(communities, dtype=int)                        # (N,) community id of each person
+    if n_communities is None:
+        # Fill `...`: K, the number of communities, from the ids alone (one
+        # line, an int). The ids run 0 .. K - 1 with no gap. Hand values:
+        #   ids [0, 0, 1, 2, 2]      -> 3
+        #   8 x 25 (ids 0-7, 25 each) -> 8
+        #   ring (ids 0-9, 20 each)   -> 10
+        # Traps: the largest id is K - 1, not K; len(communities) is the
+        # number of PEOPLE (200), not of communities.
+        n_communities = int(communities.max())+1
+    one_hot = np.eye(n_communities)[communities]                            # (N, n_communities)
     return np.asarray(payoffs) @ one_hot
 
 

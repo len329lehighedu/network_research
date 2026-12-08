@@ -227,7 +227,7 @@ The `--rl-init` summary also prints the greedy map of every chosen table.
 
 Both figures use v = 0.5 v_dom and λ = 0.05, where the best rule is m1. The policy map also shows 0.75 v_dom at λ = 0.05.
 
-![Paths over 120 days](../figures/sub_fig/fig_community_rl_paths.png)
+![Paths over 120 days](../figures/round11/fig_community_rl_paths.png)
 
 **Figure (a).** Policies over 120 days on the 200-person community network, v = 0.5 v_dom, λ = 0.05 outside cases per day, ε = 0.01. The policies are pure Nash, always rotate, rotate a community at ≥ 1 case (the best rule) and the RL.
 - (a) Number infected in one example run: world 3, run 0, the run whose pure Nash infected person-days are closest to the median.
@@ -242,7 +242,7 @@ Both figures use v = 0.5 v_dom and λ = 0.05, where the best rule is m1. The pol
 - The case-count rule keeps 0.44 / 0.37 / 0.32 / 0.30 Followers on days 14 / 30 / 60 / 120 (pure Nash 0.46 → 0.56), so it can still rotate when cases return.
 - The RL curve lies on the case-count rule's curve.
 
-![Policy map](../figures/sub_fig/fig_community_rl_policy.png)
+![Policy map](../figures/round11/fig_community_rl_policy.png)
 
 **Figure (b).** When the RL rotates a community, against the community's number infected that morning and its follow rate yesterday, λ = 0.05. (a) 0.5 v_dom. (b) 0.75 v_dom.
 - Orange: the greedy RL rotates. Purple: it plays pure Nash.
@@ -259,8 +259,8 @@ Both figures use v = 0.5 v_dom and λ = 0.05, where the best rule is m1. The pol
 ```bash
 # Replay the chosen RL on the evaluation runs and count community-days per state (8 cells, about 3 minutes each)
 for v in 0.0475 0.07125; do for lam in 0 0.025 0.05 0.1; do echo "--v $v --intro-rate $lam"; done; done | caffeinate -i xargs -P 4 -L 1 sh -c 'PYTHONPATH=.:game:network_sis .venv/bin/python reinforcement_learning/community_rl_visits.py "$@"' _ 2>&1 | tee reinforcement_learning/data/rl_community/log_round11_community_rl_visits.txt
-PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_community_rl_paths.py | tee figures/fig_community_rl_paths_log.txt
-PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_community_rl_policy.py | tee figures/fig_community_rl_policy_log.txt
+PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_community_rl_paths.py | tee figures/round11/fig_community_rl_paths_log.txt
+PYTHONPATH=.:game:network_sis .venv/bin/python figures_code/fig_community_rl_policy.py | tee figures/round11/fig_community_rl_policy_log.txt
 ```
 
 - The replay stops unless every run equals its saved evaluation row; all 8 × 1,000 runs did.

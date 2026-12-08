@@ -40,10 +40,20 @@ or neighbor cases >= n_star; rule_e2_m{m}: threshold one lower while rising);
 the file name gets _signal. With the defaults the step 2 rows of a _signal
 file must equal the saved Round 11 rows (gate R1 over every world); in
 setting II the case-blind rows must equal them too (gate R2).
---e3-rules (D10 stage 2, setting II only) plays rule_never, rule_cases_m1,
-rule_cases_m2 and the E3 rows rule_e3_m{m:g}_c{c:.2f} (rotate iff own cases
->= m + c * neighbor cases), not the step 2 rules; the file name gets _e3. Its
-never / m1 / m2 rows pair with the _signal file of the same seed.
+--e3-rules (D10 stage 2; Round 13: settings I and II) plays rule_never,
+rule_cases_m1, rule_cases_m2 and the E3 rows rule_e3_m{m:g}_c{c:.2f} (rotate
+iff own cases >= m + c * neighbor cases), not the step 2 rules; the file name
+gets _e3. Its never / m1 / m2 rows pair with the _signal file of the same seed.
+
+Round 13, step 2. --network ring10 builds every world on the 10 x 20 ring
+(network_communities.make_ring_community_network) instead of the 8 x 25
+network, from the same world and run seeds. Its files get the tag _ring10
+right after community_rules_ and go to rl_community/ring10/ by default, so no
+8 x 25 summarizer can pick them up. E1 rows on the ring need the ring's own
+n_star grid (rl_recommender.RULE_E1_NEIGHBOR_BY_NETWORK, step 2d).
+Round 13, explore 1: --network uniform10 (the 10 x 20 control with even
+outside links, network_communities.make_uniform_community_network) works the
+same way: tag _uniform10, folder rl_community/uniform10/, its own n_star grid.
 
 One job = one (split, v, lambda, epsilon, world). It writes one CSV to
 reinforcement_learning/data/rl_community/ (prefix community_rules_) and skips
@@ -60,7 +70,7 @@ from pathlib import Path
 
 import numpy as np
 
-from network_communities import build_community_world
+from network_communities import NETWORKS, build_community_world
 from reinforcement_learning.rl_recommender import compare_world_once
 
 BETA, GAMMA, L_DAY, C = 0.04, 0.2, 10.0, 0.05
@@ -70,15 +80,21 @@ TRAIN_WORLD_ROOT, VAL_ROOT, VAL_RUNS = 1010, 5050, 25   # switch_policy_rl.py
 OUT = Path("reinforcement_learning/data/rl_community")
 
 
-def world_and_seeds(split, world, runs=None):
-    """The world tuple of build_community_world and the run seeds of one split."""
+def world_and_seeds(split, world, runs=None, network="default"):
+    """The world tuple of build_community_world and the run seeds of one split.
+
+    network (Round 13): "default" (8 x 25), "ring10" or "uniform10". The
+    world and run seeds do not depend on it: ring world i uses the same
+    SeedSequence as 8 x 25 world i, so the networks share initial infected and
+    run streams.
+    """
     if split == "eval":
-        built = build_community_world(np.random.SeedSequence(EVAL_WORLD_ROOT).spawn(N_WORLDS)[world])
+        built = build_community_world(np.random.SeedSequence(EVAL_WORLD_ROOT).spawn(N_WORLDS)[world], network=network)
         simulation_sequence = built[5]
         seeds = [int(child.generate_state(1, dtype=np.uint64)[0])
                  for child in simulation_sequence.spawn(EVAL_RUNS if runs is None else runs)]
     elif split == "validation":
-        built = build_community_world(np.random.SeedSequence([TRAIN_WORLD_ROOT, world]))
+        built = build_community_world(np.random.SeedSequence([TRAIN_WORLD_ROOT, world]), network=network)
         seeds = [int(np.random.SeedSequence([VAL_ROOT, world, j]).generate_state(1, dtype=np.uint64)[0])
                  for j in range(VAL_RUNS if runs is None else runs)]
     else:
@@ -86,9 +102,15 @@ def world_and_seeds(split, world, runs=None):
     return built, seeds
 
 
-def output_path(split, v, intro_rate, flip_prob, world, days, out_dir=OUT):
-    """File name with every setting in it: v in 1e-5, lambda and epsilon in 1e-3."""
-    return Path(out_dir) / (f"community_rules_{split}_v{round(v * 100_000):05d}_lam{round(intro_rate * 1000):04d}"
+def output_path(split, v, intro_rate, flip_prob, world, days, out_dir=OUT, network="default"):
+    """File name with every setting in it: v in 1e-5, lambda and epsilon in 1e-3.
+
+    Round 13: a network other than the default adds its name right after
+    community_rules_ (community_rules_ring10_validation_...); 8 x 25 names
+    are unchanged, so every saved file keeps its name.
+    """
+    tag = "" if network == "default" else f"{network}_"
+    return Path(out_dir) / (f"community_rules_{tag}{split}_v{round(v * 100_000):05d}_lam{round(intro_rate * 1000):04d}"
                             f"_eps{round(flip_prob * 1000):03d}_w{world:02d}_d{days}.csv")
 
 
@@ -101,7 +123,11 @@ def main():
     parser.add_argument("--world", type=int, required=True, help=f"0..{N_WORLDS - 1}")
     parser.add_argument("--days", type=int, default=120)
     parser.add_argument("--runs", type=int, default=None, help="default: 25 (validation) or 50 (eval)")
-    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--output-dir", type=Path, default=None,
+                        help=f"default: {OUT} (8 x 25) or {OUT}/<network> (Round 13 networks)")
+    parser.add_argument("--network", choices=sorted(NETWORKS), default="default",
+                        help="Round 13 step 2: default = 8 x 25; ring10 = 10 x 20 ring (file tag _ring10); "
+                             "uniform10 = 10 x 20 control, even outside links (tag _uniform10)")
     parser.add_argument("--extra-rules", action="store_true",
                         help="Step 2b: play the richer family (follow-dependent m, hysteresis, exposure) plus "
                              "rule_never / m1 / m2 instead of the step 2 rules; file suffix _extra.")
@@ -109,8 +135,8 @@ def main():
                         help="Round 12 step 3 (D8): play the step 2 rules plus the extended rules E1 / E2; "
                              "file suffix _signal.")
     parser.add_argument("--e3-rules", action="store_true",
-                        help="Round 12 D10 stage 2: rule_never / m1 / m2 plus the E3 grid (own_raised), setting II "
-                             "only; file suffix _e3.")
+                        help="Round 12 D10 stage 2: rule_never / m1 / m2 plus the E3 grid (own_raised); "
+                             "Round 13: setting I or II; file suffix _e3.")
     parser.add_argument("--detect-prob", type=float, default=1.0,
                         help="Round 12 (D7): detection probability per infection episode (default 1 = true counts)")
     parser.add_argument("--detect-delay", type=int, default=0,
@@ -123,12 +149,17 @@ def main():
         parser.error("--extra-rules (step 2b) is not combined with --signal-rules or a detected signal.")
     if args.e3_rules and (args.extra_rules or args.signal_rules):
         parser.error("--e3-rules writes its own file; do not combine it with --extra-rules or --signal-rules.")
-    if args.e3_rules and (args.detect_prob, args.detect_delay) != (0.5, 2):
-        parser.error("--e3-rules is setting II only: --detect-prob 0.5 --detect-delay 2.")
+    if args.e3_rules and (args.detect_prob, args.detect_delay) not in ((1.0, 0), (0.5, 2)):
+        parser.error("--e3-rules needs setting I (the defaults) or II (--detect-prob 0.5 --detect-delay 2).")
+    if args.extra_rules and args.network != "default":
+        parser.error("--extra-rules (Round 11 step 2b) is not part of the Round 13 grids (D13-4).")
+    if args.output_dir is None:
+        args.output_dir = OUT if args.network == "default" else OUT / args.network
     if not 0.0 <= args.detect_prob <= 1.0 or args.detect_delay < 0:
         parser.error("need 0 <= --detect-prob <= 1 and --detect-delay >= 0")
 
-    output = output_path(args.split, args.v, args.intro_rate, args.flip_prob, args.world, args.days, args.output_dir)
+    output = output_path(args.split, args.v, args.intro_rate, args.flip_prob, args.world, args.days, args.output_dir,
+                         args.network)
     if args.extra_rules:
         output = output.with_name(output.stem + "_extra.csv")
     if detected:
@@ -145,7 +176,8 @@ def main():
         return
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    (graph, communities, initial, groups, _controls, _sim), seeds = world_and_seeds(args.split, args.world, args.runs)
+    (graph, communities, initial, groups, _controls, _sim), seeds = world_and_seeds(args.split, args.world, args.runs,
+                                                                                    args.network)
     started = time.time()
     rows = []
     for run, seed in enumerate(seeds):
@@ -156,13 +188,16 @@ def main():
                                      include_extra_rules=args.extra_rules,
                                      intro_rate=args.intro_rate, flip_prob=args.flip_prob,
                                      detect_prob=args.detect_prob, detect_delay=args.detect_delay,
-                                     include_signal_rules=args.signal_rules, include_e3_rules=args.e3_rules)
+                                     include_signal_rules=args.signal_rules, include_e3_rules=args.e3_rules,
+                                     network=args.network)
         for policy, summary in results.items():
             rows.append({"split": args.split, "world": args.world, "run": run, "policy": policy, "days": args.days,
                          "beta": BETA, "gamma": GAMMA, "L_day": L_DAY, "c": C, "v": args.v, "behavior": "v3",
                          "intro_rate": args.intro_rate, "flip_prob": args.flip_prob,
                          "detect_prob": args.detect_prob, "detect_delay": args.detect_delay,
-                         "initial_infected": int(initial.sum()), **summary})
+                         "initial_infected": int(initial.sum()),
+                         # Round 13: ring rows say so; 8 x 25 rows keep the saved column set.
+                         **({} if args.network == "default" else {"network": args.network}), **summary})
 
     with output.open("w", newline="", encoding="utf-8") as handle:
         fieldnames = list(dict.fromkeys(key for row in rows for key in row))

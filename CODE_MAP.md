@@ -15,6 +15,7 @@ Run everything from the repo root: `PYTHONPATH=.:game:network_sis .venv/bin/pyth
 | `graphs/`, `pdfs/` | Round 1–2 SIS figures; derivations (payoffs, thresholds, contact value) |
 | `tools/comm_log_text.py` | turns the Google Doc log (JSON from the Docs connector) into plain text / the last emails |
 | `tools/watch_batch.sh` | batch watcher for agent sessions (run in the background): exit 0 chain gone, 1 no CPU progress per pid for 2 checks, 2 chain not running; usage and launch template in `claude-research.md` |
+| `tools/backup_to_drive.sh` | round-end backup to Google Drive: data files new/changed since the last manifest (by `git hash-object`) + code archive, checked before copying; see `claude-research.md` step 7 and `DATA_BACKUP.md` |
 | `tools/session_digest.py` | digest of old chat transcripts (`~/.claude/projects/<repo path, non-alphanumerics -> '-'>/*.jsonl`): Le Minh's messages, wrap-up recaps, optional closing answers; skips a fork's copy of its parent (lines whose sessionId is not the file's own). Fork messages are stored as text blocks, not strings |
 | `archive/` | old per-round handoff notes (replaced by STATE.md) |
 | `*/data/` | saved results; never overwrite, new results get new names |

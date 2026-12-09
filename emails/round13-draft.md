@@ -1,8 +1,8 @@
 # Round 13 email: Le Minh's draft (as pasted in chat 2026-12-08, before the last review)
 
-The email was SENT by Le Minh on 2026-12-08. The sent text is not in the Google Doc log yet; once Le Minh pastes it
-there, use the log, not this file, for "what the professor has seen". The sent text may include some of the fixes
-listed at the end (the review came right before sending). The draft says the discovery figure
+The email was SENT by Le Minh on 2026-12-08. The sent text is now in the Google Doc log (last entry as of
+2026-12-08); use the log, not this file, for "what the professor has seen". Of the review fixes listed at the end,
+only 1 (step 1 verdict "objective") and part of 11 (step 3 names panels a and b) are in the sent text. The draft says the discovery figure
 (`figures/round13/fig_discovery.png`) is attached.
 
 Sheet linked in the email: Report 13 tables, ID `1q1xZtPGmilPaIDDNeFyWE8sxbseTjiWHQv_A0nZSin8`, tabs "Step 1",

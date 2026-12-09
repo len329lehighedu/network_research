@@ -1,6 +1,6 @@
 # STATE — current round (overwrite; keep it short)
 
-Last updated: 2026-12-08 · **ROUND 13 CLOSED. The Round 13 email was sent by Le Minh on 2026-12-08. Waiting for the
+Last updated: 2026-12-08 (log checked) · **ROUND 13 CLOSED. The Round 13 email was sent by Le Minh on 2026-12-08. Waiting for the
 professor's reply. Nothing is running.** The full run-by-run history of Rounds 12-13 (forks, gates, batches,
 corrections) moved to [archive/state-through-round13-2026-12-08.md](archive/state-through-round13-2026-12-08.md).
 
@@ -11,15 +11,17 @@ Emails: the Google Doc log (CLAUDE.md).
 ## Next session starts here
 1. **Ask Le Minh whether the professor has replied.** If yes: read the reply from the Google Doc log (CLAUDE.md
    procedure), give the three-part answer, write the request + plan below, stop for approval.
-2. **What the professor has seen.** The sent Round 13 email is NOT yet in the Google Doc log (its last entry is his
-   Round 13 request). Ask Le Minh to paste the sent text there. Until then, the closest copy is
-   [emails/round13-draft.md](emails/round13-draft.md): Le Minh's draft as pasted before the last review, plus that
-   review (unknown which fixes went in) and the Sheet slips the professor received.
+2. **What the professor has seen.** The sent Round 13 email is in the Google Doc log (checked 2026-12-08, revision
+   `AIABs58LcMrT`; it is the last entry, no reply yet). Against the draft in
+   [emails/round13-draft.md](emails/round13-draft.md), only two review fixes went in: step 1 now says "so the problem
+   is objective" (review 1), and step 3 names the two panels (review 11). Not in the sent text (likely questions):
+   the source of 83-91% and 4-9 (review 3); "cannot tell" stated as fact (4); step 2's fixed-test counts, what the
+   uniform control showed, and the uniform network's definition (6); "rule m in all 8 cells" reads as all networks
+   but is the ring only (7); "uniform lies between" without numbers (8); the locality reading of pre-emption (9);
+   the narrower RL claim said plainly (10). The Sheet slips listed in that file were also received.
 3. **Open work on our side (no new data needed).** Ask before each:
-   - **Commit.** Last commit `2010043` ("report 12", 2026-12-05). All of Round 13 is uncommitted: code (ring and
-     uniform generators, `--network` options, `reinforcement_learning/e3_wait.py`, the PPO network option), data
-     folders, Report 13, the synthesis, figures reorganized into `figures/roundNN/` (with `figures/sub_fig/` deleted),
-     this cleanup. Le Minh decides when and how.
+   - **Commit.** Done by Le Minh: `c1c67e7` ("report 13", 2026-12-08) holds all of Round 13. Since then only this
+     STATE.md and `emails/round13-draft.md` changed (the 2026-12-08 log check).
    - **Report 13 is not final.** Missing: "Main results" (placeholder comment under the requests), a "Limits" section
      (list in `reports/round13-synthesis.md`, "Report 13 outline", item 7), and the row in `reports/README.md`. A
      proposed step 2 tidy-up (one "what replicates" table, clearer section names) was offered, not answered.
@@ -27,6 +29,39 @@ Emails: the Google Doc log (CLAUDE.md).
      one wrong value (386 for +368), the Step 4 tab missing the three-network table. Editing it changes a document the
      professor already has: ask Le Minh.
    - **Idle sessions** of Round 13 (archive only on Le Minh's yes): see "Sessions" below.
+   - **Repo size (proposal 2026-12-08, waiting for Le Minh; nothing deleted or changed).** Disk is not the problem:
+     data 14 GB (`rl_community`: ring10 3.9, uniform10 3.9, e3_diag 0.9, 3784 loose Round 7-12 files 4.8), 690 GB free.
+     Git is: GitHub has 0.3 GB (up to `b33dc48`); the two unpushed commits `2010043` (report 12) and `c1c67e7`
+     (report 13) add 1.9 GB of compressed per-run CSVs, near GitHub's 2 GB per-push limit and twice its 1 GB advice;
+     each round adds about 1 GB. 95% of each per-run CSV is the four per-day path columns (all read by figure
+     scripts or PPO visits); gzip shrinks a file 9x. Proposal: (1) move or delete no data file (report commands
+     point to the paths); (2) keep per-run CSVs out of git: rewrite the two unpushed commits without them (files stay
+     on disk); (3) back up each round's data as one compressed archive outside git (Drive or an external disk);
+     today Rounds 12-13 data exist only on this Mac; (4) optional: runners write `.csv.gz` from now on (lossless;
+     summarizer globs change); (5) a README index in `rl_community/` (file family -> round -> report).
+     Le Minh asked (2026-12-08) about a separate data repo. Proposed: a private data repo whose CSVs are NOT
+     committed but attached as one `.tar.gz` per round to a GitHub Release (each asset < 2 GiB; git-packed sizes
+     today: loose Round 7-12 files 0.73 GB, ring10 0.61, uniform10 0.61, e3_diag 0.15, the rest < 0.05), with a
+     manifest + sha256 in its README; Zenodo (DOI) for the PNAS data statement later. `gh` is not installed; Le Minh
+     creates the repo and uploads on the web. Superseded: Le Minh has 5 TB on Google Drive and chose it (2026-12-08).
+     **Backup archives MADE and VERIFIED 2026-12-08 22:38-22:40** (HEAD `c1c67e7`, data paths clean): every git-tracked
+     file under `reinforcement_learning/data`, `game/data`, `network_sis/data` (9479 files, 14.1 GB) in 6 `.tar.gz`
+     (2.2 GB): other_data 13 MB, rl_community_other_folders 69, e3_diag 142, ring10 587, uniform10 589, loose 826.
+     Check, independent of tar: each archive extracted, file set = its list, `git hash-object` of every file = the
+     blob id in `git ls-files -s` (9479/9479; a planted wrong id was caught). Staged in the session scratchpad
+     `backup/staging/` with `manifest_git_blobs_2026-12-08.txt` and `archives_sha256_2026-12-08.tsv`; scripts
+     `backup/make_backup.sh`, `pack_one.sh`, `verify_one.sh`. Le Minh chose the Drive of the
+     account the Google Drive connector uses (personal, not the Lehigh one synced on this Mac). Moved to
+     `~/Documents/network_research_data_backup/2026-12-08/` (sha256 re-checked). Record: [DATA_BACKUP.md](DATA_BACKUP.md).
+     On Drive (folder `network_research_data_backup/2026-12-08`, id 1nmS7Y7QpE3GFNv9WBigNSQFII6AXDEyY): README,
+     manifest, sha256 list, 3 scripts, uploaded by the connector, sizes match. The 6 archives are over the
+     connector's 10 MB limit: **Le Minh uploads them** from
+     `~/Documents/network_research_data_backup/2026-12-08/` (the repo's temp `drive_upload_tmp/` was deleted by Le
+     Minh). Checked again later 2026-12-08: all 6 archives are in the Drive folder, byte sizes equal the local copies.
+     BACKUP COMPLETE. Backups automated: gmail Drive now mounted on this Mac; `tools/backup_to_drive.sh roundNN` runs
+     right after each email (claude-research.md step 7; its default destination resolves to the folder above). GIT CLEANED 2026-12-08
+     (Le Minh's yes): data CSV/NPZ untracked and ignored; report 12 / 13 commits rewritten as `ad167db`, `1c2751e`;
+     `.git` 2.1 GB -> 0.3 GB; next push is 2.1 MB. NOT pushed yet (Le Minh pushes). Line in DECISIONS.md.
 
 ## The professor's Round 13 request and what we answered
 His Round 12 reading: "a big step forward"; PPO's discovery of E3 is "the RL result the paper needs". Requests:
